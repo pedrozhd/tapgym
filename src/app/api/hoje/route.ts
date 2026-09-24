@@ -135,6 +135,7 @@ export const GET = rotaAtalho(async (request: NextRequest) => {
         rep_max: te.rep_max,
         ultima_carga: ultima?.carga ?? 0,
         variacao: varNome,
+        descanso_segundos: te.descanso_segundos,
       };
     });
 
