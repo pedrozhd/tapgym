@@ -25,7 +25,7 @@ export default function MeuTreinoPage() {
     addExercicioATreino,
     vincularExercicioExistente,
     renameExercicio,
-    updateSeriesConfig,
+    updatePrescricao,
     removeExercicioDoTreino,
     excluirExercicioDefinitivamente,
     reordenarExerciciosDoTreino,
@@ -102,7 +102,7 @@ export default function MeuTreinoPage() {
                 onAddExercicio={() => addExercicioATreino(treino.id)}
                 onVincularExercicioExistente={(exercicioId) => vincularExercicioExistente(treino.id, exercicioId)}
                 onRenameExercicio={renameExercicio}
-                onSeriesConfigChange={updateSeriesConfig}
+                onPrescricaoChange={updatePrescricao}
                 onReordenarExercicios={reordenarExerciciosDoTreino}
                 onDesvincularExercicio={removeExercicioDoTreino}
                 onApagarExercicioDefinitivamente={excluirExercicioDefinitivamente}

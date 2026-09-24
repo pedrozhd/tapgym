@@ -9,6 +9,7 @@ import type {
   ExercicioVariacao,
   ExercicioVariacaoDia,
   GrupoMuscular,
+  PrescricaoPatch,
   Qualidade,
   Serie,
   Treino,
@@ -72,7 +73,8 @@ interface AppStoreValue extends AppDb {
   vincularExercicioExistente: (treinoId: string, exercicioId: string) => Promise<void>;
   renameExercicio: (exercicioId: string, nome: string) => Promise<void>;
   updateGrupoMuscular: (exercicioId: string, grupo: GrupoMuscular) => Promise<void>;
-  updateSeriesConfig: (treinoExercicioId: string, numSeries: number, repMin: number, repMax: number) => Promise<void>;
+  /** Grava só as chaves passadas da prescrição daquela linha da ficha. */
+  updatePrescricao: (treinoExercicioId: string, patch: PrescricaoPatch) => Promise<void>;
   removeExercicioDoTreino: (treinoExercicioId: string) => Promise<void>;
   excluirExercicioDefinitivamente: (exercicioId: string) => Promise<void>;
   reordenarExerciciosDoTreino: (treinoExercicioIdsEmOrdem: string[]) => Promise<void>;
@@ -266,10 +268,13 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         await refresh();
       },
 
-      async updateSeriesConfig(treinoExercicioId, numSeries, repMin, repMax) {
+      async updatePrescricao(treinoExercicioId, patch) {
+        // .eq("id", ...) é o id da linha da ficha, não o exercicio_id: a
+        // prescrição é do exercício NAQUELE treino, e o mesmo exercício pode
+        // estar em outro com valores diferentes.
         await supabase
           .from("treino_exercicios")
-          .update({ num_series: numSeries, rep_min: repMin, rep_max: repMax })
+          .update(patch)
           .eq("id", treinoExercicioId)
           .throwOnError();
         await refresh();

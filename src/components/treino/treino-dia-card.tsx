@@ -18,7 +18,7 @@ import { SortableTreinoExercicioRow } from "@/components/treino/sortable-treino-
 import { BlurCommitInput } from "@/components/ui/blur-commit-input";
 import { SoftCard } from "@/components/ui/soft-card";
 import { cn } from "@/lib/utils";
-import type { Exercicio, ExercicioVariacao, ExercicioVariacaoDia, GrupoMuscular, TreinoExercicioComExercicio } from "@/lib/types";
+import type { Exercicio, ExercicioVariacao, ExercicioVariacaoDia, GrupoMuscular, PrescricaoPatch, TreinoExercicioComExercicio } from "@/lib/types";
 import { variacaoIdDoDia, variacoesDoExercicio } from "@/lib/variacao-exercicio";
 
 interface TreinoDiaCardProps {
@@ -32,7 +32,7 @@ interface TreinoDiaCardProps {
   onAddExercicio: () => void;
   onVincularExercicioExistente: (exercicioId: string) => void;
   onRenameExercicio: (exercicioId: string, nome: string) => void;
-  onSeriesConfigChange: (treinoExercicioId: string, numSeries: number, repMin: number, repMax: number) => void;
+  onPrescricaoChange: (treinoExercicioId: string, patch: PrescricaoPatch) => void;
   onReordenarExercicios: (treinoExercicioIdsEmOrdem: string[]) => void;
   onDesvincularExercicio: (treinoExercicioId: string) => void;
   onApagarExercicioDefinitivamente: (exercicioId: string) => void;
@@ -55,7 +55,7 @@ export function TreinoDiaCard({
   onAddExercicio,
   onVincularExercicioExistente,
   onRenameExercicio,
-  onSeriesConfigChange,
+  onPrescricaoChange,
   onReordenarExercicios,
   onDesvincularExercicio,
   onApagarExercicioDefinitivamente,
@@ -174,9 +174,9 @@ export function TreinoDiaCard({
                     repMax={te.rep_max}
                     compartilhadoCom={te.compartilhadoCom}
                     onRename={(novoNome) => onRenameExercicio(te.exercicio_id, novoNome)}
-                    onNumSeriesChange={(v) => onSeriesConfigChange(te.id, v, te.rep_min, te.rep_max)}
-                    onRepMinChange={(v) => onSeriesConfigChange(te.id, te.num_series, v, te.rep_max)}
-                    onRepMaxChange={(v) => onSeriesConfigChange(te.id, te.num_series, te.rep_min, v)}
+                    onNumSeriesChange={(v) => onPrescricaoChange(te.id, { num_series: v })}
+                    onRepMinChange={(v) => onPrescricaoChange(te.id, { rep_min: v })}
+                    onRepMaxChange={(v) => onPrescricaoChange(te.id, { rep_max: v })}
                     onDesvincular={() => onDesvincularExercicio(te.id)}
                     onApagarDefinitivamente={() => onApagarExercicioDefinitivamente(te.exercicio_id)}
                     grupoMuscular={te.exercicio.grupo_muscular}
