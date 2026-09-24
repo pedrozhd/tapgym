@@ -177,6 +177,8 @@ export function TreinoDiaCard({
                     onNumSeriesChange={(v) => onPrescricaoChange(te.id, { num_series: v })}
                     onRepMinChange={(v) => onPrescricaoChange(te.id, { rep_min: v })}
                     onRepMaxChange={(v) => onPrescricaoChange(te.id, { rep_max: v })}
+                    descansoSegundos={te.descanso_segundos}
+                    onDescansoChange={(v) => onPrescricaoChange(te.id, { descanso_segundos: v })}
                     onDesvincular={() => onDesvincularExercicio(te.id)}
                     onApagarDefinitivamente={() => onApagarExercicioDefinitivamente(te.exercicio_id)}
                     grupoMuscular={te.exercicio.grupo_muscular}

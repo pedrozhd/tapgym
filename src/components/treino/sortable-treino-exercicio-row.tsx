@@ -18,6 +18,8 @@ interface SortableTreinoExercicioRowProps {
   onNumSeriesChange: (value: number) => void;
   onRepMinChange: (value: number) => void;
   onRepMaxChange: (value: number) => void;
+  descansoSegundos: number | null;
+  onDescansoChange: (value: number | null) => void;
   onDesvincular: () => void;
   onApagarDefinitivamente: () => void;
   variacoes: ExercicioVariacao[];

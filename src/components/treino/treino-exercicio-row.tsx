@@ -3,6 +3,7 @@
 import { useState, type HTMLAttributes } from "react";
 import { GripVertical, Link2, X } from "lucide-react";
 import { BlurCommitInput } from "@/components/ui/blur-commit-input";
+import { DescansoChips } from "@/components/treino/descanso-chips";
 import { GrupoMuscularSelect } from "@/components/treino/grupo-muscular-select";
 import { RemoverExercicioDialog } from "@/components/treino/remover-exercicio-dialog";
 import { VariacaoNomeDialog } from "@/components/treino/variacao-nome-dialog";
@@ -22,6 +23,9 @@ interface TreinoExercicioRowProps {
   onNumSeriesChange: (value: number) => void;
   onRepMinChange: (value: number) => void;
   onRepMaxChange: (value: number) => void;
+  /** Descanso entre séries, em segundos. `null` = sem timer no atalho. */
+  descansoSegundos: number | null;
+  onDescansoChange: (value: number | null) => void;
   onDesvincular: () => void;
   onApagarDefinitivamente: () => void;
   variacoes: ExercicioVariacao[];
@@ -47,6 +51,8 @@ export function TreinoExercicioRow({
   onNumSeriesChange,
   onRepMinChange,
   onRepMaxChange,
+  descansoSegundos,
+  onDescansoChange,
   onDesvincular,
   onApagarDefinitivamente,
   variacoes,
@@ -160,6 +166,10 @@ export function TreinoExercicioRow({
           className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
         />
         <span className="shrink-0">reps</span>
+      </div>
+
+      <div className="pl-[26px]">
+        <DescansoChips value={descansoSegundos} onChange={onDescansoChange} />
       </div>
 
       <div className="pl-[26px]">
