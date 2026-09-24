@@ -56,6 +56,8 @@ create table if not exists public.treino_exercicios (
   num_series integer not null default 3 check (num_series > 0),
   rep_min integer not null check (rep_min > 0),
   rep_max integer not null check (rep_max >= rep_min),
+  -- null = sem timer de descanso no atalho. Ver migração 0022.
+  descanso_segundos integer check (descanso_segundos is null or descanso_segundos between 10 and 600),
   created_at timestamptz not null default now()
 );
 

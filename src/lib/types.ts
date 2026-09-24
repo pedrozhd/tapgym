@@ -44,7 +44,21 @@ export interface TreinoExercicio {
   num_series: number;
   rep_min: number;
   rep_max: number;
+  /** Descanso entre séries, em segundos. `null` = sem timer no atalho. */
+  descanso_segundos: number | null;
   created_at: string;
+}
+
+/**
+ * Patch parcial da prescrição do exercício na ficha. Só as chaves passadas
+ * são gravadas — evita a assinatura posicional de quatro números
+ * intercambiáveis que existia antes.
+ */
+export interface PrescricaoPatch {
+  num_series?: number;
+  rep_min?: number;
+  rep_max?: number;
+  descanso_segundos?: number | null;
 }
 
 export interface Serie {
