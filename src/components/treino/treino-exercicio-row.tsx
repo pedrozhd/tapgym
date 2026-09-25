@@ -3,7 +3,7 @@
 import { useState, type HTMLAttributes } from "react";
 import { GripVertical, Link2, X } from "lucide-react";
 import { BlurCommitInput } from "@/components/ui/blur-commit-input";
-import { DescansoChips } from "@/components/treino/descanso-chips";
+import { DescansoSelect } from "@/components/treino/descanso-select";
 import { GrupoMuscularSelect } from "@/components/treino/grupo-muscular-select";
 import { RemoverExercicioDialog } from "@/components/treino/remover-exercicio-dialog";
 import { VariacaoNomeDialog } from "@/components/treino/variacao-nome-dialog";
@@ -168,12 +168,13 @@ export function TreinoExercicioRow({
         <span className="shrink-0">reps</span>
       </div>
 
-      <div className="pl-[26px]">
-        <DescansoChips value={descansoSegundos} onChange={onDescansoChange} />
-      </div>
-
-      <div className="pl-[26px]">
+      {/* Os dois badges dividem uma linha: são a mesma classe de controle
+          (select nativo sobre badge) e juntos ocupam menos que o grupamento
+          sozinho ocupava com os chips de descanso acima dele. DescansoSelect
+          devolve null fora do iOS e some daqui sem deixar buraco. */}
+      <div className="flex flex-wrap items-center gap-2 pl-[26px]">
         <GrupoMuscularSelect value={grupoMuscular} onChange={onGrupoMuscularChange} />
+        <DescansoSelect value={descansoSegundos} onChange={onDescansoChange} />
       </div>
 
       <div className="flex flex-col gap-1 pl-[26px]">
