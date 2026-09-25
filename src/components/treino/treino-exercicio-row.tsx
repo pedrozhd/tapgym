@@ -6,9 +6,8 @@ import { BlurCommitInput } from "@/components/ui/blur-commit-input";
 import { DescansoSelect } from "@/components/treino/descanso-select";
 import { GrupoMuscularSelect } from "@/components/treino/grupo-muscular-select";
 import { RemoverExercicioDialog } from "@/components/treino/remover-exercicio-dialog";
-import { VariacaoNomeDialog } from "@/components/treino/variacao-nome-dialog";
+import { VariacaoControl } from "@/components/treino/variacao-control";
 import type { ExercicioVariacao, ExercicioVariacaoDia, GrupoMuscular } from "@/lib/types";
-import { variacaoReferenciada } from "@/lib/variacao-exercicio";
 
 interface TreinoExercicioRowProps {
   nome: string;
@@ -65,37 +64,6 @@ export function TreinoExercicioRow({
   dragHandleProps,
 }: TreinoExercicioRowProps) {
   const [confirmandoRemocao, setConfirmandoRemocao] = useState(false);
-  const [adicionandoVariacao, setAdicionandoVariacao] = useState(false);
-  const [renomeando, setRenomeando] = useState<ExercicioVariacao | null>(null);
-  const [erroVariacao, setErroVariacao] = useState<string | null>(null);
-  const [localId, setLocalId] = useState(variacaoHojeId);
-  const [pendente, setPendente] = useState(false);
-
-  if (!pendente && localId !== variacaoHojeId) {
-    setLocalId(variacaoHojeId);
-  }
-
-  async function escolherHoje(id: string | null) {
-    if (id === localId) {
-      if (id) {
-        const v = variacoes.find((item) => item.id === id);
-        if (v) setRenomeando(v);
-      }
-      return;
-    }
-    const anterior = variacaoHojeId;
-    setLocalId(id);
-    setPendente(true);
-    setErroVariacao(null);
-    try {
-      await onEscolherVariacaoHoje(id);
-    } catch {
-      setLocalId(anterior);
-      setErroVariacao("Não deu pra trocar a variação.");
-    } finally {
-      setPendente(false);
-    }
-  }
 
   return (
     // gap-2.5 e py-3: com gap-1.5/py-2.5 o badge de grupamento encostava na
@@ -168,98 +136,24 @@ export function TreinoExercicioRow({
         <span className="shrink-0">reps</span>
       </div>
 
-      {/* Os dois badges dividem uma linha: são a mesma classe de controle
-          (select nativo sobre badge) e juntos ocupam menos que o grupamento
-          sozinho ocupava com os chips de descanso acima dele. DescansoSelect
-          devolve null fora do iOS e some daqui sem deixar buraco. */}
+      {/* Os tres controles dividem uma linha. Antes o grupamento ficava
+          sozinho aqui, com duas linhas de chips de descanso acima e a lista
+          de variacoes (240px com tres) abaixo. DescansoSelect devolve null
+          fora do iOS e some daqui sem deixar buraco. */}
       <div className="flex flex-wrap items-center gap-2 pl-[26px]">
         <GrupoMuscularSelect value={grupoMuscular} onChange={onGrupoMuscularChange} />
         <DescansoSelect value={descansoSegundos} onChange={onDescansoChange} />
+        <VariacaoControl
+          nomeExercicio={nome}
+          variacoes={variacoes}
+          variacoesDia={variacoesDia}
+          variacaoHojeId={variacaoHojeId}
+          onEscolherVariacaoHoje={onEscolherVariacaoHoje}
+          onAddVariacao={onAddVariacao}
+          onRenameVariacao={onRenameVariacao}
+          onRemoveVariacao={onRemoveVariacao}
+        />
       </div>
-
-      <div className="flex flex-col gap-1 pl-[26px]">
-        {variacoes.length > 0 && (
-          <button
-            type="button"
-            disabled={pendente}
-            aria-pressed={localId === null}
-            onClick={() => void escolherHoje(null)}
-            className={`min-h-11 rounded-xl px-3 text-left text-[13px] font-semibold active:opacity-80 disabled:opacity-70 ${
-              localId === null ? "bg-accent text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            Padrão
-          </button>
-        )}
-        {variacoes.map((v) => {
-          const usada = variacaoReferenciada(variacoesDia, v.id);
-          const ativa = localId === v.id;
-          return (
-            <div key={v.id} className="flex min-h-11 items-center gap-1.5">
-              <button
-                type="button"
-                disabled={pendente}
-                aria-pressed={ativa}
-                onClick={() => void escolherHoje(v.id)}
-                className={`min-h-11 min-w-0 flex-1 truncate rounded-xl px-3 text-left text-[13px] font-semibold active:opacity-80 disabled:opacity-70 ${
-                  ativa ? "bg-accent text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                {v.nome}
-              </button>
-              {!usada && (
-                <button
-                  type="button"
-                  aria-label={`Apagar variação ${v.nome}`}
-                  onClick={() => {
-                    void onRemoveVariacao(v.id).catch(() => {
-                      setErroVariacao("Não deu pra apagar a variação.");
-                    });
-                  }}
-                  className="shrink-0 px-1 text-muted-foreground active:opacity-60"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-          );
-        })}
-        <button
-          type="button"
-          onClick={() => setAdicionandoVariacao(true)}
-          className="min-h-11 text-left text-[13px] font-semibold text-muted-foreground active:opacity-80"
-        >
-          + Adicionar variação
-        </button>
-        {erroVariacao && (
-          <p role="alert" className="text-[12px] text-destructive">
-            {erroVariacao}
-          </p>
-        )}
-      </div>
-
-      <VariacaoNomeDialog
-        open={adicionandoVariacao}
-        title="Nova variação"
-        onOpenChange={setAdicionandoVariacao}
-        onConfirm={(nome) => {
-          void onAddVariacao(nome).catch(() => {
-            setErroVariacao("Não deu pra criar. Esse nome já existe?");
-          });
-        }}
-      />
-      <VariacaoNomeDialog
-        open={renomeando !== null}
-        title="Renomear variação"
-        valorInicial={renomeando?.nome ?? ""}
-        onOpenChange={(open) => !open && setRenomeando(null)}
-        onConfirm={(nome) => {
-          if (!renomeando) return;
-          void onRenameVariacao(renomeando.id, nome).catch(() => {
-            setErroVariacao("Não deu pra renomear. Esse nome já existe?");
-          });
-        }}
-      />
 
       <RemoverExercicioDialog
         open={confirmandoRemocao}
