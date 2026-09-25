@@ -23,8 +23,8 @@ interface VariacaoControlProps {
 /**
  * Variação do dia na row de Meu Treino: um badge que abre a folha.
  *
- * Antes isto era uma lista de rows de 44px dentro do card — Padrão, cada
- * variação, e "+ Adicionar variação" — que com três variações passava de
+ * Antes isto era uma lista de rows de 44px dentro do card (Padrão, cada
+ * variação, e "+ Adicionar variação") que com três variações passava de
  * 240px e era o maior bloco do exercício.
  *
  * **O badge é a porta única; não existe botão de gerenciar.** A folha faz as

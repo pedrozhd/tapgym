@@ -191,3 +191,36 @@ bloqueia o merge desta spec.
   troca se precisar.
 - Criar variação com o mesmo nome do pai. O nome da variação é só o
   implemento.
+
+---
+
+## Revisão de 2026-09-25: a lista virou folha
+
+A seção "UI (app)" acima descreve a lista de variações dentro da row de Meu
+Treino. Ela **não existe mais**. O corpo fica como estava, porque spec datado
+é registro do que se decidiu na época.
+
+A lista fazia quatro coisas empilhadas em rows de 44px: escolher a variação do
+dia, renomear (tocando de novo na ativa), apagar (o `✕` que só aparecia em
+quem nunca foi usada) e criar. Com três variações passava de 240px e era o
+maior bloco do card, maior que o exercício inteiro.
+
+Virou `VariacaoControl`: um badge na linha dos outros controles, que abre uma
+folha com as quatro funções. Três pontos decididos no caminho:
+
+1. **O badge é a porta única, não há botão de gerenciar.** Pôr "Gerenciar
+   variações…" como última opção de um `<select>` foi descartado: esconde a
+   gestão atrás de um controle rotulado com o valor atual, exige uma opção que
+   é ação e não valor, e quebra no exercício sem variação nenhuma, onde o
+   seletor ficaria sem escolha.
+2. **Glifo diferente de propósito.** Neste app badge com chevron significa
+   `<select>` nativo (`GrupoMuscularSelect`, `DescansoSelect`). A variação abre
+   folha, então usa reticências. Dois badges idênticos que fazem coisas
+   diferentes ao toque mentem sobre si.
+3. **O "em uso" passou a ser escrito.** A regra do `variacaoReferenciada` não
+   mudou: variação já escolhida em algum dia não pode ser apagada, senão
+   apagar reescreveria o histórico daquele treino. Antes o `✕` simplesmente
+   não existia e ninguém entendia a ausência; agora a folha diz o porquê.
+
+O resto da spec (dados, cascata no diálogo de adicionar, histórico, o contrato
+do atalho) continua valendo sem mudança.

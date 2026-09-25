@@ -43,7 +43,7 @@ interface DescansoSelectProps {
  * aparelho, então o que foi escolhido no iPhone vale em todo lugar.
  *
  * Era seis chips de 44px, que enrolavam em duas linhas e viravam o elemento
- * mais barulhento da row — e com `--accent` e `--secondary` sendo o mesmo
+ * mais barulhento da row. E com `--accent` e `--secondary` sendo o mesmo
  * `#16181c` no tema dark, o chip ativo só se distinguia pela cor do texto.
  * Como badge, o valor está escrito e não depende desse contraste.
  */
