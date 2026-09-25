@@ -135,7 +135,13 @@ export const GET = rotaAtalho(async (request: NextRequest) => {
         rep_max: te.rep_max,
         ultima_carga: ultima?.carga ?? 0,
         variacao: varNome,
-        descanso_segundos: te.descanso_segundos,
+        // Chave OMITIDA quando não há descanso, em vez de `null`. O atalho
+        // ramifica em "tem algum valor", e o precedente do §7 (o campo
+        // `error`) é de chave ausente: `sucesso()` monta { ok: true, ...data }
+        // e nunca emite `error` no sucesso. Um `null` de JSON pode chegar ao
+        // Atalhos como valor não-vazio e disparar um timer inválido em quem
+        // escolheu "Nenhum".
+        ...(te.descanso_segundos != null ? { descanso_segundos: te.descanso_segundos } : {}),
       };
     });
 

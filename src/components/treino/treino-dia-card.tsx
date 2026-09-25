@@ -32,7 +32,7 @@ interface TreinoDiaCardProps {
   onAddExercicio: () => void;
   onVincularExercicioExistente: (exercicioId: string) => void;
   onRenameExercicio: (exercicioId: string, nome: string) => void;
-  onPrescricaoChange: (treinoExercicioId: string, patch: PrescricaoPatch) => void;
+  onPrescricaoChange: (treinoExercicioId: string, patch: PrescricaoPatch) => Promise<void>;
   onReordenarExercicios: (treinoExercicioIdsEmOrdem: string[]) => void;
   onDesvincularExercicio: (treinoExercicioId: string) => void;
   onApagarExercicioDefinitivamente: (exercicioId: string) => void;

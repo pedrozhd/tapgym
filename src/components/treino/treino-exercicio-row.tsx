@@ -25,7 +25,7 @@ interface TreinoExercicioRowProps {
   onRepMaxChange: (value: number) => void;
   /** Descanso entre séries, em segundos. `null` = sem timer no atalho. */
   descansoSegundos: number | null;
-  onDescansoChange: (value: number | null) => void;
+  onDescansoChange: (value: number | null) => Promise<void>;
   onDesvincular: () => void;
   onApagarDefinitivamente: () => void;
   variacoes: ExercicioVariacao[];
