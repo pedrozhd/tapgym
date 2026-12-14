@@ -10,6 +10,8 @@ export interface SceneHandle {
   camera: THREE.PerspectiveCamera;
   renderer: THREE.WebGLRenderer;
   model: THREE.Object3D;
+  /** Troca a tela do celular pelo índice do painel, com transição. */
+  setTela: (indice: number) => void;
   dispose: () => void;
 }
 
@@ -97,7 +99,7 @@ export async function initScene(
   model.rotation.set(0.02, 0.08, 0);
 
   restyleMaterials(model);
-  applyScreenMockup(model, renderer.capabilities.getMaxAnisotropy());
+  const tela = applyScreenMockup(model, renderer.capabilities.getMaxAnisotropy());
   scene.add(model);
 
   const onResize = () => {
@@ -116,10 +118,11 @@ export async function initScene(
 
   const dispose = () => {
     cancelAnimationFrame(rafId);
+    tela?.dispose();
     window.removeEventListener("resize", onResize);
     draco.dispose();
     renderer.dispose();
   };
 
-  return { scene, camera, renderer, model, dispose };
+  return { scene, camera, renderer, model, setTela: (indice) => tela?.setTela(indice), dispose };
 }

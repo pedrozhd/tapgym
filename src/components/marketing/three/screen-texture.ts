@@ -19,160 +19,299 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
-function drawExerciseRow(
+const FONTE = "-apple-system, Segoe UI, sans-serif";
+const BRANCO = "#ffffff";
+const TEXTO = "#f5f5f5";
+const CINZA = "#8e8e93";
+const CARD = "#121212";
+const SECUNDARIO = "#1c1c1e";
+
+function texto(
   ctx: CanvasRenderingContext2D,
+  valor: string,
   x: number,
   y: number,
-  w: number,
-  name: string,
-  load: string,
-  progress: number,
+  fonte: string,
+  cor: string,
+  alinhamento: CanvasTextAlign = "left",
 ) {
-  ctx.fillStyle = "#f5f5f5";
-  ctx.font = "600 22px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText(name, x, y);
+  ctx.font = `${fonte} ${FONTE}`;
+  ctx.fillStyle = cor;
+  ctx.textAlign = alinhamento;
+  ctx.fillText(valor, x, y);
+}
 
-  ctx.fillStyle = "#8e8e93";
-  ctx.font = "600 20px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillText(load, x + w, y);
-
-  const barY = y + 16;
-  ctx.fillStyle = "rgba(245,245,245,0.1)";
-  roundRect(ctx, x, barY, w, 4, 2);
-  ctx.fill();
-  ctx.fillStyle = "#ffffff";
-  roundRect(ctx, x, barY, w * progress, 4, 2);
+function caixa(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, cor: string) {
+  ctx.fillStyle = cor;
+  roundRect(ctx, x, y, w, h, r);
   ctx.fill();
 }
 
-// Mockup do dashboard desenhado no canvas e usado como textura da tela do
-// iPhone. Já usa a paleta preto e branco do app. Trocar por um export de
-// design real (imagem) no futuro mantém o pipeline (UV remap + wiring) igual.
-function drawMockup(ctx: CanvasRenderingContext2D) {
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, "#121212");
-  grad.addColorStop(1, "#000000");
-  ctx.fillStyle = grad;
+/** Bolinhas de série, alinhadas à direita em `xDireita`. */
+function bolinhas(ctx: CanvasRenderingContext2D, xDireita: number, y: number, feitas: number, total: number) {
+  for (let i = 0; i < total; i++) {
+    ctx.fillStyle = i < feitas ? BRANCO : "rgba(245,245,245,0.15)";
+    ctx.beginPath();
+    ctx.arc(xDireita - (total - 1 - i) * 26 - 9, y, 9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** Bloco de carga ou reps: rótulo, valor e os botões de menos e mais. */
+function blocoPasso(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, rotulo: string, valor: string) {
+  caixa(ctx, x, y, w, 150, 26, SECUNDARIO);
+  texto(ctx, rotulo, x + 22, y + 40, "700 16px", CINZA);
+  [x + 46, x + w - 46].forEach((cx, i) => {
+    ctx.fillStyle = "rgba(245,245,245,0.1)";
+    ctx.beginPath();
+    ctx.arc(cx, y + 98, 26, 0, Math.PI * 2);
+    ctx.fill();
+    texto(ctx, i === 0 ? "−" : "+", cx, y + 108, "600 30px", TEXTO, "center");
+  });
+  texto(ctx, valor, x + w / 2, y + 114, "800 46px", BRANCO, "center");
+}
+
+function linhaExercicio(
+  ctx: CanvasRenderingContext2D,
+  y: number,
+  nome: string,
+  resumo: string,
+  feitas: number,
+  total: number,
+) {
+  caixa(ctx, 32, y, W - 64, 108, 28, CARD);
+  texto(ctx, nome, 62, y + 48, "700 24px", BRANCO);
+  texto(ctx, resumo, 62, y + 80, "500 19px", CINZA);
+  bolinhas(ctx, W - 62, y + 54, feitas, total);
+}
+
+/** Fundo, barra de status e a navegação de três abas, comuns a todas as telas. */
+function moldura(ctx: CanvasRenderingContext2D, abaAtiva: number) {
+  ctx.fillStyle = "#000000";
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = "#f5f5f5";
-  ctx.font = "600 22px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("9:41", 36, 56);
+  texto(ctx, "9:41", 36, 56, "600 22px", TEXTO);
+  texto(ctx, "100%", W - 36, 56, "600 22px", TEXTO, "right");
 
-  ctx.textAlign = "right";
-  ctx.fillText("100%", W - 36, 56);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 30px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("TapGym", 36, 130);
-
-  ctx.strokeStyle = "rgba(245,245,245,0.15)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(W - 60, 118, 22, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.fillStyle = "#8e8e93";
-  ctx.font = "600 20px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("P", W - 60, 126);
-
-  ctx.fillStyle = "#8e8e93";
-  ctx.font = "400 22px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("Bom treino, Pedro.", 36, 180);
-
-  const cardX = 32;
-  const cardY = 212;
-  const cardW = W - 64;
-  const cardH = 420;
-  ctx.fillStyle = "#1c1c1e";
-  roundRect(ctx, cardX, cardY, cardW, cardH, 28);
-  ctx.fill();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 18px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "left";
-  ctx.save();
-  (ctx as unknown as { letterSpacing: string }).letterSpacing = "2px";
-  ctx.fillText("SUPINO RETO", cardX + 36, cardY + 62);
-  ctx.restore();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 76px -apple-system, Segoe UI, sans-serif";
-  ctx.fillText("82,5", cardX + 36, cardY + 150);
-  ctx.font = "600 32px -apple-system, Segoe UI, sans-serif";
-  ctx.fillStyle = "#8e8e93";
-  ctx.fillText("kg", cardX + 232, cardY + 150);
-
-  const pillW = 118;
-  const pillH = 40;
-  const pillX = cardX + 36;
-  const pillY = cardY + 178;
-  ctx.fillStyle = "#ffffff";
-  roundRect(ctx, pillX, pillY, pillW, pillH, 20);
-  ctx.fill();
-  ctx.fillStyle = "#000000";
-  ctx.font = "700 20px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("+2,5 kg", pillX + pillW / 2, pillY + 27);
-
-  const chartX = cardX + 36;
-  const chartBottom = cardY + cardH - 40;
-  const chartW = cardW - 72;
-  const bars = [0.42, 0.5, 0.48, 0.62, 0.7, 0.68, 0.85, 1];
-  const barGap = 14;
-  const barW = (chartW - barGap * (bars.length - 1)) / bars.length;
-  const maxBarH = 130;
-  bars.forEach((v, i) => {
-    const bh = maxBarH * v;
-    const bx = chartX + i * (barW + barGap);
-    const by = chartBottom - bh;
-    ctx.fillStyle = i === bars.length - 1 ? "#ffffff" : "rgba(245,245,245,0.18)";
-    roundRect(ctx, bx, by, barW, bh, 6);
-    ctx.fill();
-  });
-
-  ctx.fillStyle = "#8e8e93";
-  ctx.font = "400 18px -apple-system, Segoe UI, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("Próximos exercícios", 36, cardY + cardH + 56);
-
-  const rows = [
-    { name: "Agachamento livre", load: "110 kg", progress: 0.72 },
-    { name: "Levantamento terra", load: "130 kg", progress: 0.6 },
-    { name: "Desenvolvimento militar", load: "45 kg", progress: 0.85 },
-  ];
-  let rowY = cardY + cardH + 108;
-  rows.forEach((row) => {
-    drawExerciseRow(ctx, 36, rowY, W - 72, row.name, row.load, row.progress);
-    rowY += 74;
-  });
-
-  const navH = 110;
+  const navH = 128;
   const navY = H - navH;
-  ctx.fillStyle = "#121212";
-  ctx.fillRect(0, navY, W, navH);
-  ctx.strokeStyle = "rgba(245,245,245,0.08)";
+  ctx.strokeStyle = "#242426";
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(0, navY);
   ctx.lineTo(W, navY);
   ctx.stroke();
 
-  const icons = ["home", "history", "chart", "profile"];
-  const slot = W / icons.length;
-  icons.forEach((_icon, i) => {
+  const abas = ["Hoje", "Meu Treino", "Progresso"];
+  const slot = W / abas.length;
+  abas.forEach((aba, i) => {
     const cx = slot * i + slot / 2;
-    const cy = navY + navH / 2;
-    ctx.fillStyle = i === 0 ? "#ffffff" : "rgba(245,245,245,0.35)";
-    ctx.beginPath();
-    ctx.arc(cx, cy, 12, 0, Math.PI * 2);
-    ctx.fill();
+    const cor = i === abaAtiva ? BRANCO : CINZA;
+    ctx.strokeStyle = cor;
+    ctx.lineWidth = 3;
+    roundRect(ctx, cx - 15, navY + 26, 30, 30, 9);
+    ctx.stroke();
+    texto(ctx, aba, cx, navY + 86, "700 17px", cor, "center");
   });
 }
+
+/** Linha de lista com título, resumo e um texto à direita. */
+function linhaLista(ctx: CanvasRenderingContext2D, y: number, titulo: string, resumo: string, direita: string) {
+  caixa(ctx, 32, y, W - 64, 108, 28, CARD);
+  texto(ctx, titulo, 62, y + 48, "700 24px", BRANCO);
+  texto(ctx, resumo, 62, y + 80, "500 19px", CINZA);
+  texto(ctx, direita, W - 62, y + 62, "700 20px", CINZA, "right");
+}
+
+// Tela "Hoje": treino do dia, exercício aberto com o registro da série e os
+// próximos da lista.
+function telaHoje(ctx: CanvasRenderingContext2D) {
+  moldura(ctx, 0);
+
+  texto(ctx, "Bom treino,", 36, 128, "500 22px", CINZA);
+  texto(ctx, "Pedro", 36, 174, "800 40px", BRANCO);
+  ctx.fillStyle = SECUNDARIO;
+  ctx.beginPath();
+  ctx.arc(W - 64, 144, 30, 0, Math.PI * 2);
+  ctx.fill();
+  texto(ctx, "P", W - 64, 153, "700 24px", TEXTO, "center");
+
+  // Treino de hoje, com o progresso por exercício.
+  caixa(ctx, 32, 214, W - 64, 176, 34, CARD);
+  texto(ctx, "TREINO DE HOJE", 62, 262, "700 16px", CINZA);
+  texto(ctx, "Perna", 62, 316, "800 42px", BRANCO);
+  texto(ctx, "1 de 4 exercícios", W - 62, 312, "600 20px", CINZA, "right");
+  caixa(ctx, 62, 346, W - 124, 10, 5, SECUNDARIO);
+  caixa(ctx, 62, 346, (W - 124) * 0.25, 10, 5, BRANCO);
+
+  texto(ctx, "Exercícios de hoje", 36, 446, "700 22px", BRANCO);
+
+  // Exercício aberto: é aqui que a série é registrada.
+  const y0 = 470;
+  caixa(ctx, 32, y0, W - 64, 492, 34, CARD);
+  texto(ctx, "Agachamento livre", 62, y0 + 56, "700 26px", BRANCO);
+  texto(ctx, "4 séries · 6 a 8 reps", 62, y0 + 90, "500 19px", CINZA);
+  bolinhas(ctx, W - 62, y0 + 60, 2, 4);
+
+  const blocoW = (W - 124 - 14) / 2;
+  blocoPasso(ctx, 62, y0 + 118, blocoW, "CARGA (KG)", "85");
+  blocoPasso(ctx, 62 + blocoW + 14, y0 + 118, blocoW, "REPS", "6");
+
+  const qualidades = ["Boa", "Razoável", "Ruim"];
+  const pilulaW = (W - 124 - 20) / 3;
+  qualidades.forEach((q, i) => {
+    const px = 62 + i * (pilulaW + 10);
+    caixa(ctx, px, y0 + 288, pilulaW, 60, 30, i === 0 ? BRANCO : SECUNDARIO);
+    texto(ctx, q, px + pilulaW / 2, y0 + 326, "700 20px", i === 0 ? "#000000" : TEXTO, "center");
+  });
+
+  caixa(ctx, 62, y0 + 372, W - 124, 84, 42, BRANCO);
+  texto(ctx, "Salvar série 3", W / 2, y0 + 424, "800 26px", "#000000", "center");
+
+  linhaExercicio(ctx, 982, "Leg press", "3 séries · 10 a 12 reps", 0, 3);
+  linhaExercicio(ctx, 1106, "Stiff", "3 séries · 8 a 10 reps", 0, 3);
+}
+
+// Tela "Meu Treino": a semana em faixa e o treino do dia selecionado.
+function telaMeuTreino(ctx: CanvasRenderingContext2D) {
+  moldura(ctx, 1);
+  texto(ctx, "Meu Treino", 36, 158, "800 36px", BRANCO);
+
+  const dias = [
+    ["SEG", "Pe"],
+    ["TER", "Pn"],
+    ["QUA", "·"],
+    ["QUI", "Pe"],
+    ["SEX", "Pn"],
+    ["SÁB", "·"],
+    ["DOM", "·"],
+  ];
+  const celulaW = (W - 64 - 6 * 10) / 7;
+  dias.forEach(([dia, sigla], i) => {
+    const x = 32 + i * (celulaW + 10);
+    const ativo = i === 1;
+    caixa(ctx, x, 200, celulaW, 112, 24, ativo ? BRANCO : CARD);
+    texto(ctx, dia, x + celulaW / 2, 244, "700 15px", ativo ? "#555555" : CINZA, "center");
+    texto(ctx, sigla, x + celulaW / 2, 286, "800 22px", ativo ? "#000000" : sigla === "·" ? "#48484a" : BRANCO, "center");
+  });
+
+  texto(ctx, "TERÇA", 36, 388, "700 16px", CINZA);
+  caixa(ctx, W - 32 - 190, 352, 190, 56, 28, SECUNDARIO);
+  texto(ctx, "Trocar treino", W - 32 - 95, 388, "700 19px", TEXTO, "center");
+
+  texto(ctx, "Perna", 36, 476, "800 44px", BRANCO);
+  texto(ctx, "4 exercícios", W - 36, 470, "500 20px", CINZA, "right");
+
+  linhaLista(ctx, 510, "Agachamento livre", "4 × 6 a 8 · 3min · Quadríceps", "›");
+  linhaLista(ctx, 634, "Leg press", "3 × 10 a 12 · 2min · Quadríceps", "›");
+  linhaLista(ctx, 758, "Stiff", "3 × 8 a 10 · 2min · Posterior", "›");
+  linhaLista(ctx, 882, "Panturrilha em pé", "4 × 12 a 15 · 1min · Panturrilha", "›");
+
+  ctx.strokeStyle = "#3a3a3c";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([10, 8]);
+  roundRect(ctx, 32, 1008, W - 64, 84, 28);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  texto(ctx, "+ Adicionar exercício", W / 2, 1058, "700 20px", CINZA, "center");
+}
+
+// Tela de histórico de um exercício: a carga subindo sessão a sessão.
+function telaHistorico(ctx: CanvasRenderingContext2D) {
+  moldura(ctx, 2);
+  texto(ctx, "‹", 36, 160, "600 44px", TEXTO);
+  texto(ctx, "Agachamento livre", 76, 156, "800 30px", BRANCO);
+
+  caixa(ctx, 32, 200, W - 64, 520, 34, CARD);
+  texto(ctx, "CARGA", 62, 250, "700 16px", CINZA);
+  texto(ctx, "85 kg", 62, 326, "800 62px", BRANCO);
+  caixa(ctx, W - 62 - 120, 282, 120, 50, 25, BRANCO);
+  texto(ctx, "+5 kg", W - 62 - 60, 315, "800 20px", "#000000", "center");
+
+  const pontos = [0.18, 0.26, 0.26, 0.42, 0.5, 0.5, 0.68, 0.76, 1];
+  const gx = 72;
+  const gw = W - 144;
+  const gBase = 660;
+  const gAlt = 250;
+  ctx.strokeStyle = "#242426";
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 4; i++) {
+    const y = gBase - (gAlt / 3) * i;
+    ctx.beginPath();
+    ctx.moveTo(gx, y);
+    ctx.lineTo(gx + gw, y);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = BRANCO;
+  ctx.lineWidth = 5;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  pontos.forEach((p, i) => {
+    const x = gx + (gw / (pontos.length - 1)) * i;
+    const y = gBase - gAlt * p;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.fillStyle = BRANCO;
+  ctx.beginPath();
+  ctx.arc(gx + gw, gBase - gAlt, 11, 0, Math.PI * 2);
+  ctx.fill();
+
+  texto(ctx, "Últimas sessões", 36, 790, "700 22px", BRANCO);
+  linhaLista(ctx, 814, "85 kg × 6", "Hoje · Boa", "Recorde");
+  linhaLista(ctx, 938, "80 kg × 8", "Sexta · Boa", "");
+  linhaLista(ctx, 1062, "80 kg × 7", "Terça · Razoável", "");
+}
+
+// Tela "Progresso": constância das últimas semanas, recordes e séries por grupo.
+function telaProgresso(ctx: CanvasRenderingContext2D) {
+  moldura(ctx, 2);
+  texto(ctx, "Progresso", 36, 158, "800 36px", BRANCO);
+
+  caixa(ctx, 32, 200, W - 64, 290, 34, CARD);
+  texto(ctx, "FREQUÊNCIA", 62, 250, "700 16px", CINZA);
+  texto(ctx, "11 treinos", 62, 312, "800 42px", BRANCO);
+  texto(ctx, "últimas 12 semanas", W - 62, 250, "500 18px", CINZA, "right");
+  const niveis = [1, 2, 2, 1, 2, 2, 0, 2, 2, 2, 1, 2];
+  const qW = (W - 124 - 11 * 8) / 12;
+  niveis.forEach((n, i) => {
+    caixa(ctx, 62 + i * (qW + 8), 350, qW, qW, 9, n === 2 ? BRANCO : n === 1 ? "#48484a" : SECUNDARIO);
+  });
+  texto(ctx, "Branco é semana completa.", 62, 446, "500 18px", CINZA);
+
+  texto(ctx, "Recordes recentes", 36, 556, "700 22px", BRANCO);
+  linhaLista(ctx, 580, "Agachamento livre", "85 kg × 6 · hoje", "Recorde");
+  linhaLista(ctx, 704, "Leg press", "180 kg × 12 · sexta", "Recorde");
+
+  caixa(ctx, 32, 836, W - 64, 330, 34, CARD);
+  texto(ctx, "SÉRIES POR GRUPAMENTO", 62, 886, "700 16px", CINZA);
+  const grupos: [string, number, string][] = [
+    ["Quadríceps", 12, "12 · na faixa"],
+    ["Peito", 9, "9 · falta 1"],
+    ["Costas", 8, "8 · faltam 2"],
+  ];
+  grupos.forEach(([nome, series, situacao], i) => {
+    const y = 934 + i * 76;
+    texto(ctx, nome, 62, y, "600 22px", TEXTO);
+    texto(ctx, situacao, W - 62, y, "700 20px", series >= 10 ? BRANCO : CINZA, "right");
+    caixa(ctx, 62, y + 16, W - 124, 12, 6, SECUNDARIO);
+    ctx.fillStyle = "rgba(245,245,245,0.15)";
+    ctx.fillRect(62 + (W - 124) * 0.4, y + 16, (W - 124) * 0.4, 12);
+    caixa(ctx, 62, y + 16, ((W - 124) * series) / 25, 12, 6, BRANCO);
+  });
+}
+
+/**
+ * Uma tela por painel do palco: o celular troca de tela conforme a rolagem
+ * muda de painel. São desenhos à mão, sem vínculo com os componentes reais:
+ * quando uma tela do app mudar de cara, o desenho precisa acompanhar.
+ */
+const TELAS = [telaHoje, telaMeuTreino, telaHistorico, telaProgresso];
+
+/** Duração da troca de tela (ms). */
+const TROCA_MS = 520;
 
 function normalizeUVs(geometry: THREE.BufferGeometry) {
   const uv = geometry.attributes.uv as THREE.BufferAttribute;
@@ -196,14 +335,20 @@ function normalizeUVs(geometry: THREE.BufferGeometry) {
   uv.needsUpdate = true;
 }
 
-export function applyScreenMockup(model: THREE.Object3D, maxAnisotropy = 1) {
+export interface TelaHandle {
+  /** Troca a tela do celular pelo índice do painel (0 a 3), com transição. */
+  setTela: (indice: number) => void;
+  dispose: () => void;
+}
+
+export function applyScreenMockup(model: THREE.Object3D, maxAnisotropy = 1): TelaHandle | null {
   let screenMesh: THREE.Mesh | null = null;
   model.traverse((child) => {
     if ((child as THREE.Mesh).isMesh && child.name === SCREEN_MESH_NAME) {
       screenMesh = child as THREE.Mesh;
     }
   });
-  if (!screenMesh) return;
+  if (!screenMesh) return null;
   const mesh: THREE.Mesh = screenMesh;
 
   normalizeUVs(mesh.geometry as THREE.BufferGeometry);
@@ -212,11 +357,11 @@ export function applyScreenMockup(model: THREE.Object3D, maxAnisotropy = 1) {
   canvas.width = W * CANVAS_SCALE;
   canvas.height = H * CANVAS_SCALE;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return null;
   // Desenha em coordenadas "lógicas" (640x1440); o scale faz o traço real
-  // sair na resolução mais alta do canvas sem reescrever drawMockup.
+  // sair na resolução mais alta do canvas sem reescrever as telas.
   ctx.scale(CANVAS_SCALE, CANVAS_SCALE);
-  drawMockup(ctx);
+  TELAS[0](ctx);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -233,4 +378,43 @@ export function applyScreenMockup(model: THREE.Object3D, maxAnisotropy = 1) {
   mat.roughness = 0.35;
   mat.metalness = 0;
   mat.needsUpdate = true;
+
+  // Troca de tela com transição: a tela nova entra por cima da atual, subindo
+  // um pouco e ganhando opacidade. A tela nova é desenhada uma vez num canvas
+  // de apoio; desenhá-la direto com globalAlpha faria cada retângulo misturar
+  // sozinho com o que está embaixo e o card "vazaria" o fundo durante a troca.
+  const apoio = document.createElement("canvas");
+  apoio.width = canvas.width;
+  apoio.height = canvas.height;
+  const ctxApoio = apoio.getContext("2d");
+
+  let atual = 0;
+  let rafId = 0;
+
+  function setTela(indice: number) {
+    const alvo = Math.max(0, Math.min(TELAS.length - 1, indice));
+    if (alvo === atual || !ctx || !ctxApoio) return;
+    const anterior = atual;
+    atual = alvo;
+    cancelAnimationFrame(rafId);
+
+    ctxApoio.setTransform(CANVAS_SCALE, 0, 0, CANVAS_SCALE, 0, 0);
+    TELAS[alvo](ctxApoio);
+
+    const inicio = performance.now();
+    const quadro = (agora: number) => {
+      const t = Math.min(1, (agora - inicio) / TROCA_MS);
+      const suave = 1 - Math.pow(1 - t, 3);
+      TELAS[anterior](ctx);
+      ctx.save();
+      ctx.globalAlpha = suave;
+      ctx.drawImage(apoio, 0, (1 - suave) * 36, W, H);
+      ctx.restore();
+      texture.needsUpdate = true;
+      if (t < 1) rafId = requestAnimationFrame(quadro);
+    };
+    rafId = requestAnimationFrame(quadro);
+  }
+
+  return { setTela, dispose: () => cancelAnimationFrame(rafId) };
 }
