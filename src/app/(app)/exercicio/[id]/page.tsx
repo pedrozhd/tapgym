@@ -86,11 +86,12 @@ export default function ExercicioHistoricoPage() {
                 <TypographyEyebrow>CARGA E REPETIÇÕES</TypographyEyebrow>
                 <div className="flex shrink-0 items-center gap-3 text-[11px] font-semibold text-muted-foreground">
                   <span className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                    <span className="h-2 w-2 rounded-full bg-primary" />
                     Carga
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-info" />
+                    {/* Anel vazado: casa com a linha tracejada sem depender de cor. */}
+                    <span className="h-2 w-2 rounded-full border-[1.5px] border-muted-foreground" />
                     Reps
                   </span>
                 </div>
@@ -106,7 +107,7 @@ export default function ExercicioHistoricoPage() {
                       contentStyle={{
                         background: "var(--popover)",
                         border: "1px solid var(--border)",
-                        borderRadius: 8,
+                        borderRadius: 16,
                         fontSize: 12,
                         color: "var(--popover-foreground)",
                       }}
@@ -121,12 +122,10 @@ export default function ExercicioHistoricoPage() {
                       yAxisId="carga"
                       type="monotone"
                       dataKey="carga"
-                      // var(--primary), não hex: o hex fixo era o verde do tema
-                      // claro (morto), então a linha saía verde enquanto a
-                      // bolinha da legenda usa bg-primary e é lima no dark.
+                      // var(--primary), não hex: a linha tem que acompanhar a
+                      // bolinha da legenda, que usa bg-primary.
                       stroke="var(--primary)"
                       strokeWidth={2}
-                      style={{ filter: "drop-shadow(0 0 6px var(--primary))" }}
                       dot={(props: { cx?: number; cy?: number; index?: number }) => {
                         const isLast = props.index === seriesAntigaPrimeiro.length - 1;
                         if (!isLast || props.cx == null || props.cy == null) return <g key={props.index} />;
@@ -137,7 +136,6 @@ export default function ExercicioHistoricoPage() {
                             cy={props.cy}
                             r={3}
                             fill="var(--primary)"
-                            style={{ filter: "drop-shadow(0 0 5px var(--primary))" }}
                           />
                         );
                       }}
@@ -147,11 +145,11 @@ export default function ExercicioHistoricoPage() {
                       yAxisId="reps"
                       type="monotone"
                       dataKey="reps"
-                      stroke="var(--info)"
+                      stroke="var(--muted-foreground)"
                       strokeWidth={2}
                       strokeDasharray="4 3"
                       dot={false}
-                      activeDot={{ r: 4, fill: "var(--info)" }}
+                      activeDot={{ r: 4, fill: "var(--muted-foreground)" }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -231,7 +229,7 @@ export default function ExercicioHistoricoPage() {
                         type="button"
                         onClick={() => setSerieEditando(s)}
                         aria-label={`Editar série de ${formatDataSerie(s.data)}: ${formatCarga(s.carga)} kg por ${s.reps} repetições`}
-                        className="flex min-h-11 w-full items-center justify-between rounded-xl bg-card px-4 py-3 text-left active:opacity-70"
+                        className="flex min-h-11 w-full items-center justify-between rounded-2xl bg-card px-4 py-3 text-left active:opacity-70"
                       >
                         <span className="w-16 shrink-0 text-[13px] text-muted-foreground">{formatDataSerie(s.data)}</span>
                         <span className="flex-1 text-center text-[15px] font-bold">{formatCarga(s.carga)} kg</span>
