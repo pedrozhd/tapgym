@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Calendar, Hand, Lock, Target, TrendingUp, Zap } from "lucide-react";
+import { Calendar, Check, Hand, Lock, Target, TrendingUp, Zap } from "lucide-react";
 import LandingHero from "@/components/marketing/landing-hero";
 import { LandingTestimonialsLazy } from "@/components/marketing/landing-testimonials-lazy";
 import { SairButton } from "@/components/auth/sair-button";
@@ -202,7 +202,7 @@ export default async function LandingPage({
             <ul className="mt-6 flex flex-col gap-2.5 text-[14px]">
               {PLANO.beneficios.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span className="text-primary" aria-hidden="true">✓</span>
+                  <Check size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
                   {item}
                 </li>
               ))}
