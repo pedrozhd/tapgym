@@ -1,6 +1,6 @@
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 
-/** Exemplos ilustrativos — não são depoimentos reais até haver autorização. */
+/** Exemplos ilustrativos, não são depoimentos reais até haver autorização. */
 const TESTIMONIALS = [
   {
     author: { name: "Marina Costa", handle: "@marinatreina" },

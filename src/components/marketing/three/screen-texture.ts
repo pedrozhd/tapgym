@@ -3,7 +3,7 @@ import * as THREE from "three";
 const SCREEN_MESH_NAME = "baf05346569e3be49c2a";
 const W = 640;
 const H = 1440;
-// A malha da tela amplia essa textura no 3D — sem essa folga de resolução
+// A malha da tela amplia essa textura no 3D, sem essa folga de resolução
 // (e o ctx.scale abaixo) o texto sai borrado. 2x (1280x2880) é suficiente
 // pro tamanho que o celular ocupa na cena sem chegar perto do limite de
 // textura de GPUs mais antigas (tipicamente 4096px por lado).
@@ -28,36 +28,36 @@ function drawExerciseRow(
   load: string,
   progress: number,
 ) {
-  ctx.fillStyle = "#ededed";
+  ctx.fillStyle = "#f5f5f5";
   ctx.font = "600 22px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "left";
   ctx.fillText(name, x, y);
 
-  ctx.fillStyle = "#8a8f94";
+  ctx.fillStyle = "#8e8e93";
   ctx.font = "600 20px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "right";
   ctx.fillText(load, x + w, y);
 
   const barY = y + 16;
-  ctx.fillStyle = "rgba(237,237,237,0.1)";
+  ctx.fillStyle = "rgba(245,245,245,0.1)";
   roundRect(ctx, x, barY, w, 4, 2);
   ctx.fill();
-  ctx.fillStyle = "#d6ff3f";
+  ctx.fillStyle = "#ffffff";
   roundRect(ctx, x, barY, w * progress, 4, 2);
   ctx.fill();
 }
 
 // Mockup do dashboard desenhado no canvas e usado como textura da tela do
-// iPhone. Já usa a paleta nova (#08090b / #d6ff3f). Trocar por um export de
+// iPhone. Já usa a paleta preto e branco do app. Trocar por um export de
 // design real (imagem) no futuro mantém o pipeline (UV remap + wiring) igual.
 function drawMockup(ctx: CanvasRenderingContext2D) {
   const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, "#111317");
-  grad.addColorStop(1, "#0a0b0d");
+  grad.addColorStop(0, "#121212");
+  grad.addColorStop(1, "#000000");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = "#ededed";
+  ctx.fillStyle = "#f5f5f5";
   ctx.font = "600 22px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("9:41", 36, 56);
@@ -70,17 +70,17 @@ function drawMockup(ctx: CanvasRenderingContext2D) {
   ctx.textAlign = "left";
   ctx.fillText("TapGym", 36, 130);
 
-  ctx.strokeStyle = "rgba(237,237,237,0.15)";
+  ctx.strokeStyle = "rgba(245,245,245,0.15)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.arc(W - 60, 118, 22, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = "#8a8f94";
+  ctx.fillStyle = "#8e8e93";
   ctx.font = "600 20px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("P", W - 60, 126);
 
-  ctx.fillStyle = "#8a8f94";
+  ctx.fillStyle = "#8e8e93";
   ctx.font = "400 22px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("Bom treino, Pedro.", 36, 180);
@@ -89,11 +89,11 @@ function drawMockup(ctx: CanvasRenderingContext2D) {
   const cardY = 212;
   const cardW = W - 64;
   const cardH = 420;
-  ctx.fillStyle = "#16181c";
+  ctx.fillStyle = "#1c1c1e";
   roundRect(ctx, cardX, cardY, cardW, cardH, 28);
   ctx.fill();
 
-  ctx.fillStyle = "#d6ff3f";
+  ctx.fillStyle = "#ffffff";
   ctx.font = "700 18px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "left";
   ctx.save();
@@ -105,17 +105,17 @@ function drawMockup(ctx: CanvasRenderingContext2D) {
   ctx.font = "700 76px -apple-system, Segoe UI, sans-serif";
   ctx.fillText("82,5", cardX + 36, cardY + 150);
   ctx.font = "600 32px -apple-system, Segoe UI, sans-serif";
-  ctx.fillStyle = "#8a8f94";
+  ctx.fillStyle = "#8e8e93";
   ctx.fillText("kg", cardX + 232, cardY + 150);
 
   const pillW = 118;
   const pillH = 40;
   const pillX = cardX + 36;
   const pillY = cardY + 178;
-  ctx.fillStyle = "#d6ff3f";
+  ctx.fillStyle = "#ffffff";
   roundRect(ctx, pillX, pillY, pillW, pillH, 20);
   ctx.fill();
-  ctx.fillStyle = "#08090b";
+  ctx.fillStyle = "#000000";
   ctx.font = "700 20px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("+2,5 kg", pillX + pillW / 2, pillY + 27);
@@ -131,12 +131,12 @@ function drawMockup(ctx: CanvasRenderingContext2D) {
     const bh = maxBarH * v;
     const bx = chartX + i * (barW + barGap);
     const by = chartBottom - bh;
-    ctx.fillStyle = i === bars.length - 1 ? "#d6ff3f" : "rgba(237,237,237,0.18)";
+    ctx.fillStyle = i === bars.length - 1 ? "#ffffff" : "rgba(245,245,245,0.18)";
     roundRect(ctx, bx, by, barW, bh, 6);
     ctx.fill();
   });
 
-  ctx.fillStyle = "#8a8f94";
+  ctx.fillStyle = "#8e8e93";
   ctx.font = "400 18px -apple-system, Segoe UI, sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("Próximos exercícios", 36, cardY + cardH + 56);
@@ -154,9 +154,9 @@ function drawMockup(ctx: CanvasRenderingContext2D) {
 
   const navH = 110;
   const navY = H - navH;
-  ctx.fillStyle = "#111317";
+  ctx.fillStyle = "#121212";
   ctx.fillRect(0, navY, W, navH);
-  ctx.strokeStyle = "rgba(237,237,237,0.08)";
+  ctx.strokeStyle = "rgba(245,245,245,0.08)";
   ctx.beginPath();
   ctx.moveTo(0, navY);
   ctx.lineTo(W, navY);
@@ -167,7 +167,7 @@ function drawMockup(ctx: CanvasRenderingContext2D) {
   icons.forEach((_icon, i) => {
     const cx = slot * i + slot / 2;
     const cy = navY + navH / 2;
-    ctx.fillStyle = i === 0 ? "#d6ff3f" : "rgba(237,237,237,0.35)";
+    ctx.fillStyle = i === 0 ? "#ffffff" : "rgba(245,245,245,0.35)";
     ctx.beginPath();
     ctx.arc(cx, cy, 12, 0, Math.PI * 2);
     ctx.fill();

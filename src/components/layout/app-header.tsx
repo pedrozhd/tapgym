@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Zap } from "lucide-react";
+import { ArrowLeft, Zap } from "lucide-react";
 import { ShortcutDialog } from "@/components/layout/shortcut-dialog";
 import { useAppStore } from "@/lib/store";
 import { useIOS } from "@/lib/use-ios";
@@ -45,7 +45,7 @@ export function AppHeader({
               type="button"
               onClick={() => setShortcutOpen(true)}
               aria-label="Atalho do iPhone"
-              className="shadow-soft-elevated flex h-10 w-10 items-center justify-center rounded-full bg-card text-primary"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-card text-primary"
             >
               <Zap size={16} />
             </button>
@@ -54,7 +54,7 @@ export function AppHeader({
             type="button"
             onClick={onAvatarClick}
             aria-label={avisosNaoLidos > 0 ? `Conta, ${avisosNaoLidos} aviso novo` : "Conta"}
-            className="shadow-soft-elevated relative flex h-10 w-10 items-center justify-center rounded-full bg-card text-[15px] font-bold"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-card text-[15px] font-bold"
           >
             {inicial}
             {/* Badge estilo ícone do iOS: pousado no canto do avatar, não dentro
@@ -76,16 +76,16 @@ export function AppHeader({
   }
 
   if (variant === "back") {
-    const backButtonClassName = "-ml-1 flex h-9 w-9 shrink-0 items-center justify-center text-xl";
+    const backButtonClassName = "-ml-2.5 flex h-11 w-11 shrink-0 items-center justify-center active:opacity-70";
     return (
       <header className="flex flex-none items-center gap-2 px-5 pt-5 pb-3.5">
         {onBack ? (
           <button type="button" onClick={onBack} aria-label="Voltar" className={backButtonClassName}>
-            ←
+            <ArrowLeft size={22} aria-hidden="true" />
           </button>
         ) : (
           <Link href={backHref} aria-label="Voltar" className={backButtonClassName}>
-            ←
+            <ArrowLeft size={22} aria-hidden="true" />
           </Link>
         )}
         <h1 className="flex-1 truncate text-[17px] font-bold tracking-tight">{title}</h1>

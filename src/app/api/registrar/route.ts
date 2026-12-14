@@ -16,12 +16,12 @@ interface RegistrarBody {
 }
 
 /**
- * POST /api/registrar — registra uma série vinda do Shortcut do iOS.
+ * POST /api/registrar: registra uma série vinda do Shortcut do iOS.
  * `token` é o `profiles.api_token` de cada usuário.
  *
  * A tabela `series` não guarda user_id (posse é só via exercicio_id ->
  * exercicios.user_id). Como esta rota usa a service role key, que ignora RLS,
- * é a checagem abaixo — não o banco — que impede um token válido de gravar
+ * é a checagem abaixo, não o banco, que impede um token válido de gravar
  * uma série em um exercício de outro usuário.
  *
  * Responde sempre 200, com erro no corpo. Ver `src/lib/atalho.ts`.
@@ -68,7 +68,7 @@ export const POST = rotaAtalho(async (request: NextRequest) => {
   }
 
   // Esta rota não passa pelo middleware (nem por RLS, por usar a service role
-  // key), então o paywall precisa ser checado aqui — senão o atalho continua
+  // key), então o paywall precisa ser checado aqui, senão o atalho continua
   // gravando séries depois de a assinatura ser cancelada ou ficar em atraso.
   if (!temAcesso(profile)) {
     return falha(402, "Assinatura inativa, reative no app");

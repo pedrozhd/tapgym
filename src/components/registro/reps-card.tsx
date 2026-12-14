@@ -1,45 +1,46 @@
-import { SoftCard } from "@/components/ui/soft-card";
+import { Minus, Plus } from "lucide-react";
+import { BOTAO_PASSO } from "@/components/registro/carga-card";
 import { TypographyEyebrow } from "@/components/ui/typography";
 
 interface RepsCardProps {
   reps: number;
   repMin: number;
   repMax: number;
-  onTap: () => void;
-  onMinus: () => void;
+  onChange: (reps: number) => void;
 }
 
-export function RepsCard({ reps, repMin, repMax, onTap, onMinus }: RepsCardProps) {
+// Menos e mais explícitos. Antes o card inteiro era um botão de +1 com um
+// "menos" (span role=button) dentro dele: botão dentro de botão, ruim de
+// teclado e de leitor de tela.
+export function RepsCard({ reps, repMin, repMax, onChange }: RepsCardProps) {
   return (
-    <SoftCard
-      as="button"
-      type="button"
-      onClick={onTap}
-      className="flex flex-col items-stretch gap-1.5 p-4 text-left"
-    >
-      <div className="flex items-center justify-between">
-        <TypographyEyebrow>REPETIÇÕES {repMin && repMax ? `(${repMin}–${repMax})` : ""}</TypographyEyebrow>
-        <span
-          role="button"
-          tabIndex={0}
-          onClick={(e) => {
-            e.stopPropagation();
-            onMinus();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.stopPropagation();
-              onMinus();
-            }
-          }}
+    <div className="flex min-w-0 flex-col gap-2 rounded-2xl bg-secondary p-3">
+      <TypographyEyebrow>REPS {repMin && repMax ? `(${repMin}–${repMax})` : ""}</TypographyEyebrow>
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => onChange(Math.max(0, reps - 1))}
+          className={BOTAO_PASSO}
           aria-label="Diminuir repetições"
-          className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-input bg-secondary text-xl text-muted-foreground"
         >
-          −
+          <Minus size={18} aria-hidden="true" />
+        </button>
+        <span
+          aria-live="polite"
+          aria-label={`${reps} repetições`}
+          className="min-w-0 flex-1 text-center text-2xl font-extrabold tracking-tight tabular-nums"
+        >
+          {reps}
         </span>
+        <button
+          type="button"
+          onClick={() => onChange(reps + 1)}
+          className={BOTAO_PASSO}
+          aria-label="Aumentar repetições"
+        >
+          <Plus size={18} aria-hidden="true" />
+        </button>
       </div>
-      <div className="py-1.5 text-center text-[56px] leading-none font-extrabold tracking-tight">{reps}</div>
-      <p className="text-center text-xs text-muted-foreground/70">+1 por toque</p>
-    </SoftCard>
+    </div>
   );
 }

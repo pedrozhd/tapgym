@@ -10,12 +10,12 @@ import { createClient } from "@/lib/supabase/client";
  *
  * No paywall ele não é opcional: o middleware redireciona toda rota do app
  * pra `/assinar` enquanto não há assinatura, e `/login` devolve quem está
- * logado pra `/dashboard` — que devolve pro paywall. Sem esta saída, quem não
+ * logado pra `/dashboard`, que devolve pro paywall. Sem esta saída, quem não
  * quer pagar fica preso e não consegue nem trocar de conta.
  */
 export function SairButton({
   className,
-  /** Pra onde ir depois de sair. Na LP é a própria "/" — deslogar ali não deve
+  /** Pra onde ir depois de sair. Na LP é a própria "/", deslogar ali não deve
    *  arrastar o visitante pra uma tela de login que ele não pediu. */
   redirectTo = "/login",
 }: {

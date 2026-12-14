@@ -1,12 +1,16 @@
 "use client";
 
 import { useState, type HTMLAttributes } from "react";
-import { GripVertical, Link2, X } from "lucide-react";
+import { ChevronRight, GripVertical, Link2 } from "lucide-react";
 import { BlurCommitInput } from "@/components/ui/blur-commit-input";
-import { DescansoSelect } from "@/components/treino/descanso-select";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { TypographyEyebrow, TypographyH4, TypographyMuted } from "@/components/ui/typography";
+import { DescansoSelect, rotuloDescanso } from "@/components/treino/descanso-select";
 import { GrupoMuscularSelect } from "@/components/treino/grupo-muscular-select";
 import { RemoverExercicioDialog } from "@/components/treino/remover-exercicio-dialog";
 import { VariacaoControl } from "@/components/treino/variacao-control";
+import { LABEL_GRUPO_MUSCULAR } from "@/lib/grupos-musculares";
 import type { ExercicioVariacao, ExercicioVariacaoDia, GrupoMuscular } from "@/lib/types";
 
 interface TreinoExercicioRowProps {
@@ -63,97 +67,122 @@ export function TreinoExercicioRow({
   onRemoveVariacao,
   dragHandleProps,
 }: TreinoExercicioRowProps) {
+  const [editando, setEditando] = useState(false);
   const [confirmandoRemocao, setConfirmandoRemocao] = useState(false);
 
+  const resumo = [
+    numSeries
+      ? repMin && repMax
+        ? `${numSeries} × ${repMin} a ${repMax}`
+        : `${numSeries} ${numSeries === 1 ? "série" : "séries"}`
+      : null,
+    descansoSegundos ? rotuloDescanso(descansoSegundos) : null,
+    grupoMuscular ? LABEL_GRUPO_MUSCULAR[grupoMuscular] : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
-    // gap-2.5 e py-3: com gap-1.5/py-2.5 o badge de grupamento encostava na
-    // linha de séries e na borda de baixo do card. O respiro também deixa a
-    // área de toque esticada do badge (44px) não invadir os inputs de reps.
-    <div className="shadow-soft-subtle flex flex-col gap-2.5 rounded-xl bg-background px-3.5 py-3">
-      <div className="flex items-center gap-2.5">
-        <button
-          type="button"
-          aria-label="Arrastar para reordenar"
-          className="flex-none touch-none text-muted-foreground active:opacity-60"
-          {...dragHandleProps}
-        >
-          <GripVertical size={16} />
-        </button>
+    // Linha de leitura: nome e prescrição resumida. A edição mora na folha que
+    // abre ao tocar, onde os campos têm tamanho de dedo. Antes a linha inteira
+    // era um formulário sempre aberto, com inputs de 28px e três seletores.
+    <div className="flex items-center rounded-2xl bg-card">
+      <button
+        type="button"
+        aria-label="Arrastar para reordenar"
+        className="flex h-full min-h-[60px] w-10 flex-none touch-none items-center justify-center text-muted-foreground active:opacity-60"
+        {...dragHandleProps}
+      >
+        <GripVertical size={16} aria-hidden="true" />
+      </button>
 
-        <BlurCommitInput
-          value={nome}
-          onCommit={onRename}
-          placeholder="Exercício"
-          className="h-auto min-w-0 flex-1 border-none bg-transparent px-0 py-1 text-sm font-semibold shadow-none focus-visible:ring-0 dark:bg-transparent"
-        />
-
-        {compartilhadoCom.length > 0 && (
-          <span
-            className="shrink-0 text-muted-foreground"
-            title={`Mesmo exercício também em: ${compartilhadoCom.join(", ")}`}
-          >
+      <button
+        type="button"
+        onClick={() => setEditando(true)}
+        aria-label={`Editar ${nome || "exercício"}`}
+        className="flex min-h-[60px] min-w-0 flex-1 items-center justify-between gap-2 py-3 pr-4 text-left active:opacity-80"
+      >
+        <span className="min-w-0">
+          <TypographyH4 className="truncate leading-tight">{nome || "Exercício sem nome"}</TypographyH4>
+          <TypographyMuted className="mt-0.5 truncate">{resumo || "Toque para definir séries e reps"}</TypographyMuted>
+        </span>
+        <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground">
+          {compartilhadoCom.length > 0 && (
             <Link2 size={14} aria-label={`Mesmo exercício também em: ${compartilhadoCom.join(", ")}`} />
-          </span>
-        )}
+          )}
+          <ChevronRight size={18} aria-hidden="true" />
+        </span>
+      </button>
 
-        <button
-          type="button"
-          onClick={() => setConfirmandoRemocao(true)}
-          aria-label="Remover exercício"
-          className="shrink-0 px-1 text-muted-foreground active:opacity-60"
-        >
-          <X size={16} />
-        </button>
-      </div>
+      <Sheet open={editando} onOpenChange={setEditando}>
+        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-3xl border-border bg-card">
+          <SheetHeader>
+            <SheetTitle>Editar exercício</SheetTitle>
+            <SheetDescription>
+              {compartilhadoCom.length > 0
+                ? `Também está em: ${compartilhadoCom.join(", ")}. O nome e o grupamento mudam nos dois.`
+                : "As mudanças são salvas ao sair de cada campo."}
+            </SheetDescription>
+          </SheetHeader>
 
-      <div className="flex items-center gap-1.5 pl-[26px] text-xs text-muted-foreground">
-        <BlurCommitInput
-          value={numSeries ? String(numSeries) : ""}
-          onCommit={(v) => onNumSeriesChange(Number(v) || 0)}
-          inputMode="numeric"
-          placeholder="3"
-          aria-label="Número de séries"
-          className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
-        />
-        <span className="shrink-0">séries de</span>
-        <BlurCommitInput
-          value={repMin ? String(repMin) : ""}
-          onCommit={(v) => onRepMinChange(Number(v) || 0)}
-          inputMode="numeric"
-          placeholder="5"
-          aria-label="Repetições mínimas"
-          className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
-        />
-        <span className="shrink-0">–</span>
-        <BlurCommitInput
-          value={repMax ? String(repMax) : ""}
-          onCommit={(v) => onRepMaxChange(Number(v) || 0)}
-          inputMode="numeric"
-          placeholder="8"
-          aria-label="Repetições máximas"
-          className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
-        />
-        <span className="shrink-0">reps</span>
-      </div>
+          <div className="flex max-h-[70vh] flex-col gap-3 overflow-y-auto px-4 pb-4">
+            <BlurCommitInput
+              value={nome}
+              onCommit={onRename}
+              placeholder="Nome do exercício"
+              aria-label="Nome do exercício"
+              className="h-12 rounded-2xl border-border bg-secondary px-3.5 text-base font-semibold"
+            />
 
-      {/* Os tres controles dividem uma linha. Antes o grupamento ficava
-          sozinho aqui, com duas linhas de chips de descanso acima e a lista
-          de variacoes (240px com tres) abaixo. DescansoSelect devolve null
-          fora do iOS e some daqui sem deixar buraco. */}
-      <div className="flex flex-wrap items-center gap-2 pl-[26px]">
-        <GrupoMuscularSelect value={grupoMuscular} onChange={onGrupoMuscularChange} />
-        <DescansoSelect value={descansoSegundos} onChange={onDescansoChange} />
-        <VariacaoControl
-          nomeExercicio={nome}
-          variacoes={variacoes}
-          variacoesDia={variacoesDia}
-          variacaoHojeId={variacaoHojeId}
-          onEscolherVariacaoHoje={onEscolherVariacaoHoje}
-          onAddVariacao={onAddVariacao}
-          onRenameVariacao={onRenameVariacao}
-          onRemoveVariacao={onRemoveVariacao}
-        />
-      </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { rotulo: "Séries", valor: numSeries, placeholder: "3", onCommit: onNumSeriesChange },
+                { rotulo: "Reps mín", valor: repMin, placeholder: "5", onCommit: onRepMinChange },
+                { rotulo: "Reps máx", valor: repMax, placeholder: "8", onCommit: onRepMaxChange },
+              ].map((campo) => (
+                <label key={campo.rotulo} className="flex flex-col gap-1.5 rounded-2xl bg-secondary p-3">
+                  <TypographyEyebrow>{campo.rotulo}</TypographyEyebrow>
+                  <BlurCommitInput
+                    value={campo.valor ? String(campo.valor) : ""}
+                    onCommit={(v) => campo.onCommit(Number(v) || 0)}
+                    inputMode="numeric"
+                    placeholder={campo.placeholder}
+                    className="h-11 border-none bg-transparent px-0 text-center text-2xl font-extrabold tabular-nums shadow-none"
+                  />
+                </label>
+              ))}
+            </div>
+
+            {/* DescansoSelect devolve null fora do iOS e some daqui sem deixar
+                buraco. */}
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-secondary px-3.5 py-3.5">
+              <GrupoMuscularSelect value={grupoMuscular} onChange={onGrupoMuscularChange} />
+              <DescansoSelect value={descansoSegundos} onChange={onDescansoChange} />
+              <VariacaoControl
+                nomeExercicio={nome}
+                variacoes={variacoes}
+                variacoesDia={variacoesDia}
+                variacaoHojeId={variacaoHojeId}
+                onEscolherVariacaoHoje={onEscolherVariacaoHoje}
+                onAddVariacao={onAddVariacao}
+                onRenameVariacao={onRenameVariacao}
+                onRemoveVariacao={onRemoveVariacao}
+              />
+            </div>
+
+            <Button onClick={() => setEditando(false)} className="h-[52px] w-full text-[15px] font-bold">
+              Pronto
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setConfirmandoRemocao(true)}
+              className="h-11 w-full text-[13px] text-destructive hover:text-destructive"
+            >
+              Remover do treino
+            </Button>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <RemoverExercicioDialog
         open={confirmandoRemocao}

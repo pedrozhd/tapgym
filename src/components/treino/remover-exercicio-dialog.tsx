@@ -26,7 +26,7 @@ export function RemoverExercicioDialog({
 }: RemoverExercicioDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[340px] rounded-2xl border-border bg-card">
+      <DialogContent className="max-w-[340px] rounded-3xl border-border bg-card">
         <DialogHeader>
           <DialogTitle>Remover {nomeExercicio || "exercício"}?</DialogTitle>
           <DialogDescription className="leading-relaxed">
@@ -43,7 +43,7 @@ export function RemoverExercicioDialog({
               onDesvincular();
               onOpenChange(false);
             }}
-            className="h-11 rounded-xl"
+            className="h-11"
           >
             Desvincular (mantém histórico)
           </Button>
@@ -53,7 +53,7 @@ export function RemoverExercicioDialog({
               onApagarDefinitivamente();
               onOpenChange(false);
             }}
-            className="h-11 rounded-xl"
+            className="h-11"
           >
             Apagar completamente
           </Button>

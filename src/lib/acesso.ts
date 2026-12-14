@@ -48,7 +48,7 @@ export function naoPrecisaAssinar(perfil: PerfilAcesso | null | undefined): bool
 }
 
 /** Dias inteiros que faltam do teste. 0 quando não há teste vigente ou
- *  quando a pessoa já assinou / é isenta — o contador some do dashboard. */
+ *  quando a pessoa já assinou / é isenta, o contador some do dashboard. */
 export function diasRestantesTrial(perfil: PerfilAcesso | null | undefined): number {
   if (naoPrecisaAssinar(perfil)) return 0;
   if (!trialVigente(perfil)) return 0;

@@ -87,7 +87,7 @@ export function VariacaoDoDiaControl({
             const v = e.target.value;
             void escolher(v === "" ? null : v);
           }}
-          className="absolute inset-0 z-10 cursor-pointer appearance-none opacity-0 disabled:cursor-wait"
+          className="peer absolute inset-0 z-10 cursor-pointer appearance-none opacity-0 disabled:cursor-wait"
         >
           <option value="">Padrão</option>
           {variacoes.map((v) => (
@@ -98,12 +98,12 @@ export function VariacaoDoDiaControl({
         </select>
         <span
           aria-hidden
-          className="pointer-events-none flex min-h-11 w-full items-center justify-between rounded-xl bg-secondary px-3.5 text-[13px] font-semibold text-muted-foreground"
+          className="pointer-events-none flex min-h-11 w-full items-center justify-between rounded-2xl bg-secondary px-3.5 text-[13px] font-semibold text-muted-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring"
         >
           <span>
             {rotuloPrefixo}: {rotulo}
           </span>
-          <ChevronDown className="opacity-60" size={16} />
+          <ChevronDown size={16} />
         </span>
       </span>
 
@@ -115,12 +115,12 @@ export function VariacaoDoDiaControl({
             maxLength={40}
             autoComplete="off"
             placeholder="Ex.: Outra máquina ou com halter/barra"
-            className="h-11 rounded-xl px-3.5 text-base"
+            className="h-11 rounded-2xl px-3.5 text-base"
           />
           <Button
             disabled={!limpo || criando}
             onClick={() => void criarESelecionar()}
-            className="shadow-soft-elevated h-11 w-full rounded-xl"
+            className="h-11 w-full"
           >
             {criando ? "Salvando..." : rotuloPrefixo === "Hoje" ? "Criar e usar hoje" : "Criar e usar"}
           </Button>

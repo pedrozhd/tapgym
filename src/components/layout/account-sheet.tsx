@@ -89,7 +89,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
       await navigator.clipboard.writeText(token);
     } catch {
       // Safari nega a área de transferência fora de contexto seguro / sem
-      // gesto direto — sem este catch a promise rejeitava sem ninguém saber.
+      // gesto direto, sem este catch a promise rejeitava sem ninguém saber.
       setErroCopia(true);
       return;
     }
@@ -132,19 +132,19 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
   return (
     <>
       <Sheet open={open} onOpenChange={handleOpenChange}>
-        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-2xl border-border bg-card">
+        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-3xl border-border bg-card">
           <SheetHeader>
             <SheetTitle>Conta</SheetTitle>
             <SheetDescription>{email ?? "Sem e-mail"}</SheetDescription>
           </SheetHeader>
 
           <div className="px-4">
-            {/* Mesmo contador do badge no avatar do AppHeader — este é o
+            {/* Mesmo contador do badge no avatar do AppHeader, este é o
                 lugar de fato, aquele é só o aviso de "tem algo novo aqui". */}
             <button
               type="button"
               onClick={() => setAvisosOpen(true)}
-              className="flex w-full items-center justify-between rounded-xl border border-border bg-background px-3.5 py-3"
+              className="flex w-full items-center justify-between rounded-2xl bg-secondary px-3.5 py-3"
             >
               <span className="flex items-center gap-2.5 text-sm font-bold">
                 <Bell size={16} className="text-muted-foreground" aria-hidden />
@@ -164,7 +164,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
               value={nome ?? ""}
               onCommit={onCommitNome}
               placeholder="Como quer ser chamado?"
-              className="h-11 rounded-xl border-border bg-background px-3 text-sm"
+              className="h-11 rounded-2xl border-border bg-secondary px-3 text-sm"
             />
             {erroNome && <p className="text-xs text-destructive">{erroNome}</p>}
           </div>
@@ -173,7 +173,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
             <TypographyEyebrow>TOKEN DO SHORTCUT</TypographyEyebrow>
             {/* min-w-0 nos dois níveis, mesma razão do shortcut-dialog: sem isso a
                 largura mínima do token vence o `truncate` e estica o container. */}
-            <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-background px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl bg-secondary px-3 py-2">
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
                 {token ?? "Carregando..."}
               </span>
@@ -181,7 +181,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                 variant="outline"
                 onClick={onCopiar}
                 disabled={!token}
-                className="h-11 shrink-0 rounded-lg px-3"
+                className="h-11 shrink-0 px-3"
               >
                 {copiado ? "Copiado!" : "Copiar"}
               </Button>
@@ -197,7 +197,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                 compartilhado ou vazado era permanente: a coluna tem default no
                 banco e a tela só mostrava e copiava. */}
             {confirmandoRotacao ? (
-              <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-3">
+              <div className="flex flex-col gap-2 rounded-2xl bg-secondary p-3">
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   O token atual para de funcionar na hora. Você vai precisar colar o novo no atalho do iPhone,
                   senão ele deixa de registrar.
@@ -207,7 +207,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="ghost"
                     onClick={() => setConfirmandoRotacao(false)}
                     disabled={rotacionando}
-                    className="h-11 flex-1 rounded-lg"
+                    className="h-11 flex-1"
                   >
                     Cancelar
                   </Button>
@@ -215,7 +215,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="destructive"
                     onClick={onRotacionar}
                     disabled={rotacionando}
-                    className="h-11 flex-1 rounded-lg font-bold"
+                    className="h-11 flex-1 font-bold"
                   >
                     {rotacionando ? "Gerando..." : "Gerar"}
                   </Button>
@@ -226,7 +226,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                 variant="ghost"
                 onClick={() => setConfirmandoRotacao(true)}
                 disabled={!token}
-                className="h-11 w-full rounded-lg text-[13px]"
+                className="h-11 w-full text-[13px]"
               >
                 Gerar novo token
               </Button>
@@ -250,7 +250,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
 
             {perfil?.stripe_customer_id ? (
               <form action="/api/stripe/portal" method="POST">
-                <Button type="submit" variant="outline" className="h-11 w-full rounded-xl">
+                <Button type="submit" variant="outline" className="h-11 w-full">
                   Gerenciar assinatura
                 </Button>
               </form>
@@ -265,16 +265,16 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
               // também não servia: durante o teste o middleware manda quem está
               // logado de volta pro /dashboard.
               <form action="/api/stripe/checkout" method="POST">
-                <Button type="submit" className="h-11 w-full rounded-xl font-bold">
+                <Button type="submit" className="h-11 w-full font-bold">
                   Assinar agora
                 </Button>
               </form>
             ) : null}
-            <SairButton className="h-11 w-full rounded-xl" />
+            <SairButton className="h-11 w-full" />
 
             {erroExclusao && <p className="text-xs text-destructive">{erroExclusao}</p>}
             {confirmandoExclusao ? (
-              <div className="flex flex-col gap-2 rounded-xl border border-destructive/40 bg-background p-3">
+              <div className="flex flex-col gap-2 rounded-2xl border border-destructive/40 bg-secondary p-3">
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   Apaga treinos, histórico e a conta. Assinatura deixa de cobrar. Não tem volta. Dúvidas:{" "}
                   {CONTATO_EMAIL}
@@ -284,7 +284,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="ghost"
                     onClick={() => setConfirmandoExclusao(false)}
                     disabled={excluindo}
-                    className="h-11 flex-1 rounded-lg"
+                    className="h-11 flex-1"
                   >
                     Cancelar
                   </Button>
@@ -292,7 +292,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="destructive"
                     onClick={onExcluirConta}
                     disabled={excluindo}
-                    className="h-11 flex-1 rounded-lg font-bold"
+                    className="h-11 flex-1 font-bold"
                   >
                     {excluindo ? "Excluindo..." : "Excluir de vez"}
                   </Button>
@@ -305,7 +305,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                   setErroExclusao(null);
                   setConfirmandoExclusao(true);
                 }}
-                className="h-11 w-full rounded-lg text-[13px] text-destructive hover:text-destructive"
+                className="h-11 w-full text-[13px] text-destructive hover:text-destructive"
               >
                 Excluir conta
               </Button>

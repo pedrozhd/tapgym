@@ -48,8 +48,8 @@ export async function initScene(
   { onProgress }: { onProgress?: (event: ProgressEvent) => void } = {},
 ): Promise<SceneHandle> {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x08090b);
-  scene.fog = new THREE.Fog(0x08090b, 8, 16);
+  scene.background = new THREE.Color(0x000000);
+  scene.fog = new THREE.Fog(0x000000, 8, 16);
 
   const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0, 5.6);
@@ -65,15 +65,15 @@ export async function initScene(
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
 
-  const hemi = new THREE.HemisphereLight(0x8a8f94, 0x0a0a0a, 1.1);
+  const hemi = new THREE.HemisphereLight(0x8e8e93, 0x0a0a0a, 1.1);
   scene.add(hemi);
   const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
   keyLight.position.set(3, 4, 5);
   scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0xd6ff3f, 0.85);
+  const rimLight = new THREE.DirectionalLight(0xffffff, 0.85);
   rimLight.position.set(-4, 2, -3);
   scene.add(rimLight);
-  const fillLight = new THREE.AmbientLight(0x4d545a, 0.4);
+  const fillLight = new THREE.AmbientLight(0x4a4a4c, 0.4);
   scene.add(fillLight);
 
   const draco = new DRACOLoader();
@@ -92,7 +92,7 @@ export async function initScene(
 
   model.scale.setScalar(scale);
   model.position.sub(center.multiplyScalar(scale));
-  // Praticamente reto no painel inicial (antes do usuário rolar) — só uma
+  // Praticamente reto no painel inicial (antes do usuário rolar), só uma
   // inclinação bem sutil pra luz não bater chapada.
   model.rotation.set(0.02, 0.08, 0);
 

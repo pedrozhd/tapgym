@@ -28,7 +28,7 @@ interface AvisosSheetProps {
 
 /**
  * Caixa de entrada de comunicados de produto. A lista fica aqui; o detalhe de
- * cada aviso abre num Dialog por cima, que é onde a leitura é confirmada — só
+ * cada aviso abre num Dialog por cima, que é onde a leitura é confirmada, só
  * ao abrir, sem passo extra (ver decisão em docs/CEREBRO.md se um dia isto
  * for documentado lá).
  */
@@ -38,7 +38,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
   const avisoAberto = avisos.find((a) => a.id === avisoAbertoId) ?? null;
 
   // Efeito, não ajuste durante o render: marcar como lido é uma escrita de
-  // rede, não uma sincronização de estado puro — não pode rodar duas vezes
+  // rede, não uma sincronização de estado puro, não pode rodar duas vezes
   // por engano num re-render.
   useEffect(() => {
     if (avisoAbertoId) marcarAvisoLido(avisoAbertoId);
@@ -48,7 +48,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
   return (
     <>
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-2xl border-border bg-card">
+        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-3xl border-border bg-card">
           <SheetHeader>
             <SheetTitle>Avisos</SheetTitle>
             <SheetDescription>Novidades e mudanças no TapGym</SheetDescription>
@@ -65,7 +65,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
                     key={aviso.id}
                     type="button"
                     onClick={() => setAvisoAbertoId(aviso.id)}
-                    className="shadow-soft-subtle flex items-start gap-3 rounded-xl bg-background px-3.5 py-3 text-left active:opacity-80"
+                    className="flex items-start gap-3 rounded-2xl bg-secondary px-3.5 py-3 text-left active:opacity-80"
                   >
                     {!lido && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />}
                     <span className={lido ? "min-w-0 flex-1 pl-5" : "min-w-0 flex-1"}>
@@ -83,7 +83,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
       </Sheet>
 
       <Dialog open={avisoAberto !== null} onOpenChange={(next) => !next && setAvisoAbertoId(null)}>
-        <DialogContent className="max-w-[min(340px,calc(100%-2rem))] rounded-2xl bg-card">
+        <DialogContent className="max-w-[min(340px,calc(100%-2rem))] rounded-3xl bg-card">
           {avisoAberto && <AvisoDetalhe aviso={avisoAberto} />}
         </DialogContent>
       </Dialog>
@@ -109,7 +109,7 @@ function AvisoDetalhe({ aviso }: { aviso: Aviso }) {
         <Button
           render={<a href={aviso.link_url ?? undefined} target="_blank" rel="noreferrer" />}
           nativeButton={false}
-          className="shadow-soft-elevated mt-1 h-11 w-full rounded-xl"
+          className="mt-1 h-11 w-full"
         >
           {aviso.link_label ?? "Abrir"}
         </Button>

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { PAINEIS, type Panel } from "./landing-copy";
 import { LandingLoader } from "./landing-loader";
@@ -14,7 +13,7 @@ const LandingStage = dynamic(() => import("./landing-3d-stage"), {
   loading: () => <LandingLoader />,
 });
 
-// GSAP só entra quando o mobile confirma animação — não no SSR/hidratação.
+// GSAP só entra quando o mobile confirma animação, não no SSR/hidratação.
 const PainelFoco = dynamic(() => import("./painel-foco").then((m) => m.PainelFoco), {
   ssr: false,
 });
@@ -29,7 +28,7 @@ function PainelResumo({
 }: {
   p: Panel;
   align?: "left" | "center";
-  /** Tipografia maior — só o primeiro painel, que é o hero da página. */
+  /** Tipografia maior, só o primeiro painel, que é o hero da página. */
   destaque?: boolean;
 }) {
   const centralizado = align === "center";
@@ -110,18 +109,6 @@ function DesktopEstatico() {
       className="mx-auto grid max-w-6xl gap-16 px-6 py-16"
       style={{ paddingTop: "calc(env(safe-area-inset-top) + 7rem)" }}
     >
-      <div className="relative mx-auto w-full max-w-[260px]">
-        <div className="overflow-hidden rounded-[2rem] border border-border bg-card">
-          <Image
-            src="/marketing/dashboard-preview.png"
-            alt="Tela inicial do TapGym com o treino do dia e o volume semanal"
-            width={390}
-            height={844}
-            className="h-auto w-full"
-            priority
-          />
-        </div>
-      </div>
       <div className="grid gap-12">
         {PAINEIS.map((p, i) => (
           <PainelResumo key={i} p={p} />
@@ -138,7 +125,7 @@ function DesktopEstatico() {
  * só existir depois do matchMedia no cliente, o element render delay estoura
  * (~1,6s no report). Por isso o markup mobile vai no SSR; no desktop (>=md)
  * um loader CSS cobre o first paint até o JS escolher o palco 3D ou o fallback
- * estático — sem spoiler das seções de baixo e sem atrasar o LCP no celular.
+ * estático, sem spoiler das seções de baixo e sem atrasar o LCP no celular.
  */
 export default function LandingHero() {
   const [ehMobile, setEhMobile] = useState<boolean | null>(null);

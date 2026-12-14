@@ -62,12 +62,12 @@ export function ShortcutDialog({
       {/* min() em vez de 340px puro: passar só `max-w-[340px]` fazia o
           tailwind-merge descartar o `max-w-[calc(100%-2rem)]` do DialogContent,
           que é a trava de viewport. */}
-      <DialogContent className="max-w-[min(340px,calc(100%-2rem))] rounded-2xl bg-card">
+      <DialogContent className="max-w-[min(340px,calc(100%-2rem))] rounded-3xl bg-card">
         <DialogHeader>
           <DialogTitle>Atalho do TapGym</DialogTitle>
         </DialogHeader>
 
-        <p className="rounded-xl bg-background px-3 py-2.5 text-[13px] leading-relaxed text-muted-foreground">
+        <p className="rounded-2xl bg-secondary px-3 py-2.5 text-[13px] leading-relaxed text-muted-foreground">
           Registre a série pela tela de início do iPhone, sem abrir o app. São dois minutos de configuração,
           uma única vez.
         </p>
@@ -81,7 +81,7 @@ export function ShortcutDialog({
                 a largura mínima do token (48 caracteres sem espaço, em
                 monoespaçada) vencia o `truncate` e esticava o diálogo além da
                 tela, cortando o botão Copiar e o texto à direita. */}
-            <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-background px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl bg-secondary px-3 py-2">
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
                 {token ?? "Carregando..."}
               </span>
@@ -89,7 +89,7 @@ export function ShortcutDialog({
                 variant="outline"
                 onClick={onCopiar}
                 disabled={!token}
-                className="h-10 shrink-0 rounded-lg px-3 text-xs"
+                className="h-10 shrink-0 px-3 text-xs"
               >
                 {copiado ? "Copiado!" : "Copiar"}
               </Button>
@@ -124,12 +124,12 @@ export function ShortcutDialog({
           <Button
             render={<a href={SHORTCUT_URL} target="_blank" rel="noreferrer" />}
             nativeButton={false}
-            className="shadow-soft-elevated mt-1 h-11 w-full rounded-xl"
+            className="mt-1 h-11 w-full"
           >
             Instalar atalho
           </Button>
         ) : (
-          <Button disabled className="shadow-soft-elevated mt-1 h-11 w-full rounded-xl">
+          <Button disabled className="mt-1 h-11 w-full">
             Atalho indisponível
           </Button>
         )}

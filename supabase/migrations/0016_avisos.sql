@@ -3,7 +3,7 @@
 -- usuário.
 --
 -- `avisos` não tem `user_id`: é conteúdo global, igual pra todo mundo, sem
--- dono. Quem escreve é sempre a service role (via SQL direto/migração) — não
+-- dono. Quem escreve é sempre a service role (via SQL direto/migração), não
 -- existe painel de admin, então a policy de authenticated cobre só leitura.
 --
 -- `avisos_lidos` é o recibo de leitura, uma linha por (aviso, usuário).
@@ -18,7 +18,7 @@ create table if not exists public.avisos (
   -- true quando o link é o atalho do iPhone: o app Atalhos só existe no iOS
   -- (mesma regra do ícone de raio e do AtalhoCard, via src/lib/use-ios.ts), e
   -- sem isto o botão de instalar apareceria pra quem não tem como usá-lo.
-  -- O corpo do aviso continua visível pra todo mundo — só o botão some.
+  -- O corpo do aviso continua visível pra todo mundo, só o botão some.
   link_somente_ios boolean not null default false,
   publicado_em timestamptz not null default now()
 );

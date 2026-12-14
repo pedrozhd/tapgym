@@ -42,7 +42,7 @@ export async function updateSession(request: NextRequest) {
   // `getUser()` acima pode ter renovado o cookie de sessão (via `setAll`),
   // o que só foi gravado em `supabaseResponse`. Redirecionar retornando uma
   // `NextResponse.redirect` nova, sem copiar esses cookies, descarta a
-  // renovação — o navegador guarda o cookie antigo/expirado e o usuário pode
+  // renovação, o navegador guarda o cookie antigo/expirado e o usuário pode
   // cair deslogado sem aviso na navegação seguinte.
   function redirectPreservingSession(pathname: string) {
     const url = request.nextUrl.clone();
@@ -73,7 +73,7 @@ export async function updateSession(request: NextRequest) {
       return redirectPreservingSession("/dashboard");
     }
 
-    // Sem assinatura, o app fica bloqueado — mas a LP é liberada de propósito:
+    // Sem assinatura, o app fica bloqueado, mas a LP é liberada de propósito:
     // é a saída do paywall que NÃO custa a sessão. Antes ela também caía no
     // /assinar, então o único jeito de sair daquela tela era deslogar, e quem
     // tinha acabado de criar a conta era obrigado a entrar outra vez.

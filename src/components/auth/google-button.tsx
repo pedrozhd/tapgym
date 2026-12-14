@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 
-/** Logo oficial do Google — as 4 cores da marca não podem ser alteradas. */
+/** Logo oficial do Google, as 4 cores da marca não podem ser alteradas. */
 function GoogleG({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -29,11 +29,11 @@ function GoogleG({ size = 18 }: { size?: number }) {
 }
 
 /**
- * Entrar/cadastrar com Google — único caminho na UI. Um provider OAuth cobre
+ * Entrar/cadastrar com Google, único caminho na UI. Um provider OAuth cobre
  * os dois casos: se o e-mail é novo, a conta é criada.
  *
  * O retorno cai em `/auth/callback`, que troca o `code` por sessão e manda
- * pro `next` (padrão `/dashboard`) — de onde o middleware encaminha pra
+ * pro `next` (padrão `/dashboard`), de onde o middleware encaminha pra
  * `/assinar` se o trial já venceu e não há assinatura.
  */
 export function GoogleButton({ onErro }: { onErro: (msg: string) => void }) {
@@ -47,7 +47,7 @@ export function GoogleButton({ onErro }: { onErro: (msg: string) => void }) {
       options: { redirectTo: `${window.location.origin}/auth/callback` },
     });
     // Em caso de sucesso o browser é redirecionado pro Google e este componente
-    // é descartado — só chega aqui se falhou (provider desabilitado, rede etc).
+    // é descartado, só chega aqui se falhou (provider desabilitado, rede etc).
     if (error) {
       setCarregando(false);
       onErro("Não deu pra abrir o login do Google. Tenta de novo.");
@@ -60,7 +60,7 @@ export function GoogleButton({ onErro }: { onErro: (msg: string) => void }) {
       variant="outline"
       onClick={onClick}
       disabled={carregando}
-      className="h-12 w-full gap-2.5 rounded-xl text-[15px] font-bold"
+      className="h-12 w-full gap-2.5 text-[15px] font-bold"
     >
       <GoogleG />
       {carregando ? "Abrindo..." : "Continuar com Google"}

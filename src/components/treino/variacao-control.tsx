@@ -86,22 +86,22 @@ export function VariacaoControl({
         aria-label={`Variação de hoje: ${nomeAtual}. Abrir variações`}
         // after:-inset-y-2 estica só o alvo de toque para 44px, como o
         // -inset-y-2 do select invisível faz nos badges vizinhos.
-        className="relative inline-flex h-7 w-fit items-center gap-1.5 rounded-full bg-secondary px-2.5 text-[13px] leading-none font-semibold text-foreground after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] active:opacity-70"
+        className="relative inline-flex h-7 w-fit items-center gap-1.5 rounded-full bg-foreground/10 px-2.5 text-[13px] leading-none font-semibold text-foreground after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] active:opacity-70"
       >
-        <span className="font-medium text-muted-foreground">Variação</span>
+        <span className="font-normal">Variação</span>
         {nomeAtual}
         <MoreHorizontal className="opacity-60" size={14} />
       </button>
 
       <Sheet open={aberta} onOpenChange={setAberta}>
-        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-2xl border-border bg-card">
+        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-3xl border-border bg-card">
           <SheetHeader>
             <SheetTitle>Variações</SheetTitle>
             <SheetDescription>{nomeExercicio} · hoje</SheetDescription>
           </SheetHeader>
 
           <div className="flex max-h-[60vh] flex-col gap-1.5 overflow-y-auto px-4 pb-4">
-            <label className="flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-xl bg-secondary px-3">
+            <label className="flex min-h-[52px] cursor-pointer items-center gap-2.5 rounded-2xl bg-secondary px-3">
               <input
                 type="radio"
                 name={`variacao-${nomeExercicio}`}
@@ -117,7 +117,7 @@ export function VariacaoControl({
             {variacoes.map((v) => {
               const usada = variacaoReferenciada(variacoesDia, v.id);
               return (
-                <div key={v.id} className="flex min-h-[52px] items-center gap-2 rounded-xl bg-secondary px-3">
+                <div key={v.id} className="flex min-h-[52px] items-center gap-2 rounded-2xl bg-secondary px-3">
                   <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5">
                     <input
                       type="radio"
@@ -165,7 +165,7 @@ export function VariacaoControl({
             {/* O "em uso" não é enfeite: apagar uma variação já escolhida em
                 algum dia reescreveria o histórico daquele treino. A regra é a
                 mesma de antes (variacaoReferenciada), agora com o porquê à
-                vista, em vez de o ✕ simplesmente não existir. */}
+                vista, em vez de o botão de apagar simplesmente não existir. */}
             {variacoes.some((v) => variacaoReferenciada(variacoesDia, v.id)) && (
               <p className="text-[12px] leading-relaxed text-muted-foreground">
                 Variação já usada em algum dia não pode ser apagada: apagar reescreveria o histórico daquele treino.
@@ -180,7 +180,7 @@ export function VariacaoControl({
 
             <Button
               onClick={() => setAdicionando(true)}
-              className="shadow-soft-elevated mt-1 h-[52px] w-full rounded-xl text-[15px] font-bold"
+              className="mt-1 h-[52px] w-full text-[15px] font-bold"
             >
               + Nova variação
             </Button>

@@ -23,7 +23,7 @@ function inline(text: string): ReactNode[] {
       const href = match[3]!;
       if (href.startsWith("/")) {
         parts.push(
-          <Link key={key++} href={href} className="font-semibold text-primary underline-offset-4 hover:underline">
+          <Link key={key++} href={href} className="font-semibold text-primary underline underline-offset-4">
             {label}
           </Link>,
         );
@@ -32,7 +32,7 @@ function inline(text: string): ReactNode[] {
           <a
             key={key++}
             href={href}
-            className="font-semibold text-primary underline-offset-4 hover:underline"
+            className="font-semibold text-primary underline underline-offset-4"
             rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
           >
             {label}

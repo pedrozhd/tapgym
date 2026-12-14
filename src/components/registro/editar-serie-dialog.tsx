@@ -108,7 +108,7 @@ export function EditarSerieDialog({
 
   return (
     <Dialog open={serie !== null} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[min(90svh,40rem)] max-w-[340px] overflow-y-auto rounded-2xl bg-card">
+      <DialogContent className="max-h-[min(90svh,40rem)] max-w-[340px] overflow-y-auto rounded-3xl bg-card">
         <DialogHeader>
           <DialogTitle>Editar série</DialogTitle>
         </DialogHeader>
@@ -124,7 +124,7 @@ export function EditarSerieDialog({
                 setCarga(parseCarga(e.target.value));
               }}
               onBlur={() => setTextoCarga(carga === 0 ? "" : formatCarga(carga))}
-              className="h-11 rounded-xl text-center text-lg font-bold"
+              className="h-11 rounded-2xl text-center text-lg font-bold"
             />
           </div>
           <div className="flex flex-1 flex-col gap-1">
@@ -134,7 +134,7 @@ export function EditarSerieDialog({
               inputMode="numeric"
               value={reps === 0 ? "" : String(reps)}
               onChange={(e) => setReps(Number(e.target.value) || 0)}
-              className="h-11 rounded-xl text-center text-lg font-bold"
+              className="h-11 rounded-2xl text-center text-lg font-bold"
             />
           </div>
         </div>
@@ -162,7 +162,7 @@ export function EditarSerieDialog({
             autoComplete="off"
             enterKeyHint="done"
             placeholder="Ex.: estava fraco nesse dia"
-            className="h-11 rounded-xl px-3.5 text-base"
+            className="h-11 rounded-2xl px-3.5 text-base"
           />
           {!observacao.trim() && ultimaObservacao && (
             <TypographyMuted>Última: {ultimaObservacao}</TypographyMuted>
@@ -178,7 +178,7 @@ export function EditarSerieDialog({
         <Button
           onClick={onSubmit}
           disabled={ocupado || carga <= 0 || reps <= 0 || !qualidade}
-          className="shadow-soft-elevated h-11 w-full rounded-xl"
+          className="h-11 w-full"
         >
           {salvando ? "Salvando..." : "Salvar"}
         </Button>
@@ -196,7 +196,7 @@ export function EditarSerieDialog({
                 variant="ghost"
                 onClick={() => setConfirmandoExclusao(false)}
                 disabled={ocupado}
-                className="h-11 flex-1 rounded-xl"
+                className="h-11 flex-1"
               >
                 Cancelar
               </Button>
@@ -204,7 +204,7 @@ export function EditarSerieDialog({
                 variant="destructive"
                 onClick={onConfirmarExclusao}
                 disabled={ocupado}
-                className="h-11 flex-1 rounded-xl font-bold"
+                className="h-11 flex-1 font-bold"
               >
                 {apagando ? "Apagando..." : "Apagar"}
               </Button>
@@ -215,7 +215,7 @@ export function EditarSerieDialog({
             variant="ghost"
             onClick={() => setConfirmandoExclusao(true)}
             disabled={ocupado}
-            className="h-11 w-full rounded-xl text-destructive"
+            className="h-11 w-full text-destructive"
           >
             Apagar série
           </Button>

@@ -27,7 +27,7 @@ export default function LandingStage() {
     const ctx = gsap.context(() => {}, stage);
 
     // Se o Draco/GLB travar (ex.: CSP barrando o worker blob), loadAsync nunca
-    // rejeita — sem este teto o splash TAPGYM fica pra sempre no desktop.
+    // rejeita, sem este teto o splash TAPGYM fica pra sempre no desktop.
     const timeoutId = window.setTimeout(() => {
       if (cancelado || handle) return;
       console.error("Timeout ao carregar a cena 3D da landing");
@@ -53,7 +53,7 @@ export default function LandingStage() {
 
         const { camera, model } = scene;
         // Painel 0 tem texto alinhado à esquerda dentro do container
-        // centralizado (mx-auto max-w-6xl) — o celular fica no lado oposto
+        // centralizado (mx-auto max-w-6xl), o celular fica no lado oposto
         // (direita), com folga maior pra não sobrar espaço morto na borda.
         model.position.x += 0.9;
 
@@ -62,7 +62,7 @@ export default function LandingStage() {
           // Os alvos de x (posição) alternam de lado acompanhando o alinhamento
           // do texto de cada painel, sempre deixando o celular no lado oposto
           // ao texto com folga. O giro em y (rotação), diferente da posição,
-          // NÃO alterna de sinal — segue sempre no mesmo sentido, virando cada
+          // NÃO alterna de sinal, segue sempre no mesmo sentido, virando cada
           // vez mais, pra passar de raspão pelas costas no painel 2 e completar
           // a volta (desvirar) até o painel 3, em vez de balançar pros dois
           // lados sem nunca sair de frente.

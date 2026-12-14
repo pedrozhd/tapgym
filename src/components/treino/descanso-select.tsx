@@ -20,7 +20,8 @@ const PRESETS: { valor: number | null; rotulo: string }[] = [
   { valor: 180, rotulo: "3min" },
 ];
 
-function rotuloDe(segundos: number) {
+/** "90s", "2min": o mesmo rótulo do seletor, pra resumir o descanso na linha do exercício. */
+export function rotuloDescanso(segundos: number) {
   return segundos % 60 === 0 ? `${segundos / 60}min` : `${segundos}s`;
 }
 
@@ -44,7 +45,7 @@ interface DescansoSelectProps {
  *
  * Era seis chips de 44px, que enrolavam em duas linhas e viravam o elemento
  * mais barulhento da row. E com `--accent` e `--secondary` sendo o mesmo
- * `#16181c` no tema dark, o chip ativo só se distinguia pela cor do texto.
+ * tom, o chip ativo só se distinguia pela cor do texto.
  * Como badge, o valor está escrito e não depende desse contraste.
  */
 export function DescansoSelect({ value, onChange }: DescansoSelectProps) {
@@ -85,7 +86,7 @@ export function DescansoSelect({ value, onChange }: DescansoSelectProps) {
   // correspondente e renderizaria vazio, e a pessoa leria "sem descanso"
   // enquanto o atalho continua tocando o timer.
   const foraDosPresets = local !== null && !PRESETS.some((p) => p.valor === local);
-  const opcoes = foraDosPresets ? [...PRESETS, { valor: local, rotulo: rotuloDe(local) }] : PRESETS;
+  const opcoes = foraDosPresets ? [...PRESETS, { valor: local, rotulo: rotuloDescanso(local) }] : PRESETS;
 
   return (
     // Mesmo desenho do GrupoMuscularSelect: o <select> nativo é o controle
@@ -109,16 +110,16 @@ export function DescansoSelect({ value, onChange }: DescansoSelectProps) {
       </select>
       <span
         aria-hidden
-        className={`pointer-events-none inline-flex h-7 items-center gap-1.5 rounded-full bg-secondary px-2.5 text-[13px] leading-none font-semibold peer-active:opacity-70 peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${
-          local === null ? "text-muted-foreground" : "text-foreground"
+        className={`pointer-events-none inline-flex h-7 items-center gap-1.5 rounded-full bg-foreground/10 px-2.5 text-[13px] leading-none peer-active:opacity-70 peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${
+          local === null ? "font-normal text-foreground" : "font-semibold text-foreground"
         }`}
       >
         {local === null ? (
           "Descanso"
         ) : (
           <>
-            <span className="font-medium text-muted-foreground">Descanso</span>
-            {rotuloDe(local)}
+            <span className="font-normal">Descanso</span>
+            {rotuloDescanso(local)}
           </>
         )}
         <ChevronDown className="opacity-60" size={13} />

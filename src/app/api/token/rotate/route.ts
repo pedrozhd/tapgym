@@ -6,7 +6,7 @@ import { mesmaOrigem } from "@/lib/mesma-origem";
 import { checkRateLimit, clientIp } from "@/lib/ratelimit";
 
 /**
- * POST /api/token/rotate — gera um novo `profiles.api_token` para o usuário logado.
+ * POST /api/token/rotate: gera um novo `profiles.api_token` para o usuário logado.
  *
  * Precisa de rota (e da service role) porque o cliente não pode escrever nessa
  * coluna: o schema faz `revoke update on profiles from authenticated` e devolve

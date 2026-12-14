@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Calendar, Hand, Lock, Target, TrendingUp, Zap } from "lucide-react";
+import { Calendar, Check, Hand, Lock, Target, TrendingUp, Zap } from "lucide-react";
 import LandingHero from "@/components/marketing/landing-hero";
 import { LandingTestimonialsLazy } from "@/components/marketing/landing-testimonials-lazy";
 import { SairButton } from "@/components/auth/sair-button";
@@ -23,7 +23,7 @@ const BENEFICIOS = [
   { icon: Hand, titulo: "Toques grandes", descricao: "Interface pensada pra registrar suado, entre séries, sem precisão de laboratório." },
   { icon: Calendar, titulo: "Seu treino, sua ordem", descricao: "Monte a divisão que quiser, sem forçar PPL, Upper/Lower ou qualquer modelo." },
   { icon: Target, titulo: "Qualidade da série", descricao: "Marque se a série foi boa, razoável ou ruim: contexto que a carga sozinha não dá." },
-  // Mesmo ícone que o botão do atalho no AppHeader — LP e app falando a mesma
+  // Mesmo ícone que o botão do atalho no AppHeader, LP e app falando a mesma
   // língua. O "no iPhone" no título é deliberado: Atalhos não existe no Android
   // e prometer isso a todo visitante seria falso.
   {
@@ -40,7 +40,7 @@ const LINK_HEADER =
 /**
  * CTA de assinatura da LP.
  *
- * Logado, envia direto pro checkout do Stripe — a mesma rota que o formulário do
+ * Logado, envia direto pro checkout do Stripe, a mesma rota que o formulário do
  * `/assinar` usa. Antes apontava pro `/assinar`, onde o usuário tinha que clicar
  * em "Assinar" de novo: a mesma palavra duas vezes para uma ação, com o preço já
  * visível aqui na LP.
@@ -74,8 +74,8 @@ function CtaAssinar({
 
 /**
  * A LP é dinâmica (não mais estática) porque precisa saber se há sessão: o
- * middleware libera esta página pra quem está logado sem assinatura — é a saída
- * do paywall que não custa a sessão — e pra esse visitante "Entrar" e "Criar
+ * middleware libera esta página pra quem está logado sem assinatura, é a saída
+ * do paywall que não custa a sessão, e pra esse visitante "Entrar" e "Criar
  * conta" são convites errados. Ele já entrou e já criou.
  */
 export default async function LandingPage({
@@ -86,7 +86,7 @@ export default async function LandingPage({
   // Rede de segurança para `code` que aterrissa na raiz em vez do
   // /auth/callback. Acontece quando o Supabase descarta o `redirectTo` (valor
   // fora da allowlist de Redirect URLs) e cai no fallback, que é a RAIZ do Site
-  // URL — e também nos templates de e-mail, que usam o Site URL como base.
+  // URL, e também nos templates de e-mail, que usam o Site URL como base.
   // Sem isto o código se perde em silêncio: a página carrega normalmente e
   // nenhuma sessão é criada.
   const { code } = await searchParams;
@@ -103,7 +103,7 @@ export default async function LandingPage({
   return (
     <div className="bg-background text-foreground">
       {/* `viewportFit: "cover"` no root layout faz a página ocupar a área da
-          Dynamic Island / status bar, então o topo precisa do inset — sem ele os
+          Dynamic Island / status bar, então o topo precisa do inset, sem ele os
           botões encostam no relógio no iPhone. Mesmo padrão do bottom-nav. */}
       <header
         className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-6 pb-5 sm:px-8"
@@ -138,7 +138,7 @@ export default async function LandingPage({
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <p className="text-[12px] font-bold tracking-[0.14em] text-primary uppercase">Como funciona</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Dois passos até a primeira série.</h2>
-          {/* Stepper: círculo mais linha de conexão, sem caixa de card — a spec
+          {/* Stepper: círculo mais linha de conexão, sem caixa de card, a spec
               da LP pede editorial flat, sem a superfície/sombra que o app usa.
               Vertical no mobile (ícone à esquerda, texto à direita, linha desce
               pro próximo círculo); horizontal a partir de md (linha ao lado do
@@ -202,7 +202,7 @@ export default async function LandingPage({
             <ul className="mt-6 flex flex-col gap-2.5 text-[14px]">
               {PLANO.beneficios.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span className="text-primary" aria-hidden="true">✓</span>
+                  <Check size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
                   {item}
                 </li>
               ))}

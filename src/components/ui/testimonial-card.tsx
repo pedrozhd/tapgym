@@ -12,7 +12,7 @@ export interface TestimonialCardProps {
   className?: string;
 }
 
-/** Avatar local (iniciais) — sem Unsplash/Radix no critical path da LP. */
+/** Avatar local (iniciais), sem Unsplash/Radix no critical path da LP. */
 function Iniciais({ name }: { name: string }) {
   const iniciais = name
     .split(/\s+/)
