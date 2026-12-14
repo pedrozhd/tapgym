@@ -35,83 +35,43 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Redesign Soft UI + Satoshi, tema fixo único do app (era um dark theme
-   fixo antes; ver docs/superpowers/specs/2026-07-07-dashboard-soft-ui-design.md).
-   Acento e "tendência subiu" usam o mesmo verde de propósito: em apps
-   fitness verde já significa progresso/energia, então reservar o acento
-   pra um segundo verde só criaria dois tons pro mesmo significado. */
+/* Paleta única do app: preto e branco, superfícies lisas (ver
+   docs/superpowers/specs/2026-12-14-linguagem-preto-e-branco-design.md).
+   Cor só onde tem função: vermelho pra erro e ação destrutiva, âmbar pra
+   aviso. O "subiu" da tendência é branco como o acento, de propósito: o
+   ícone carrega o sinal, a cor só acompanha. */
 :root {
-  --background: #eef0f3;
-  --foreground: #2a2d34;
-  --card: #eef0f3;
-  --card-foreground: #2a2d34;
-  --popover: #eef0f3;
-  --popover-foreground: #2a2d34;
-  --primary: #22c55e;
-  --primary-foreground: #ffffff;
-  --secondary: #e4e7eb;
-  --secondary-foreground: #2a2d34;
-  --muted: #e4e7eb;
-  --muted-foreground: #6b7280;
-  --accent: #e4e7eb;
-  --accent-foreground: #2a2d34;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --success: #22c55e;
-  --success-foreground: #ffffff;
+  --background: #000000;
+  --foreground: #f5f5f5;
+  --card: #121212;
+  --card-foreground: #f5f5f5;
+  --popover: #121212;
+  --popover-foreground: #f5f5f5;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #1c1c1e;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1c1c1e;
+  --muted-foreground: #8e8e93;
+  --accent: #1c1c1e;
+  --accent-foreground: #f5f5f5;
+  --destructive: #f87171;
+  --destructive-foreground: #1a1112;
+  --success: #ffffff;
+  --success-foreground: #000000;
   --warning: #f59e0b;
-  --warning-foreground: #2a2d34;
-  --info: #0ea5e9;
-  --info-foreground: #ffffff;
-  --border: #dcdfe4;
-  --input: #d3d7dd;
-  --ring: #22c55e;
+  --warning-foreground: #1a1508;
+  --info: #8e8e93;
+  --info-foreground: #06171f;
+  --border: #242426;
+  --input: #2c2c2e;
+  --ring: #ffffff;
   --radius: 0.75rem;
-  /* Cores-base das sombras soft UI (ver .shadow-soft-* mais abaixo), soltas
-     em variáveis pra poderem ser trocadas no dark mode sem duplicar cada
-     classe de sombra. */
-  --shadow-soft-hi: rgba(255, 255, 255, 0.8);
-  --shadow-soft-hi-subtle: rgba(255, 255, 255, 0.6);
-  --shadow-soft-lo: rgba(163, 177, 198, 0.5);
-  --shadow-soft-lo-subtle: rgba(163, 177, 198, 0.35);
   /* Altura da bottom nav, safe area incluída. O nav aplica como min-height e o
      ToastPill se posiciona a partir dela, antes o toast tinha um
      bottom-[104px] cravado na mão, que virou número mágico assim que o nav
      mudou de flutuante pra full-bleed. */
   --rg-bottom-nav-h: calc(56px + env(safe-area-inset-bottom));
-}
-
-.dark {
-  --background: #08090b;
-  --foreground: #ededed;
-  --card: #111317;
-  --card-foreground: #ededed;
-  --popover: #111317;
-  --popover-foreground: #ededed;
-  --primary: #d6ff3f;
-  --primary-foreground: #08090b;
-  --secondary: #16181c;
-  --secondary-foreground: #ededed;
-  --muted: #16181c;
-  --muted-foreground: #8a8f94;
-  --accent: #16181c;
-  --accent-foreground: #ededed;
-  --destructive: #f87171;
-  --destructive-foreground: #1a1112;
-  --success: #d6ff3f;
-  --success-foreground: #08090b;
-  --warning: #f59e0b;
-  --warning-foreground: #1a1508;
-  --info: #38bdf8;
-  --info-foreground: #06171f;
-  --border: #23262b;
-  --input: #2a2d33;
-  --ring: #d6ff3f;
-  /* Neumorfismo escuro: realce quase imperceptível + sombra preta. Mantido. */
-  --shadow-soft-hi: rgba(255, 255, 255, 0.04);
-  --shadow-soft-hi-subtle: rgba(255, 255, 255, 0.025);
-  --shadow-soft-lo: rgba(0, 0, 0, 0.6);
-  --shadow-soft-lo-subtle: rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -150,31 +110,13 @@
     scrollbar-width: none;
     -webkit-tap-highlight-color: transparent;
   }
+  /* O outline padrão some, mas o foco por teclado continua visível. */
   input:focus {
     outline: none;
   }
-}
-
-/* Sombras Soft UI, substituem border-border nas superfícies "elevadas"
-   (cards, CTA) e "sutis" (rows de lista). "pressed" é o fundo levemente
-   encaixado; está sem uso desde que a bottom nav virou full-bleed, mantido
-   porque é o par natural das outras duas quando aparecer um estado ativo. */
-.shadow-soft-elevated {
-  box-shadow:
-    -8px -8px 16px var(--shadow-soft-hi),
-    8px 8px 16px var(--shadow-soft-lo);
-}
-
-.shadow-soft-subtle {
-  box-shadow:
-    -3px -3px 8px var(--shadow-soft-hi-subtle),
-    3px 3px 8px var(--shadow-soft-lo-subtle);
-}
-
-.shadow-soft-pressed {
-  box-shadow:
-    inset 4px 4px 8px var(--shadow-soft-lo),
-    inset -4px -4px 8px var(--shadow-soft-hi);
+  input:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
 }
 
 @keyframes rg-toast {

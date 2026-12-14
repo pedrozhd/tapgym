@@ -2,8 +2,9 @@ const STORAGE_KEY = "tapgym-theme";
 
 /**
  * O app é dark-only (não há mais toggle). Este script roda antes da hidratação
- * e garante a classe "dark" no <html> de cara, evitando qualquer flash do tema
- * claro (que segue definido em :root só como fallback morto). Mantém a limpeza
+ * e garante a classe "dark" no <html> de cara. A paleta em si mora em :root e
+ * não depende da classe; ela fica pelas variantes `dark:` dos componentes
+ * shadcn, que ainda a consultam. Mantém a limpeza
  * de qualquer valor legado salvo no localStorage.
  */
 const THEME_INIT_SCRIPT = `

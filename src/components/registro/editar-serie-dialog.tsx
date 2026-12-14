@@ -178,7 +178,7 @@ export function EditarSerieDialog({
         <Button
           onClick={onSubmit}
           disabled={ocupado || carga <= 0 || reps <= 0 || !qualidade}
-          className="shadow-soft-elevated h-11 w-full rounded-xl"
+          className="h-11 w-full"
         >
           {salvando ? "Salvando..." : "Salvar"}
         </Button>
@@ -196,7 +196,7 @@ export function EditarSerieDialog({
                 variant="ghost"
                 onClick={() => setConfirmandoExclusao(false)}
                 disabled={ocupado}
-                className="h-11 flex-1 rounded-xl"
+                className="h-11 flex-1"
               >
                 Cancelar
               </Button>
@@ -204,7 +204,7 @@ export function EditarSerieDialog({
                 variant="destructive"
                 onClick={onConfirmarExclusao}
                 disabled={ocupado}
-                className="h-11 flex-1 rounded-xl font-bold"
+                className="h-11 flex-1 font-bold"
               >
                 {apagando ? "Apagando..." : "Apagar"}
               </Button>
@@ -215,7 +215,7 @@ export function EditarSerieDialog({
             variant="ghost"
             onClick={() => setConfirmandoExclusao(true)}
             disabled={ocupado}
-            className="h-11 w-full rounded-xl text-destructive"
+            className="h-11 w-full text-destructive"
           >
             Apagar série
           </Button>

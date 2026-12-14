@@ -43,7 +43,7 @@ export function RemoverExercicioDialog({
               onDesvincular();
               onOpenChange(false);
             }}
-            className="h-11 rounded-xl"
+            className="h-11"
           >
             Desvincular (mantém histórico)
           </Button>
@@ -53,7 +53,7 @@ export function RemoverExercicioDialog({
               onApagarDefinitivamente();
               onOpenChange(false);
             }}
-            className="h-11 rounded-xl"
+            className="h-11"
           >
             Apagar completamente
           </Button>

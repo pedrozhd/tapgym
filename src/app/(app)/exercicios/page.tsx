@@ -40,9 +40,7 @@ export default function ExerciciosPage() {
   return (
     <>
       <AppHeader variant="title" title="Histórico" />
-      {/* pt-6: espaço pro brilho do shadow-soft-elevated do primeiro card não
-          ser cortado pela borda deste container com overflow (ver dashboard/page.tsx). */}
-      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-6 pb-6">
+      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-2 pb-6">
         {exercicios.length === 0 ? (
           <TypographyMuted className="flex-1 py-10 text-center">
             Nenhum exercício cadastrado ainda. Adicione em &ldquo;Meu Treino&rdquo;.

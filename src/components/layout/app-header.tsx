@@ -45,7 +45,7 @@ export function AppHeader({
               type="button"
               onClick={() => setShortcutOpen(true)}
               aria-label="Atalho do iPhone"
-              className="shadow-soft-elevated flex h-10 w-10 items-center justify-center rounded-full bg-card text-primary"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-card text-primary"
             >
               <Zap size={16} />
             </button>
@@ -54,7 +54,7 @@ export function AppHeader({
             type="button"
             onClick={onAvatarClick}
             aria-label={avisosNaoLidos > 0 ? `Conta, ${avisosNaoLidos} aviso novo` : "Conta"}
-            className="shadow-soft-elevated relative flex h-10 w-10 items-center justify-center rounded-full bg-card text-[15px] font-bold"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-card text-[15px] font-bold"
           >
             {inicial}
             {/* Badge estilo ícone do iOS: pousado no canto do avatar, não dentro

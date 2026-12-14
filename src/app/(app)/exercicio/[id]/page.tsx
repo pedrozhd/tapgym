@@ -74,9 +74,7 @@ export default function ExercicioHistoricoPage() {
   return (
     <>
       <AppHeader variant="back" title={exercicio?.nome || "Exercício"} onBack={() => router.back()} />
-      {/* pt-6: espaço pro brilho do shadow-soft-elevated do primeiro card não
-          ser cortado pela borda deste container com overflow (ver dashboard/page.tsx). */}
-      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-6 pb-6">
+      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-2 pb-6">
         {seriesRecentePrimeiro.length === 0 ? (
           <TypographyMuted className="flex-1 py-10 text-center">
             Nenhuma série registrada ainda para este exercício.
@@ -233,7 +231,7 @@ export default function ExercicioHistoricoPage() {
                         type="button"
                         onClick={() => setSerieEditando(s)}
                         aria-label={`Editar série de ${formatDataSerie(s.data)}: ${formatCarga(s.carga)} kg por ${s.reps} repetições`}
-                        className="shadow-soft-subtle flex min-h-11 w-full items-center justify-between rounded-xl bg-card px-4 py-3 text-left active:opacity-70"
+                        className="flex min-h-11 w-full items-center justify-between rounded-xl bg-card px-4 py-3 text-left active:opacity-70"
                       >
                         <span className="w-16 shrink-0 text-[13px] text-muted-foreground">{formatDataSerie(s.data)}</span>
                         <span className="flex-1 text-center text-[15px] font-bold">{formatCarga(s.carga)} kg</span>

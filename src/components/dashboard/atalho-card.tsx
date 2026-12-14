@@ -83,10 +83,10 @@ export function AtalhoCard() {
           Um atalho na tela de início do iPhone salva a série entre um descanso e outro.
         </TypographyMuted>
         <div className="mt-1 flex items-center gap-2">
-          <Button onClick={() => setDialogoAberto(true)} className="h-11 flex-1 rounded-xl font-bold">
+          <Button onClick={() => setDialogoAberto(true)} className="h-11 flex-1 font-bold">
             Como instalar
           </Button>
-          <Button variant="ghost" onClick={dispensar} className="h-11 rounded-xl px-4 text-[13px]">
+          <Button variant="ghost" onClick={dispensar} className="h-11 px-4 text-[13px]">
             Depois
           </Button>
         </div>

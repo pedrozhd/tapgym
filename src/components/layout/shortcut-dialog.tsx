@@ -89,7 +89,7 @@ export function ShortcutDialog({
                 variant="outline"
                 onClick={onCopiar}
                 disabled={!token}
-                className="h-10 shrink-0 rounded-lg px-3 text-xs"
+                className="h-10 shrink-0 px-3 text-xs"
               >
                 {copiado ? "Copiado!" : "Copiar"}
               </Button>
@@ -124,12 +124,12 @@ export function ShortcutDialog({
           <Button
             render={<a href={SHORTCUT_URL} target="_blank" rel="noreferrer" />}
             nativeButton={false}
-            className="shadow-soft-elevated mt-1 h-11 w-full rounded-xl"
+            className="mt-1 h-11 w-full"
           >
             Instalar atalho
           </Button>
         ) : (
-          <Button disabled className="shadow-soft-elevated mt-1 h-11 w-full rounded-xl">
+          <Button disabled className="mt-1 h-11 w-full">
             Atalho indisponível
           </Button>
         )}

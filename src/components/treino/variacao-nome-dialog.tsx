@@ -60,7 +60,7 @@ export function VariacaoNomeDialog({
             onConfirm(limpo);
             onOpenChange(false);
           }}
-          className="shadow-soft-elevated h-11 w-full rounded-xl"
+          className="h-11 w-full"
         >
           Salvar
         </Button>

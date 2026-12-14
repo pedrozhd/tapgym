@@ -69,7 +69,7 @@ export function TreinoExercicioRow({
     // gap-2.5 e py-3: com gap-1.5/py-2.5 o badge de grupamento encostava na
     // linha de séries e na borda de baixo do card. O respiro também deixa a
     // área de toque esticada do badge (44px) não invadir os inputs de reps.
-    <div className="shadow-soft-subtle flex flex-col gap-2.5 rounded-xl bg-background px-3.5 py-3">
+    <div className="flex flex-col gap-2.5 rounded-xl bg-background px-3.5 py-3">
       <div className="flex items-center gap-2.5">
         <button
           type="button"

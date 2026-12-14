@@ -60,7 +60,7 @@ export function GoogleButton({ onErro }: { onErro: (msg: string) => void }) {
       variant="outline"
       onClick={onClick}
       disabled={carregando}
-      className="h-12 w-full gap-2.5 rounded-xl text-[15px] font-bold"
+      className="h-12 w-full gap-2.5 text-[15px] font-bold"
     >
       <GoogleG />
       {carregando ? "Abrindo..." : "Continuar com Google"}

@@ -181,7 +181,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                 variant="outline"
                 onClick={onCopiar}
                 disabled={!token}
-                className="h-11 shrink-0 rounded-lg px-3"
+                className="h-11 shrink-0 px-3"
               >
                 {copiado ? "Copiado!" : "Copiar"}
               </Button>
@@ -207,7 +207,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="ghost"
                     onClick={() => setConfirmandoRotacao(false)}
                     disabled={rotacionando}
-                    className="h-11 flex-1 rounded-lg"
+                    className="h-11 flex-1"
                   >
                     Cancelar
                   </Button>
@@ -215,7 +215,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="destructive"
                     onClick={onRotacionar}
                     disabled={rotacionando}
-                    className="h-11 flex-1 rounded-lg font-bold"
+                    className="h-11 flex-1 font-bold"
                   >
                     {rotacionando ? "Gerando..." : "Gerar"}
                   </Button>
@@ -226,7 +226,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                 variant="ghost"
                 onClick={() => setConfirmandoRotacao(true)}
                 disabled={!token}
-                className="h-11 w-full rounded-lg text-[13px]"
+                className="h-11 w-full text-[13px]"
               >
                 Gerar novo token
               </Button>
@@ -250,7 +250,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
 
             {perfil?.stripe_customer_id ? (
               <form action="/api/stripe/portal" method="POST">
-                <Button type="submit" variant="outline" className="h-11 w-full rounded-xl">
+                <Button type="submit" variant="outline" className="h-11 w-full">
                   Gerenciar assinatura
                 </Button>
               </form>
@@ -265,12 +265,12 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
               // também não servia: durante o teste o middleware manda quem está
               // logado de volta pro /dashboard.
               <form action="/api/stripe/checkout" method="POST">
-                <Button type="submit" className="h-11 w-full rounded-xl font-bold">
+                <Button type="submit" className="h-11 w-full font-bold">
                   Assinar agora
                 </Button>
               </form>
             ) : null}
-            <SairButton className="h-11 w-full rounded-xl" />
+            <SairButton className="h-11 w-full" />
 
             {erroExclusao && <p className="text-xs text-destructive">{erroExclusao}</p>}
             {confirmandoExclusao ? (
@@ -284,7 +284,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="ghost"
                     onClick={() => setConfirmandoExclusao(false)}
                     disabled={excluindo}
-                    className="h-11 flex-1 rounded-lg"
+                    className="h-11 flex-1"
                   >
                     Cancelar
                   </Button>
@@ -292,7 +292,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                     variant="destructive"
                     onClick={onExcluirConta}
                     disabled={excluindo}
-                    className="h-11 flex-1 rounded-lg font-bold"
+                    className="h-11 flex-1 font-bold"
                   >
                     {excluindo ? "Excluindo..." : "Excluir de vez"}
                   </Button>
@@ -305,7 +305,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                   setErroExclusao(null);
                   setConfirmandoExclusao(true);
                 }}
-                className="h-11 w-full rounded-lg text-[13px] text-destructive hover:text-destructive"
+                className="h-11 w-full text-[13px] text-destructive hover:text-destructive"
               >
                 Excluir conta
               </Button>

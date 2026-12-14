@@ -172,9 +172,7 @@ export default function RegistroPage() {
   return (
     <>
       <AppHeader variant="title" title="Registro" />
-      {/* pt-6: espaço pro brilho do shadow-soft-elevated do primeiro card não
-          ser cortado pela borda deste container com overflow (ver dashboard/page.tsx). */}
-      <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-6 pb-4">
+      <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-2 pb-4">
         <div className="flex flex-col gap-4">
           <ExercicioTabs
             nomes={exerciciosDoDia.map((te) => te.exercicio?.nome ?? "")}
@@ -260,7 +258,7 @@ export default function RegistroPage() {
           <Button
             onClick={onSave}
             disabled={!podeSalvar}
-            className="h-[60px] w-full rounded-2xl text-[17px] font-bold"
+            className="h-[60px] w-full text-[17px] font-bold"
           >
             {salvando ? "Salvando..." : "Salvar série"}
           </Button>

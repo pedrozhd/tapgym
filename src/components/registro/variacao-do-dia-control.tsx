@@ -120,7 +120,7 @@ export function VariacaoDoDiaControl({
           <Button
             disabled={!limpo || criando}
             onClick={() => void criarESelecionar()}
-            className="shadow-soft-elevated h-11 w-full rounded-xl"
+            className="h-11 w-full"
           >
             {criando ? "Salvando..." : rotuloPrefixo === "Hoje" ? "Criar e usar hoje" : "Criar e usar"}
           </Button>

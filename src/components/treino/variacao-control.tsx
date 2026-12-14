@@ -180,7 +180,7 @@ export function VariacaoControl({
 
             <Button
               onClick={() => setAdicionando(true)}
-              className="shadow-soft-elevated mt-1 h-[52px] w-full rounded-xl text-[15px] font-bold"
+              className="mt-1 h-[52px] w-full text-[15px] font-bold"
             >
               + Nova variação
             </Button>

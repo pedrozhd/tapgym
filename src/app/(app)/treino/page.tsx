@@ -72,9 +72,7 @@ export default function MeuTreinoPage() {
   return (
     <>
       <AppHeader variant="title" title="Meu Treino" />
-      {/* pt-6: espaço pro brilho do shadow-soft-elevated do primeiro card não
-          ser cortado pela borda deste container com overflow (ver dashboard/page.tsx). */}
-      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-6 pb-6">
+      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-2 pb-6">
         <div className="flex flex-col gap-4">
           {treinosOrdenados.map((treino) => {
             const exerciciosDoTreino = treinoExercicios
@@ -124,7 +122,7 @@ export default function MeuTreinoPage() {
           <button
             type="button"
             onClick={addTreino}
-            className="shadow-soft-subtle w-full rounded-2xl bg-card py-4 text-sm font-bold"
+            className="w-full rounded-2xl bg-card py-4 text-sm font-bold"
           >
             + Adicionar treino
           </button>
@@ -136,7 +134,7 @@ export default function MeuTreinoPage() {
                 variant="outline"
                 disabled={exportando}
                 onClick={handleExportarPdf}
-                className="h-[52px] w-full rounded-xl text-[15px] font-bold"
+                className="h-[52px] w-full text-[15px] font-bold"
               >
                 <FileDown data-icon="inline-start" />
                 {exportando ? "Gerando…" : "Exportar PDF"}

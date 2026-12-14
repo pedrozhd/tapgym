@@ -41,7 +41,7 @@ export default async function AssinarPage() {
         </p>
       </div>
 
-      <div className="shadow-soft-elevated rounded-2xl bg-card p-6 text-center">
+      <div className="rounded-2xl bg-card p-6 text-center">
         <p className="text-[13px] text-muted-foreground">Plano {PLANO.nome.toLowerCase()}</p>
         <p className="mt-1 text-4xl font-extrabold tracking-tight">{PLANO.preco}</p>
         <p className="text-[13px] text-muted-foreground">{PLANO.periodo}</p>
@@ -56,7 +56,7 @@ export default async function AssinarPage() {
         </ul>
 
         <form action="/api/stripe/checkout" method="POST" className="mt-6">
-          <Button type="submit" className="h-12 w-full rounded-xl text-[15px] font-bold">
+          <Button type="submit" className="h-12 w-full text-[15px] font-bold">
             Assinar
           </Button>
         </form>
@@ -70,11 +70,11 @@ export default async function AssinarPage() {
           render={<Link href="/" />}
           nativeButton={false}
           variant="ghost"
-          className="h-12 w-full rounded-xl text-[15px] font-bold"
+          className="h-12 w-full text-[15px] font-bold"
         >
           Voltar ao site
         </Button>
-        <SairButton className="h-12 w-full rounded-xl" />
+        <SairButton className="h-12 w-full" />
       </div>
 
       <LegalFooterLinks className="mt-8" />

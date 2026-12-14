@@ -36,11 +36,7 @@ export default function DashboardPage() {
   return (
     <>
       <AppHeader variant="dashboard" userName={userName} onAvatarClick={() => setContaAberta(true)} />
-      {/* pt-6: dá espaço pro brilho do shadow-soft-elevated do primeiro card se
-          espalhar pra cima (offset -8px + blur 16px ≈ 24px) antes de esbarrar
-          na borda deste container com overflow, sem esse respiro, o brilho é
-          cortado em vez de esmaecer, e a aresta dura parece colada no header. */}
-      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-6 pb-6">
+      <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-2 pb-6">
         {/* Fora do bloco condicional abaixo de propósito: o prazo corre mesmo
             para quem ainda não cadastrou treino nenhum, e é justamente quem mais
             precisa saber que o relógio está andando. */}
@@ -54,7 +50,7 @@ export default function DashboardPage() {
             <TypographyMuted className="max-w-[26ch]">
               Crie seus treinos e defina sua semana para começar a registrar suas séries.
             </TypographyMuted>
-            <Button render={<Link href="/treino" />} nativeButton={false} className="mt-2 h-11 rounded-xl px-5">
+            <Button render={<Link href="/treino" />} nativeButton={false} className="mt-2 h-11 px-5">
               Ir para Meu Treino
             </Button>
           </div>

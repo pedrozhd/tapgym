@@ -65,7 +65,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
                     key={aviso.id}
                     type="button"
                     onClick={() => setAvisoAbertoId(aviso.id)}
-                    className="shadow-soft-subtle flex items-start gap-3 rounded-xl bg-background px-3.5 py-3 text-left active:opacity-80"
+                    className="flex items-start gap-3 rounded-xl bg-background px-3.5 py-3 text-left active:opacity-80"
                   >
                     {!lido && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />}
                     <span className={lido ? "min-w-0 flex-1 pl-5" : "min-w-0 flex-1"}>
@@ -109,7 +109,7 @@ function AvisoDetalhe({ aviso }: { aviso: Aviso }) {
         <Button
           render={<a href={aviso.link_url ?? undefined} target="_blank" rel="noreferrer" />}
           nativeButton={false}
-          className="shadow-soft-elevated mt-1 h-11 w-full rounded-xl"
+          className="mt-1 h-11 w-full"
         >
           {aviso.link_label ?? "Abrir"}
         </Button>
