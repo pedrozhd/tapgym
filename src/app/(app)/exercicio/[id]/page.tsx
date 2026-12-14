@@ -164,7 +164,7 @@ export default function ExercicioHistoricoPage() {
                     type="button"
                     onClick={() => setFiltroVariacao("todas")}
                     className={`min-h-11 rounded-full px-3.5 text-[13px] font-semibold ${
-                      filtroVariacao === "todas" ? "bg-accent text-foreground" : "bg-secondary text-muted-foreground"
+                      filtroVariacao === "todas" ? "bg-foreground text-background" : "bg-secondary text-muted-foreground"
                     }`}
                   >
                     Todas
@@ -174,7 +174,7 @@ export default function ExercicioHistoricoPage() {
                       type="button"
                       onClick={() => setFiltroVariacao("padrao")}
                       className={`min-h-11 rounded-full px-3.5 text-[13px] font-semibold ${
-                        filtroVariacao === "padrao" ? "bg-accent text-foreground" : "bg-secondary text-muted-foreground"
+                        filtroVariacao === "padrao" ? "bg-foreground text-background" : "bg-secondary text-muted-foreground"
                       }`}
                     >
                       Padrão
@@ -195,7 +195,7 @@ export default function ExercicioHistoricoPage() {
                         type="button"
                         onClick={() => setFiltroVariacao(id)}
                         className={`min-h-11 rounded-full px-3.5 text-[13px] font-semibold ${
-                          filtroVariacao === id ? "bg-accent text-foreground" : "bg-secondary text-muted-foreground"
+                          filtroVariacao === id ? "bg-foreground text-background" : "bg-secondary text-muted-foreground"
                         }`}
                       >
                         {nomeVariacao(exercicioVariacoes, id) ?? "Variação"}

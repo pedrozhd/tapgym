@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { PAINEIS, type Panel } from "./landing-copy";
 import { LandingLoader } from "./landing-loader";
@@ -110,18 +109,6 @@ function DesktopEstatico() {
       className="mx-auto grid max-w-6xl gap-16 px-6 py-16"
       style={{ paddingTop: "calc(env(safe-area-inset-top) + 7rem)" }}
     >
-      <div className="relative mx-auto w-full max-w-[260px]">
-        <div className="overflow-hidden rounded-[2rem] border border-border bg-card">
-          <Image
-            src="/marketing/dashboard-preview.png"
-            alt="Tela inicial do TapGym com o treino do dia e o volume semanal"
-            width={390}
-            height={844}
-            className="h-auto w-full"
-            priority
-          />
-        </div>
-      </div>
       <div className="grid gap-12">
         {PAINEIS.map((p, i) => (
           <PainelResumo key={i} p={p} />
