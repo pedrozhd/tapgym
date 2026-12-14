@@ -20,7 +20,8 @@ const PRESETS: { valor: number | null; rotulo: string }[] = [
   { valor: 180, rotulo: "3min" },
 ];
 
-function rotuloDe(segundos: number) {
+/** "90s", "2min": o mesmo rótulo do seletor, pra resumir o descanso na linha do exercício. */
+export function rotuloDescanso(segundos: number) {
   return segundos % 60 === 0 ? `${segundos / 60}min` : `${segundos}s`;
 }
 
@@ -85,7 +86,7 @@ export function DescansoSelect({ value, onChange }: DescansoSelectProps) {
   // correspondente e renderizaria vazio, e a pessoa leria "sem descanso"
   // enquanto o atalho continua tocando o timer.
   const foraDosPresets = local !== null && !PRESETS.some((p) => p.valor === local);
-  const opcoes = foraDosPresets ? [...PRESETS, { valor: local, rotulo: rotuloDe(local) }] : PRESETS;
+  const opcoes = foraDosPresets ? [...PRESETS, { valor: local, rotulo: rotuloDescanso(local) }] : PRESETS;
 
   return (
     // Mesmo desenho do GrupoMuscularSelect: o <select> nativo é o controle
@@ -118,7 +119,7 @@ export function DescansoSelect({ value, onChange }: DescansoSelectProps) {
         ) : (
           <>
             <span className="font-normal">Descanso</span>
-            {rotuloDe(local)}
+            {rotuloDescanso(local)}
           </>
         )}
         <ChevronDown className="opacity-60" size={13} />

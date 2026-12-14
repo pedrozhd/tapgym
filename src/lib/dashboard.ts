@@ -165,42 +165,88 @@ export function shouldSugerirProgressao(reps: number, repMax: number, qualidade:
   return reps >= repMax && qualidade === "boa";
 }
 
-export interface ExercicioEvolucao {
-  exercicioId: string;
-  nome: string;
-  volumeInicial: number;
-  volumeAtual: number;
-  deltaPercentual: number;
+export interface SemanaFrequencia {
+  /** Segunda-feira da semana (YYYY-MM-DD). */
+  inicio: string;
+  /** Dias distintos com pelo menos uma série registrada. */
+  dias: number;
+  /** 0 = sem treino, 1 = treinou mas abaixo da meta, 2 = bateu a meta da semana. */
+  nivel: 0 | 1 | 2;
 }
 
 /**
- * Exercício com o maior ganho percentual de volume (carga × reps da melhor
- * série) entre a primeira e a sessão mais recente, mesma unidade que o
- * Volume Semanal, então dá pra comparar exercícios de cargas bem diferentes
- * (ex: Supino vs. Rosca) na mesma escala. Exige pelo menos 2 sessões; exclui
- * exercícios cuja primeira sessão teve volume 0 (não dá pra calcular %).
+ * Constância das últimas `semanas` semanas, da mais antiga pra atual. A meta
+ * de cada semana é o número de dias agendados na ficha de HOJE: o app não
+ * guarda o histórico da agenda, então uma semana antiga é medida pela régua
+ * atual. Sem nenhum dia agendado, um treino na semana já conta como meta.
  */
-export function getExercicioMaisEvoluido(exercicios: Exercicio[], series: Serie[]): ExercicioEvolucao | null {
-  let melhor: ExercicioEvolucao | null = null;
+export function getFrequenciaSemanal(
+  series: Serie[],
+  treinos: Treino[],
+  data: Date = new Date(),
+  semanas = 12,
+): { semanas: SemanaFrequencia[]; totalTreinos: number } {
+  const meta = Math.max(1, new Set(treinos.flatMap((t) => t.dias_semana)).size);
+
+  const diasPorSemana = new Map<string, Set<string>>();
+  for (const s of series) {
+    const dia = getDataLocalISO(new Date(s.data), APP_TIMEZONE);
+    const semana = inicioDaSemana(s.data);
+    const dias = diasPorSemana.get(semana);
+    if (dias) dias.add(dia);
+    else diasPorSemana.set(semana, new Set([dia]));
+  }
+
+  const [ano, mes, dia] = inicioDaSemana(data.toISOString()).split("-").map(Number);
+  const resultado: SemanaFrequencia[] = [];
+  for (let i = semanas - 1; i >= 0; i--) {
+    const inicio = new Date(Date.UTC(ano, mes - 1, dia - i * 7)).toISOString().slice(0, 10);
+    const dias = diasPorSemana.get(inicio)?.size ?? 0;
+    resultado.push({ inicio, dias, nivel: dias >= meta ? 2 : dias > 0 ? 1 : 0 });
+  }
+
+  return { semanas: resultado, totalTreinos: resultado.reduce((soma, s) => soma + s.dias, 0) };
+}
+
+export interface RecordeRecente {
+  exercicioId: string;
+  nome: string;
+  carga: number;
+  reps: number;
+  /** ISO da série que bateu o recorde. */
+  data: string;
+}
+
+/**
+ * Recordes de carga mais recentes: por exercício, a última sessão cuja melhor
+ * carga superou todas as anteriores. A primeira sessão não conta (seria
+ * recorde por falta de concorrência). Mais recente primeiro.
+ */
+export function getRecordesRecentes(exercicios: Exercicio[], series: Serie[], limite = 3): RecordeRecente[] {
+  const recordes: RecordeRecente[] = [];
 
   for (const exercicio of exercicios) {
-    const seriesDoExercicio = series.filter((s) => s.exercicio_id === exercicio.id);
-    const sessoes = melhorSeriePorSessao(seriesDoExercicio);
-    if (sessoes.length < 2) continue;
-
-    const primeira = sessoes[0];
-    const ultima = sessoes[sessoes.length - 1];
-    const volumeInicial = primeira.carga * primeira.reps;
-    const volumeAtual = ultima.carga * ultima.reps;
-    if (volumeInicial <= 0) continue;
-
-    const deltaPercentual = ((volumeAtual - volumeInicial) / volumeInicial) * 100;
-    if (!melhor || deltaPercentual > melhor.deltaPercentual) {
-      melhor = { exercicioId: exercicio.id, nome: exercicio.nome, volumeInicial, volumeAtual, deltaPercentual };
+    const sessoes = melhorSeriePorSessao(series.filter((s) => s.exercicio_id === exercicio.id));
+    let maior = sessoes[0]?.carga ?? 0;
+    let ultimo: Serie | null = null;
+    for (const sessao of sessoes.slice(1)) {
+      if (sessao.carga > maior) {
+        maior = sessao.carga;
+        ultimo = sessao;
+      }
+    }
+    if (ultimo) {
+      recordes.push({
+        exercicioId: exercicio.id,
+        nome: exercicio.nome,
+        carga: ultimo.carga,
+        reps: ultimo.reps,
+        data: ultimo.data,
+      });
     }
   }
 
-  return melhor;
+  return recordes.sort((x, y) => y.data.localeCompare(x.data)).slice(0, limite);
 }
 
 const HISTORICO_EM_FOCO_MAX_SESSOES = 8;
@@ -284,7 +330,6 @@ export interface DashboardVM {
   volumeSemanal: VolumeSemana[];
   volumeSeriesPorGrupo: VolumeGrupoSemana[];
   exerciciosSemGrupo: number;
-  exercicioMaisEvoluido: ExercicioEvolucao | null;
   exercicioEmFoco: ExercicioEmFoco | null;
 }
 
@@ -309,7 +354,6 @@ export function getDashboardData(
       volumeSemanal: getVolumeSemanal(series),
       volumeSeriesPorGrupo,
       exerciciosSemGrupo,
-      exercicioMaisEvoluido: getExercicioMaisEvoluido(exercicios, series),
       exercicioEmFoco: null,
     };
   }
@@ -353,7 +397,6 @@ export function getDashboardData(
     volumeSemanal: getVolumeSemanal(series),
     volumeSeriesPorGrupo,
     exerciciosSemGrupo,
-    exercicioMaisEvoluido: getExercicioMaisEvoluido(exercicios, series),
     exercicioEmFoco: getExercicioEmFoco(exerciciosDoTreino, exercicios, series, hojeISO),
   };
 }

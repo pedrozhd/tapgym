@@ -267,8 +267,8 @@ Regras de gráfico neste app:
 
 - Alvo de toque mínimo de 44px. Quando o visual é menor, estique a área com
   `-inset-*` num overlay ou padding invisível, não aumente o desenho.
-- Botão só de ícone leva `aria-label`. Ver o handle de arrastar e o botão de
-  remover em `treino-exercicio-row.tsx`.
+- Botão só de ícone leva `aria-label`. Ver o handle de arrastar em
+  `treino-exercicio-row.tsx` e o botão de apagar em `treino-dia-card.tsx`.
 - Cor nunca é o único sinal. Tendência tem ícone além da cor, grupamento tem o
   nome escrito, ranking tem número mais comprimento.
 - Decoração que duplica texto vai com `aria-hidden` para o leitor de tela não
