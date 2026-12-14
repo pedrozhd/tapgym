@@ -56,14 +56,19 @@ export const GET = rotaAtalho(async (request: NextRequest) => {
   // Segunda cota, agora pelo token. A de cima é por IP, e um token compartilhado
   // entre pessoas em redes diferentes ganharia uma cota independente para cada
   // uma. Limitando o token, quem compartilha divide a mesma cota.
-  const porToken = await checkRateLimit(`token:${perfil.id}`);
+  //
+  // A cota e a leitura dos treinos saem juntas: uma não depende da outra, e o
+  // atalho espera a soma de tudo que roda em fila aqui. O 429 continua sendo
+  // decidido antes de qualquer dado sair.
+  const userId = perfil.id;
+  const [porToken, { data: treinos }] = await Promise.all([
+    checkRateLimit(`token:${userId}`),
+    admin.from("treinos").select("*").eq("user_id", userId),
+  ]);
   if (!porToken.success) {
     return falha(429, "Muitas requisições, tente novamente em instantes");
   }
 
-  const userId = perfil.id;
-
-  const { data: treinos } = await admin.from("treinos").select("*").eq("user_id", userId);
   if (!treinos || treinos.length === 0) {
     return falha(404, "Nenhum treino configurado");
   }
@@ -81,27 +86,33 @@ export const GET = rotaAtalho(async (request: NextRequest) => {
 
   const exercicioIds = ((treinoExercicios ?? []) as TreinoExercicio[]).map((te) => te.exercicio_id);
 
+  // As quatro leituras saem juntas, todas pelos ids do treino. Antes as três
+  // últimas esperavam a de exercícios, que filtra a posse; agora a posse é
+  // aplicada em memória logo abaixo (`doDono`), antes de qualquer uso.
+  //
   // .eq("user_id", userId) é o que impede um exercicio_id de outro usuário
   // (colado em treino_exercicios por fora da UI, já que a policy de RLS dessa
   // tabela só valida o treino) de vazar nome e carga aqui: como a rota usa a
   // service role key, é este filtro, não o banco, quem garante a posse.
-  const { data: exercicios } = exercicioIds.length
-    ? await admin.from("exercicios").select("*").in("id", exercicioIds).eq("user_id", userId)
-    : { data: [] as Exercicio[] };
+  const vazio = { data: [], error: null };
+  const [{ data: exercicios }, seriesRes, variacoesRes, variacoesDiaRes] = exercicioIds.length
+    ? await Promise.all([
+        admin.from("exercicios").select("*").in("id", exercicioIds).eq("user_id", userId),
+        // Mais recentes primeiro: o PostgREST corta em 1000 linhas, e sem ordem
+        // o corte podia deixar de fora justamente a última carga.
+        admin.from("series").select("*").in("exercicio_id", exercicioIds).order("data", { ascending: false }),
+        admin.from("exercicio_variacoes").select("*").in("exercicio_id", exercicioIds),
+        admin.from("exercicio_variacao_dia").select("*").in("exercicio_id", exercicioIds),
+      ])
+    : [vazio, vazio, vazio, vazio];
 
   const exercicioIdsDoDono = ((exercicios ?? []) as Exercicio[]).map((e) => e.id);
 
-  const { data: series } = exercicioIdsDoDono.length
-    ? await admin.from("series").select("*").in("exercicio_id", exercicioIdsDoDono)
-    : { data: [] as Serie[] };
-
-  const variacoesRes = exercicioIdsDoDono.length
-    ? await admin.from("exercicio_variacoes").select("*").in("exercicio_id", exercicioIdsDoDono)
-    : { data: [] as ExercicioVariacao[], error: null };
-
-  const variacoesDiaRes = exercicioIdsDoDono.length
-    ? await admin.from("exercicio_variacao_dia").select("*").in("exercicio_id", exercicioIdsDoDono)
-    : { data: [] as ExercicioVariacaoDia[], error: null };
+  // Posse aplicada aos três conjuntos antes de qualquer uso: daqui pra baixo
+  // nada que seja de exercício alheio existe mais na memória desta rota.
+  const doDono = <T extends { exercicio_id: string }>(linhas: unknown): T[] =>
+    ((linhas ?? []) as T[]).filter((l) => exercicioIdsDoDono.includes(l.exercicio_id));
+  const series = doDono<Serie>(seriesRes.data);
 
   if (variacoesRes.error) {
     console.error("[atalho/hoje] exercicio_variacoes", variacoesRes.error);
@@ -110,8 +121,8 @@ export const GET = rotaAtalho(async (request: NextRequest) => {
     console.error("[atalho/hoje] exercicio_variacao_dia", variacoesDiaRes.error);
   }
 
-  const variacoes = variacoesRes.data;
-  const variacoesDia = variacoesDiaRes.data;
+  const variacoes = doDono<ExercicioVariacao>(variacoesRes.data);
+  const variacoesDia = doDono<ExercicioVariacaoDia>(variacoesDiaRes.data);
 
   const hojeStr = getDataLocalISO(new Date());
 
