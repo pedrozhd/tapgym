@@ -20,6 +20,9 @@ const TABS = [
 export function BottomNav() {
   const pathname = usePathname();
   const { refresh } = useAppStore();
+  const ativa = (tab: (typeof TABS)[number]) =>
+    pathname.startsWith(tab.href) || ("extraPrefix" in tab ? pathname.startsWith(tab.extraPrefix) : false);
+  const indiceAtivo = TABS.findIndex(ativa);
 
   return (
     // No fluxo normal (reserva sua própria linha), testado em dispositivo
@@ -33,11 +36,23 @@ export function BottomNav() {
       style={{ minHeight: "var(--rg-bottom-nav-h)", paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {/* Sem padding no topo: o indicador da aba ativa encosta na border-t. */}
-      <div className="grid grid-cols-3 gap-1 px-2 pb-2">
+      {/* Sem gap entre as colunas: o indicador anda de 100% em 100% da
+          própria largura, e um gap desalinharia a conta. */}
+      <div className="relative grid grid-cols-3 px-2 pb-2">
+        {/* A cor não pode ser o único sinal de aba ativa. Fio de 2px encostado
+            na borda do nav; é um elemento só, que desliza entre as abas. */}
+        {indiceAtivo >= 0 && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-2 w-[calc((100%-1rem)/3)] px-2 transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{ transform: `translateX(${indiceAtivo * 100}%)` }}
+          >
+            <span className="block h-0.5 rounded-b-full bg-primary" />
+          </span>
+        )}
         {TABS.map((tab) => {
           const { href, label, icon: Icon } = tab;
-          const extraPrefix = "extraPrefix" in tab ? tab.extraPrefix : undefined;
-          const active = pathname.startsWith(href) || (extraPrefix ? pathname.startsWith(extraPrefix) : false);
+          const active = ativa(tab);
           return (
             <Link
               key={href}
@@ -57,11 +72,14 @@ export function BottomNav() {
               aria-current={active ? "page" : undefined}
               className="relative flex flex-col items-center gap-0.5 pt-2.5 pb-0.5 active:opacity-70"
             >
-              {/* A cor não pode ser o único sinal de aba ativa. Fio de 2px
-                  encostado na borda do nav, não o pill de antes. */}
-              {active && <span aria-hidden className="absolute inset-x-2 top-0 h-0.5 rounded-b-full bg-primary" />}
-              <Icon size={20} strokeWidth={2} className={active ? "text-primary" : "text-muted-foreground"} />
-              <span className={`text-[10px] font-bold ${active ? "text-primary" : "text-muted-foreground"}`}>
+              <Icon
+                size={20}
+                strokeWidth={2}
+                className={`transition-colors duration-200 ${active ? "text-primary" : "text-muted-foreground"}`}
+              />
+              <span
+                className={`text-[10px] font-bold transition-colors duration-200 ${active ? "text-primary" : "text-muted-foreground"}`}
+              >
                 {label}
               </span>
             </Link>

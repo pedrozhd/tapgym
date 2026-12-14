@@ -135,7 +135,7 @@ export default function ExerciciosPage() {
                   ))}
                 </div>
               )}
-              <div className="flex flex-col gap-2.5">
+              <div key={abaAtual?.id} className="flex flex-col gap-2.5 duration-200 animate-in fade-in slide-in-from-bottom-1">
                 {abaAtual?.exercicios.map((ex) => (
                   <ExercicioRow
                     key={ex.id}

@@ -74,7 +74,7 @@ export function RegistrarSerieInline({
   }
 
   return (
-    <SoftCard className="flex flex-col gap-3 p-4">
+    <SoftCard className="flex flex-col gap-3 p-4 duration-200 animate-in fade-in slide-in-from-top-1">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <TypographyH4 className="truncate leading-tight">{nome}</TypographyH4>

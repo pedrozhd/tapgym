@@ -183,6 +183,10 @@ Durações e curvas em uso:
 | Cascata entre barras | 40ms por linha | `volume-series-por-grupo-card.tsx` |
 | Toast | 1,8s total, entra em 12% | `.rg-toast` |
 | Feedback de toque | imediato, `active:opacity-70` ou `active:opacity-80` | rows, links, badge |
+| Entrada de tela e de conteúdo | 200ms, fade + 4px de deslize (`duration-200 animate-in fade-in slide-in-from-bottom-1`) | `(app)/template.tsx` (troca de aba), exercício aberto em Hoje, treino do dia em Meu Treino, lista por treino em Progresso |
+| Indicador da aba ativa | 300ms, `transition-transform` | `bottom-nav.tsx`, um elemento só que desliza |
+| Bolinha de série ao encher | 300ms, curva com leve ultrapassagem | `series-dots.tsx`. É `transition`, não `animation`, para não disparar no carregamento |
+| Barra do treino ao mudar a contagem | 300ms, `scaleX` | `treino-de-hoje-card.tsx` |
 
 Regras:
 

@@ -160,6 +160,15 @@
   }
 }
 
+/* Entradas e saídas do utilitário (tw-animate-css): troca de aba, exercício
+   aberto, folhas e diálogos. Um bloco só cobre todas. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  .animate-out {
+    animation: none;
+  }
+}
+
 /* Marquee da seção de depoimentos da LP (Tailwind v4: sem tailwind.config.js). */
 @keyframes marquee {
   from {
