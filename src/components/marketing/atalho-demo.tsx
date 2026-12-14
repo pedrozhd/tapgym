@@ -10,7 +10,7 @@ const PASSOS = [
   "Informe a carga",
   "Informe as repetições",
   "Diga como foi",
-  "Pronto, série salva",
+  "Pronto, série registrada",
 ];
 
 /** Tempo de cada passo na tela. O último fica mais, é o resultado. */
@@ -62,7 +62,7 @@ function Tela({ passo }: { passo: number }) {
   }
   if (passo === 1) {
     return (
-      <Pergunta titulo="Qual exercício?">
+      <Pergunta titulo="Selecione o exercício:">
         <Opcao ativa>Agachamento livre</Opcao>
         <Opcao>Leg press</Opcao>
         <Opcao>Stiff</Opcao>
@@ -73,15 +73,17 @@ function Tela({ passo }: { passo: number }) {
     return (
       <Pergunta titulo={passo === 2 ? "Carga (kg)" : "Repetições"}>
         <p className="py-3 text-center text-4xl font-extrabold tabular-nums">{passo === 2 ? "85" : "6"}</p>
+        {/* O atalho real já abre a carga preenchida com a última; em reps não
+            mostra nada além do campo. */}
         <p className="text-center text-[11px] text-muted-foreground">
-          {passo === 2 ? "Última vez: 80 kg" : "Meta: 6 a 8"}
+          {passo === 2 ? "Já vem com a sua última carga" : "\u00a0"}
         </p>
       </Pergunta>
     );
   }
   if (passo === 4) {
     return (
-      <Pergunta titulo="Como foi a série?">
+      <Pergunta titulo="Qualidade da série">
         <Opcao ativa>Boa</Opcao>
         <Opcao>Razoável</Opcao>
         <Opcao>Ruim</Opcao>
@@ -93,7 +95,7 @@ function Tela({ passo }: { passo: number }) {
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background">
         <Check size={24} />
       </span>
-      <p className="text-[15px] font-extrabold">Série salva</p>
+      <p className="text-[15px] font-extrabold">Série registrada!</p>
       <p className="text-[11px] text-muted-foreground">Agachamento livre · 85 kg × 6</p>
       <p className="mt-2 rounded-full bg-secondary px-3 py-1.5 text-[11px] font-bold tabular-nums">Descanso 2:00</p>
     </div>
@@ -117,8 +119,8 @@ export function AtalhoDemoDesktop() {
  * Demonstração do atalho do iPhone no hero mobile da LP: os passos de registrar
  * uma série sem abrir o app, em laço. É ilustração desenhada em código, não um
  * vídeo do Atalhos de verdade: os diálogos reais são do iOS e mudam de cara a
- * cada versão. O que tem que continuar verdadeiro é a SEQUÊNCIA de perguntas,
- * que espelha o contrato de /api/hoje e /api/registrar (Cérebro §7).
+ * cada versão. A SEQUÊNCIA e os TEXTOS das perguntas são os do atalho
+ * publicado (conferidos em 14/12/2026, Cérebro §7): mudou o atalho, mude aqui.
  *
  * Sem `animar` (reduced-motion, SSR, hidratação) fica parada no resultado.
  */
@@ -139,7 +141,7 @@ export function AtalhoDemo({ animar, legenda = true }: { animar: boolean; legend
     <div className="flex flex-col items-center gap-4">
       <div
         role="img"
-        aria-label="Demonstração do atalho no iPhone: toque no atalho, escolha o exercício, informe carga e repetições, diga como foi, e a série fica salva sem abrir o app."
+        aria-label="Demonstração do atalho no iPhone: toque no atalho, escolha o exercício, informe carga e repetições, diga a qualidade, e a série fica registrada sem abrir o app."
         className="h-[330px] w-[220px] overflow-hidden rounded-[2rem] border-[6px] border-secondary bg-background"
       >
         {/* `key` reinicia a animação de entrada a cada passo. */}

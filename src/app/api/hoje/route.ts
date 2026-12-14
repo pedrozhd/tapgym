@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { COLUNAS_ACESSO, temAcesso, type PerfilAcesso } from "@/lib/acesso";
-import { extrairToken, falha, rotaAtalho, sucesso } from "@/lib/atalho";
+import { extrairToken, falha, rotaAtalho, sucesso, ERRO_TOKEN_INVALIDO } from "@/lib/atalho";
 import { getTreinoDeHoje } from "@/lib/dashboard";
 import { checkRateLimit, clientIp } from "@/lib/ratelimit";
 import { getDataLocalISO } from "@/lib/timezone";
@@ -43,7 +43,7 @@ export const GET = rotaAtalho(async (request: NextRequest) => {
   const perfil = await resolvePerfil(admin, token);
 
   if (!perfil) {
-    return falha(401, "Token inválido");
+    return falha(401, ERRO_TOKEN_INVALIDO);
   }
 
   // Esta rota não passa pelo middleware (nem por RLS, por usar a service role
