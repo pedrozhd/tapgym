@@ -22,7 +22,13 @@ export function SeriesDots({ feitas, total, className }: Props) {
         <span
           key={i}
           aria-hidden
-          className={cn("h-2.5 w-2.5 rounded-full", i < feitas ? "bg-primary" : "bg-foreground/15")}
+          // Transição, não animação: só roda quando a bolinha MUDA de estado
+          // (série salva), e não em todas as já cheias a cada carregamento. A
+          // curva passa um pouco do tamanho final, que é o "pulso".
+          className={cn(
+            "h-2.5 w-2.5 rounded-full transition-[scale,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+            i < feitas ? "scale-100 bg-primary" : "scale-[0.8] bg-foreground/15",
+          )}
         />
       ))}
     </span>

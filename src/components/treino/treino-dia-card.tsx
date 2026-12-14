@@ -90,7 +90,7 @@ export function TreinoDiaCard({
   return (
     // Sem card em volta e sem abrir/fechar: a tela mostra um treino por vez,
     // escolhido na faixa da semana, então a lista fica sempre à vista.
-    <section className="flex flex-col gap-2.5">
+    <section className="flex flex-col gap-2.5 duration-200 animate-in fade-in slide-in-from-bottom-1">
       <div className="flex items-center gap-1">
         {editandoNome ? (
           <BlurCommitInput
