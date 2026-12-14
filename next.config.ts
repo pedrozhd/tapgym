@@ -34,6 +34,11 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // A aba Registro foi fundida na tela Hoje (/dashboard). Link antigo salvo
+  // na tela de início do celular continua funcionando.
+  async redirects() {
+    return [{ source: "/registro", destination: "/dashboard", permanent: false }];
+  },
   async headers() {
     return [
       {

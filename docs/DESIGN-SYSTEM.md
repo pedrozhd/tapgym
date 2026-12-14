@@ -109,7 +109,7 @@ dentro do quê.
 
 Números grandes de destaque (carga, total de séries) fogem da escala de
 propósito: `text-2xl font-bold tabular-nums`, alinhados à direita no topo do
-card. Ver `exercicio-em-foco-card.tsx` e `volume-series-por-grupo-card.tsx`.
+card. Ver `treino-de-hoje-card.tsx` e `volume-series-por-grupo-card.tsx`.
 
 Regras:
 
@@ -179,7 +179,6 @@ Durações e curvas em uso:
 
 | Animação | Duração | Onde |
 | --- | --- | --- |
-| Traço do sparkline | 980ms, spline `0.25 1 0.5 1` | `sparkline.tsx` |
 | Crescimento das barras de volume | 380ms, `cubic-bezier(0.22, 1, 0.36, 1)` | `.rg-bar-grow` |
 | Cascata entre barras | 40ms por linha | `volume-series-por-grupo-card.tsx` |
 | Toast | 1,8s total, entra em 12% | `.rg-toast` |
@@ -228,23 +227,22 @@ Regras:
   do atalho no iOS), `title`, `back`.
 - **`BottomNav`**: full-bleed, `border-t border-border bg-background`,
   `paddingBottom: env(safe-area-inset-bottom)` e `min-height` vindo de
-  `--rg-bottom-nav-h`. Quatro abas, ícone mais rótulo de 10px bold. Aba ativa em
+  `--rg-bottom-nav-h`. Três abas (Hoje, Meu Treino, Progresso), ícone mais rótulo de 10px bold. Aba ativa em
   `text-primary` mais fio de 2px encostado na borda de cima e `aria-current="page"`,
   inativa em `text-muted-foreground`. Sem pill e sem fundo. Comportamentos
-  embutidos: Dashboard sempre recarrega via `window.location` para garantir dado
+  embutidos: Hoje (`/dashboard`) sempre recarrega via `window.location` para garantir dado
   fresco, tocar na aba já ativa rebusca os dados, e `/exercicio/[id]` conta como
-  aba Histórico via `extraPrefix`.
+  aba Progresso via `extraPrefix`.
 
 `--rg-bottom-nav-h` (em `globals.css`) é a fonte de verdade da altura do nav.
 Quem precisa se posicionar acima dele usa a variável, nunca um offset cravado.
 
 ## 9. Dados numéricos e gráficos
 
-- **`Sparkline`** (`src/components/ui/sparkline.tsx`): tendência ao longo do
-  tempo. Herda cor de `currentColor`, então quem chama define com
-  `text-primary`. `showEndpoint` marca o ponto mais recente. Série constante fica no meio da
-  altura e não na base, e um ponto único é repetido nas pontas para formar uma
-  reta: sem isso o path viraria um `M` solitário, invisível.
+- **Bolinhas de série** (`src/components/hoje/series-dots.tsx`): uma por série
+  prescrita, cheia quando feita, com bolinha extra para série além da meta. São
+  indicador, não botão: o número vai em texto só para leitor de tela e a edição
+  da série fica nas pílulas de 44px do exercício aberto.
 - **Barras horizontais de ranking**
   (`src/components/dashboard/volume-series-por-grupo-card.tsx`): comparação
   entre categorias. Ordenadas desc, valor sempre escrito ao lado do rótulo,
@@ -306,6 +304,11 @@ Todos já aconteceram neste código, e cada um custou uma correção:
 | Repetir o mesmo item em dois blocos vizinhos | Lê como bug, não como destaque. Ou filtra da lista, ou tira o card |
 
 ## 12. Avaliação do dashboard, 28/07/2026
+
+Registro histórico. Em 14/12/2026 o Dashboard e a aba Registro foram fundidos
+na tela Hoje (`docs/superpowers/specs/2026-12-14-hoje-e-progresso-design.md`):
+o card "Em foco", o `ExercicioGrid` e o `Sparkline` citados abaixo não existem
+mais. O exercício aberto para registro ocupa o papel do card em foco.
 
 Os cinco pontos levantados e como cada um foi resolvido:
 

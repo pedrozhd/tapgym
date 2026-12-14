@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CirclePlus, Dumbbell, History, LayoutGrid } from "lucide-react";
+import { Dumbbell, ListChecks, TrendingUp } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 
 const TABS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
-  { href: "/registro", label: "Registro", icon: CirclePlus },
+  // "Hoje" mora em /dashboard: é o destino de login, cobrança e middleware,
+  // então a URL ficou e só o rótulo mudou.
+  { href: "/dashboard", label: "Hoje", icon: ListChecks },
   { href: "/treino", label: "Meu Treino", icon: Dumbbell },
   // `/exercicio/[id]` (singular) é o detalhe de um exercício e pertence à aba
-  // Histórico. Um `startsWith("/exercicios")` não pega esse path, antes a
+  // Progresso. Um `startsWith("/exercicios")` não pega esse path, antes a
   // tela de detalhe ficava sem nenhuma aba marcada, justamente onde o usuário
   // cai vindo de "Ver histórico do exercício".
-  { href: "/exercicios", label: "Histórico", icon: History, extraPrefix: "/exercicio/" },
+  { href: "/exercicios", label: "Progresso", icon: TrendingUp, extraPrefix: "/exercicio/" },
 ] as const;
 
 export function BottomNav() {
@@ -32,7 +33,7 @@ export function BottomNav() {
       style={{ minHeight: "var(--rg-bottom-nav-h)", paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {/* Sem padding no topo: o indicador da aba ativa encosta na border-t. */}
-      <div className="grid grid-cols-4 gap-1 px-2 pb-2">
+      <div className="grid grid-cols-3 gap-1 px-2 pb-2">
         {TABS.map((tab) => {
           const { href, label, icon: Icon } = tab;
           const extraPrefix = "extraPrefix" in tab ? tab.extraPrefix : undefined;
@@ -41,7 +42,7 @@ export function BottomNav() {
             <Link
               key={href}
               href={href}
-              // O Dashboard sempre carrega via navegação completa (window.location),
+              // A aba Hoje sempre carrega via navegação completa (window.location),
               // de qualquer aba, garante dados frescos com feedback visível de
               // reload. Nas demais abas, tocar na aba já ativa rebusca os dados
               // (é a mesma URL, então o Link sozinho não faria nada).

@@ -106,11 +106,11 @@ Isso não é conveniência, é desbloqueio. Durante o teste `temAcesso` é `true
 /                    ƒ  landing page
 /login               ƒ  entrar/cadastrar via Google
 /assinar             ƒ  paywall
-/dashboard           ○  \
-/registro            ○   |  grupo (app), atrás do gate
-/treino              ○   |
-/exercicios          ○   |
-/exercicio/[id]      ƒ  /
+/dashboard           ○  \   aba Hoje: treino do dia com o registro de série embutido
+/treino              ○   |  aba Meu Treino                 (grupo (app), atrás do gate)
+/exercicios          ○   |  aba Progresso: evolução, volume e lista de exercícios
+/exercicio/[id]      ƒ  /   histórico de um exercício
+/registro            →     redireciona para /dashboard (next.config.ts)
 ```
 
 As dinâmicas (`ƒ`) são dinâmicas por motivo específico, não por acidente:
@@ -385,13 +385,12 @@ Variáveis em produção: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON
 Levantadas em revisão de UX e ainda abertas:
 
 **Acessibilidade**
-- `RepsCard` tem um `<span role="button">` dentro de um `<button>`. Gambiarra para fugir do HTML inválido; o problema de teclado e leitor de tela continua.
 - `ToastPill` não tem `role="status"` nem `aria-live`, então "Série salva" nunca é anunciada. Dura 1.8s, abaixo dos 3 a 5s recomendados.
 
 **Produto**
 - O gráfico de `/exercicio/[id]` esconde os dois eixos Y, que têm escalas diferentes. As duas linhas não são comparáveis e não há como ler um valor sem acertar o toque num ponto.
 - Cinco telas usam "Carregando..." centralizado em vez de skeleton.
-- Tocar na aba Dashboard força `window.location` (reload completo, perde scroll e estado). Deliberado, para garantir dados frescos, mas é a aba mais usada.
+- Tocar na aba Hoje força `window.location` (reload completo, perde scroll e estado). Deliberado, para garantir dados frescos, mas é a aba mais usada.
 - LP: `.rg-stage` tem 400vh de hero 3D usando `100vh`, justamente o `vh` que o app evita em todo lugar.
 
 ---

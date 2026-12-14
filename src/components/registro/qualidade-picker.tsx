@@ -12,9 +12,11 @@ const OPCOES: { key: Qualidade; label: string; explicacao: string }[] = [
 interface QualidadePickerProps {
   qualidade: Qualidade | null;
   onChange: (qualidade: Qualidade | null) => void;
+  /** Sem as três linhas de explicação, pra caber no registro inline da tela Hoje. */
+  compacto?: boolean;
 }
 
-export function QualidadePicker({ qualidade, onChange }: QualidadePickerProps) {
+export function QualidadePicker({ qualidade, onChange, compacto = false }: QualidadePickerProps) {
   return (
     <section className="flex flex-col gap-2.5">
       <TypographyEyebrow>QUALIDADE DA SÉRIE</TypographyEyebrow>
@@ -41,6 +43,7 @@ export function QualidadePicker({ qualidade, onChange }: QualidadePickerProps) {
           );
         })}
       </ToggleGroup>
+      {!compacto && (
       <div className="flex flex-col gap-1.5 text-xs leading-relaxed text-muted-foreground">
         {OPCOES.map((op) => (
           <div key={op.key} className="flex items-start gap-1.5">
@@ -49,6 +52,7 @@ export function QualidadePicker({ qualidade, onChange }: QualidadePickerProps) {
           </div>
         ))}
       </div>
+      )}
     </section>
   );
 }
