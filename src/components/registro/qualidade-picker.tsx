@@ -29,10 +29,10 @@ export function QualidadePicker({ qualidade, onChange }: QualidadePickerProps) {
             <ToggleGroupItem
               key={op.key}
               value={op.key}
-              className={`flex h-auto flex-col items-center gap-1.5 rounded-xl border py-3.5 text-[13px] font-semibold ${
+              className={`flex h-auto flex-col items-center gap-1.5 rounded-2xl border-2 py-3.5 text-[13px] font-semibold ${
                 selecionada
-                  ? "border-foreground bg-accent text-foreground"
-                  : "border-border bg-card text-muted-foreground"
+                  ? "border-foreground bg-secondary text-foreground"
+                  : "border-transparent bg-card text-muted-foreground"
               }`}
             >
               <QualidadeIcon qualidade={op.key} size={20} />
@@ -41,7 +41,7 @@ export function QualidadePicker({ qualidade, onChange }: QualidadePickerProps) {
           );
         })}
       </ToggleGroup>
-      <div className="flex flex-col gap-1.5 text-xs leading-relaxed text-muted-foreground/70">
+      <div className="flex flex-col gap-1.5 text-xs leading-relaxed text-muted-foreground">
         {OPCOES.map((op) => (
           <div key={op.key} className="flex items-start gap-1.5">
             <QualidadeIcon qualidade={op.key} size={13} className="mt-0.5 shrink-0" />

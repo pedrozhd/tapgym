@@ -181,7 +181,7 @@ export default function RegistroPage() {
           />
 
           <div className="flex items-center gap-2">
-            <Badge variant="secondary" appearance="stroke" className="h-6 w-fit px-3 py-1">
+            <Badge variant="secondary" appearance="solid" className="h-6 w-fit px-3 py-1">
               {treinoDeHoje.nome.toUpperCase()}
             </Badge>
             <Badge variant="primary" appearance="solid" className="h-6 w-fit px-3 py-1">
@@ -217,7 +217,7 @@ export default function RegistroPage() {
         <QualidadePicker qualidade={qualidade} onChange={setQualidade} />
 
         {sugereProgressao && (
-          <p className="rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-[13px] font-medium text-success">
+          <p className="rounded-2xl bg-secondary px-4 py-3 text-[13px] font-medium text-foreground">
             Bateu o topo da faixa com boa qualidade. Na próxima sessão, suba a carga.
           </p>
         )}
@@ -236,7 +236,7 @@ export default function RegistroPage() {
                   type="button"
                   onClick={() => setSerieEditando(s)}
                   aria-label={`Editar série ${i + 1}: ${formatCarga(s.carga)} kg por ${s.reps} repetições`}
-                  className="flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-xs text-muted-foreground active:opacity-70"
+                  className="flex min-h-11 items-center gap-1.5 rounded-full bg-card px-3.5 text-xs text-muted-foreground active:opacity-70"
                 >
                   Série {i + 1}: {formatCarga(s.carga)}kg × {s.reps}
                   <QualidadeIcon qualidade={s.qualidade} size={12} />

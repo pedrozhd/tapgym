@@ -98,7 +98,7 @@ export function VariacaoDoDiaControl({
         </select>
         <span
           aria-hidden
-          className="pointer-events-none flex min-h-11 w-full items-center justify-between rounded-xl bg-secondary px-3.5 text-[13px] font-semibold text-muted-foreground"
+          className="pointer-events-none flex min-h-11 w-full items-center justify-between rounded-2xl bg-secondary px-3.5 text-[13px] font-semibold text-muted-foreground"
         >
           <span>
             {rotuloPrefixo}: {rotulo}
@@ -115,7 +115,7 @@ export function VariacaoDoDiaControl({
             maxLength={40}
             autoComplete="off"
             placeholder="Ex.: Outra máquina ou com halter/barra"
-            className="h-11 rounded-xl px-3.5 text-base"
+            className="h-11 rounded-2xl px-3.5 text-base"
           />
           <Button
             disabled={!limpo || criando}

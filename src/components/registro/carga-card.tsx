@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { SoftCard } from "@/components/ui/soft-card";
 import { TypographyEyebrow } from "@/components/ui/typography";
@@ -40,10 +41,10 @@ export function CargaCard({ carga, onChange }: CargaCardProps) {
         <button
           type="button"
           onClick={() => onChange(Math.max(0, Math.round((carga - PASSO_CARGA) * 10) / 10))}
-          className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-xl border border-input bg-secondary text-2xl text-foreground"
+          className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-secondary text-foreground active:opacity-70"
           aria-label="Diminuir carga"
         >
-          −
+          <Minus size={24} aria-hidden="true" />
         </button>
         <Input
           value={texto}
@@ -51,15 +52,15 @@ export function CargaCard({ carga, onChange }: CargaCardProps) {
           onBlur={() => setTexto(carga === 0 ? "" : formatCarga(carga))}
           inputMode="decimal"
           placeholder="0"
-          className="h-[60px] flex-1 border-none bg-transparent px-0 text-center text-4xl font-extrabold tracking-tight shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="h-[60px] flex-1 rounded-2xl border-none bg-transparent px-0 text-center text-4xl font-extrabold tracking-tight shadow-none dark:bg-transparent"
         />
         <button
           type="button"
           onClick={() => onChange(Math.round((carga + PASSO_CARGA) * 10) / 10)}
-          className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-xl border border-input bg-secondary text-2xl text-foreground"
+          className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-secondary text-foreground active:opacity-70"
           aria-label="Aumentar carga"
         >
-          +
+          <Plus size={24} aria-hidden="true" />
         </button>
       </div>
     </SoftCard>

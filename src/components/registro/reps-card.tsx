@@ -1,3 +1,4 @@
+import { Minus } from "lucide-react";
 import { SoftCard } from "@/components/ui/soft-card";
 import { TypographyEyebrow } from "@/components/ui/typography";
 
@@ -33,13 +34,13 @@ export function RepsCard({ reps, repMin, repMax, onTap, onMinus }: RepsCardProps
             }
           }}
           aria-label="Diminuir repetições"
-          className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-input bg-secondary text-xl text-muted-foreground"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-muted-foreground"
         >
-          −
+          <Minus size={20} aria-hidden="true" />
         </span>
       </div>
       <div className="py-1.5 text-center text-[56px] leading-none font-extrabold tracking-tight">{reps}</div>
-      <p className="text-center text-xs text-muted-foreground/70">+1 por toque</p>
+      <p className="text-center text-xs text-muted-foreground">+1 por toque</p>
     </SoftCard>
   );
 }

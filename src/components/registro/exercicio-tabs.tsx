@@ -14,10 +14,10 @@ export function ExercicioTabs({ nomes, activeIndex, onSelect }: ExercicioTabsPro
             key={`${nome}-${i}`}
             type="button"
             onClick={() => onSelect(i)}
-            className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-semibold ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-semibold ${
               active
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card text-muted-foreground"
+                ? "bg-foreground text-background"
+                : "bg-card text-muted-foreground"
             }`}
           >
             {nome || "Exercício"}
