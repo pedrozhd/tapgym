@@ -33,6 +33,14 @@ export function sucesso<T extends object>(data: T = {} as T) {
  * apaga a taxa de erro dos painéis da Vercel, que só enxergam status; o log e
  * o header devolvem essa visibilidade.
  */
+/**
+ * NÃO MUDE ESTE TEXTO. É a única mensagem que o atalho compara em vez de só
+ * exibir: quando o `error` é exatamente esta frase, ele apaga o token salvo no
+ * iCloud Drive e pede um novo. Com outra redação, quem tem token errado fica
+ * preso no alerta sem conseguir trocar, e atalho instalado não se atualiza.
+ */
+export const ERRO_TOKEN_INVALIDO = "Token inválido";
+
 export function falha(code: number, error: string, detalhe?: unknown) {
   const log = code >= 500 ? console.error : console.warn;
   log(`[atalho] ${code}: ${error}`, detalhe ?? "");

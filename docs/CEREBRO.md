@@ -202,7 +202,7 @@ POST /api/registrar
   401 / 402 / 429 como acima
 ```
 
-**`error` é texto de interface, não código de erro.** O Atalhos mostra o valor cru num alerta, então a redação é frase com maiúscula inicial, e o 400 nomeia campos e valores como o usuário os vê no atalho, não como o JSON os manda: "Repetições", não `reps`; "Boa, Razoável ou Ruim", não `boa | razoavel | ruim`. Os valores que a API aceita de fato são os do bloco acima, e não mudaram. Reescrever essas frases é seguro e não quebra atalho instalado, porque o atalho só exibe o valor, nunca compara com texto. O que **não** pode mudar são os nomes dos campos do JSON, de entrada e de saída.
+**`error` é texto de interface, não código de erro.** O Atalhos mostra o valor cru num alerta, então a redação é frase com maiúscula inicial, e o 400 nomeia campos e valores como o usuário os vê no atalho, não como o JSON os manda: "Repetições", não `reps`; "Boa, Razoável ou Ruim", não `boa | razoavel | ruim`. Os valores que a API aceita de fato são os do bloco acima, e não mudaram. Reescrever essas frases é seguro e não quebra atalho instalado, **com uma exceção: `"Token inválido"`**. O atalho compara o `error` com essa frase exata para decidir apagar o token salvo e pedir outro; todas as outras ele só exibe. Por isso ela mora na constante `ERRO_TOKEN_INVALIDO` em `src/lib/atalho.ts` e não pode ser reescrita. O que **não** pode mudar são os nomes dos campos do JSON, de entrada e de saída.
 
 O formato vive em `src/lib/atalho.ts`: `sucesso()`, `falha()` e `rotaAtalho()`. **Use as três em qualquer rota nova do atalho**, em vez de montar `NextResponse.json` à mão.
 
@@ -285,15 +285,20 @@ Três consequências que não são óbvias:
 
 Falta o teste de aceitação no dispositivo: numa conta de teste, `subscription_status = 'canceled'` e `is_legacy_free = false`, rodar o atalho e confirmar que aparece a frase "assinatura inativa, reative no app", e não erro genérico. Depois reverta.
 
-### Onde o atalho está (27/07/2026)
+### Onde o atalho está (conferido em 14/12/2026)
 
-Servidor pronto: as duas rotas já respondem sempre 200 no formato acima. No atalho, `www` no GET e Import Questions para o token estão feitos, e a ramificação de erro nas duas chamadas está em andamento.
+Conferido lendo o atalho publicado no link do iCloud (74 ações), não de memória. O que ele faz de fato:
 
-Falta, nesta ordem:
+- **Token:** lê `iCloud Drive/Shortcuts/tapgym-token.txt`. Se o arquivo não existe, pergunta "Cole seu token do TapGym:" uma vez e grava o arquivo. **Não usa Import Questions**, apesar do que a seção acima recomenda: a abordagem do arquivo, descrita lá como descartada, é a que está em produção. A instrução do `ShortcutDialog` ("Cole o token onde o atalho pedir") continua verdadeira, porque ele pergunta na primeira execução.
+- **Token errado:** se o `error` for exatamente "Token inválido", apaga o arquivo e roda de novo, o que reabre a pergunta do token.
+- **Sequência de perguntas:** "Selecione o exercício:" → "Carga (kg)" (pré-preenchida com `ultima_carga`) → "Repetições" → "Qualidade da série" (Boa, Razoável, Ruim). A animação da landing (`atalho-demo.tsx`) copia esses textos.
+- **Depois de gravar:** inicia o timer se `descanso_segundos` veio, e notifica "Série registrada! ✅", ou "🔥 Bateu N repetições, suba a carga na próxima!" quando as reps chegam em `rep_max`.
+- **Erro:** nas duas chamadas, `ok` = não → alerta "Aviso:" com o `error` → para. A ramificação de erro está completa.
 
-1. **Terminar a ramificação de erro** no atalho (`Obter Valor do Dicionário: error` → `Se tem algum valor` → alerta → parar).
-2. **Trocar `NEXT_PUBLIC_SHORTCUT_URL`** pelo link novo do iCloud, local e na Vercel, e fazer deploy.
-3. **Rodar o teste de aceitação** acima.
+Pendências no atalho (só o dono consegue editar):
+
+1. **O GET ainda chama `https://tapgym.com.br/api/hoje`, sem `www`.** O POST já usa `www`. Funciona porque o GET segue o 308, mas custa uma viagem a mais por uso e contraria a regra acima.
+2. **A dica de subir a carga ignora a qualidade, e não deveria.** Decisão do dono em 14/12/2026: a dica exige série "Boa", como no app (`shouldSugerirProgressao`), porque bater o teto de reps numa série ruim não mostra domínio da carga. O atalho publicado ainda sugere só pelas reps: falta acrescentar a condição `Qualidade` é `boa` ao "Se" da notificação.
 
 Ao editar o atalho, o link do iCloud muda e a variável precisa acompanhar. Só pegue o link **depois** da última edição: cada salvamento gera link novo, e publicar um link intermediário distribui uma versão incompleta para sempre.
 
