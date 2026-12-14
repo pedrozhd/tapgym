@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initScene, type SceneHandle } from "./three/scene";
 import { PAINEIS } from "./landing-copy";
 import { CicloPalavra } from "./ciclo-palavra";
-import { LandingLoader } from "./landing-loader";
+import { PainelPalco } from "./painel-palco";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function LandingStage() {
+export default function LandingStage({ cta, onMontado }: { cta?: ReactNode; onMontado?: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
   const [carregado, setCarregado] = useState(false);
+
+  // Avisa o hero antes da pintura: ele tira a reserva estática no mesmo quadro
+  // em que este palco entra, sem as duas alturas somarem nem o texto piscar.
+  useLayoutEffect(() => {
+    onMontado?.();
+  }, [onMontado]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -26,29 +31,14 @@ export default function LandingStage() {
     let cancelado = false;
     const ctx = gsap.context(() => {}, stage);
 
-    // Se o Draco/GLB travar (ex.: CSP barrando o worker blob), loadAsync nunca
-    // rejeita, sem este teto o splash TAPGYM fica pra sempre no desktop.
-    const timeoutId = window.setTimeout(() => {
-      if (cancelado || handle) return;
-      console.error("Timeout ao carregar a cena 3D da landing");
-      setCarregado(true);
-    }, 12_000);
-
     (async () => {
       try {
-        const scene = await initScene(canvas, {
-          onProgress: (event) => {
-            if (!event.total) return;
-            setProgress(Math.min(100, (event.loaded / event.total) * 100));
-          },
-        });
+        const scene = await initScene(canvas);
         if (cancelado) {
           scene.dispose();
           return;
         }
         handle = scene;
-        window.clearTimeout(timeoutId);
-        setProgress(100);
         setCarregado(true);
 
         const { camera, model } = scene;
@@ -85,6 +75,9 @@ export default function LandingStage() {
             end: "bottom bottom",
             onUpdate: (self) => {
               if (progressRef.current) progressRef.current.style.width = `${self.progress * 100}%`;
+              // Uma tela do app por painel: troca quando a rolagem passa da
+              // metade do caminho entre dois painéis.
+              scene.setTela(Math.round(self.progress * (PAINEIS.length - 1)));
             },
           });
 
@@ -105,17 +98,14 @@ export default function LandingStage() {
           });
         });
       } catch (error) {
-        // Falha ao iniciar o WebGL ou carregar o GLB: falha "aberta" (libera a
-        // página) em vez de deixar o loader fullscreen travado pra sempre.
+        // Falha ao iniciar o WebGL ou carregar o GLB: a página segue
+        // funcionando, só sem o celular (o canvas fica invisível).
         console.error("Falha ao carregar a cena 3D da landing:", error);
-        window.clearTimeout(timeoutId);
-        if (!cancelado) setCarregado(true);
       }
     })();
 
     return () => {
       cancelado = true;
-      window.clearTimeout(timeoutId);
       ctx.revert();
       if (handle) handle.dispose();
     };
@@ -123,55 +113,40 @@ export default function LandingStage() {
 
   return (
     <>
-      {!carregado && <LandingLoader progress={progress} />}
-
       <div className="rg-scroll-progress" aria-hidden>
         <div ref={progressRef} className="rg-scroll-progress__fill" />
       </div>
 
       <section ref={stageRef} className="rg-stage">
-        <canvas ref={canvasRef} className="rg-canvas" />
+        {/* O celular entra em fade quando o modelo termina de carregar. Não há
+            mais tela de carregamento em tela cheia: ela segurava o título e o
+            botão atrás do download da cena (LCP de 2,8s no Lighthouse). */}
+        <canvas
+          ref={canvasRef}
+          className={`rg-canvas transition-opacity duration-700 ${carregado ? "opacity-100" : "opacity-0"}`}
+        />
 
         {PAINEIS.map((p, i) => (
-          <div key={i} className="rg-panel" data-panel={i}>
-            <div className="mx-auto flex w-full max-w-6xl px-6">
-              <div className={`rg-panel__inner${p.align === "right" ? " rg-panel__inner--right" : ""}`}>
-                <p className="mb-4 text-xs font-semibold tracking-[0.14em] text-primary uppercase">{p.eyebrow}</p>
-                <h2 className="mb-5 text-[clamp(2rem,5vw,4rem)] leading-[1.02] font-bold tracking-tight whitespace-pre-line">
-                  {p.cicloPalavras && p.cicloPalavras.length > 0 ? (
-                    <>
-                      {p.headlinePrefixo}
-                      <CicloPalavra palavras={p.cicloPalavras} />
-                      {p.headlineSufixo}
-                    </>
-                  ) : (
-                    p.headline
-                  )}
-                </h2>
-                {p.lede && (
-                  <p className="max-w-[34ch] text-[1.05rem] leading-relaxed text-muted-foreground">{p.lede}</p>
-                )}
-                {p.stats && (
-                  <div className="mt-4 flex justify-end gap-12">
-                    {p.stats.map((s) => (
-                      <div key={s.label} className="flex flex-col items-end">
-                        <span className="text-4xl font-bold tracking-tight text-primary">{s.num}</span>
-                        <span className="text-xs tracking-[0.06em] text-muted-foreground uppercase">{s.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {p.hint && (
-                  <div className="mt-14 flex items-center gap-3 text-[0.7rem] tracking-[0.1em] text-muted-foreground uppercase">
-                    <span>role para explorar</span>
-                    <span className="relative block h-px w-10 overflow-hidden bg-muted-foreground">
-                      <span className="absolute inset-0 bg-primary [animation:rg-scroll-line_1.6s_ease-in-out_infinite]" />
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
+          <PainelPalco
+            key={i}
+            p={p}
+            indice={i}
+            cta={i === 0 ? cta : undefined}
+            // O primeiro já estava na tela (reserva do hero): nasce visível
+            // pra não piscar quando o palco assume.
+            visivel={i === 0}
+            headline={
+              p.cicloPalavras && p.cicloPalavras.length > 0 ? (
+                <>
+                  {p.headlinePrefixo}
+                  <CicloPalavra palavras={p.cicloPalavras} />
+                  {p.headlineSufixo}
+                </>
+              ) : (
+                p.headline
+              )
+            }
+          />
         ))}
       </section>
     </>

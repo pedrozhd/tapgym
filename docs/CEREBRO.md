@@ -401,7 +401,7 @@ Coisas que parecem candidatas óbvias a "simplificar" e não são:
 
 - **`/assinar` não é redundante com o card de preço da LP.** São o mesmo preço em dois momentos: um convence o anônimo, o outro cobra de quem já decidiu. Redirecionar `/assinar` para a LP quebraria o destino do gate no middleware e o `cancel_url` do Stripe, e despejaria quem acabou de se cadastrar no topo de um hero 3D de quatro telas.
 - **A LP liberada para logado sem assinatura** é a saída do paywall que não custa a sessão. Ver seção 4.
-- **O hero mobile não é o hero desktop.** No celular o palco 3D não roda: a cena foi calibrada para proporção larga. O primeiro painel é hero de tela cheia e estático; os outros três ficam num bloco compacto com foco ao rolar, via GSAP, sem `filter` animado (borrar texto o torna ilegível para quem para de rolar no meio).
+- **O hero mobile não é o hero desktop.** No celular o palco 3D não roda: a cena foi calibrada para proporção larga. O primeiro painel é o hero, com o botão de cadastro e uma demonstração em laço do atalho (`atalho-demo.tsx`, desenhada em código, parada em reduced-motion); os outros três ficam parados, um embaixo do outro. Já houve animação por rolagem nesses blocos (GSAP, subiam e apagavam) e foi removida em 14/12/2026 por atrapalhar a leitura: não traga de volta.
 - **`is_legacy_free` é uma promessa.** Foi feita a quem testou o beta. Não zere a coluna.
 - **O modelo é "tudo pago".** Foi cogitado deixar o app grátis e cobrar só pelo atalho. Descartado: o atalho é exclusivo de iOS, então a receita passaria a vir só de donos de iPhone e o público Android não teria o que comprar. O teste de 7 dias resolveu a agressividade do paywall sem essa consequência.
 

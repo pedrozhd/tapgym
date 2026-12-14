@@ -216,36 +216,6 @@
   flex-direction: column;
 }
 
-/* Loader */
-.rg-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--background);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-}
-.rg-loader__word {
-  font-size: 0.85rem;
-  letter-spacing: 0.35em;
-  color: var(--muted-foreground);
-}
-.rg-loader__bar {
-  width: 160px;
-  height: 2px;
-  background: var(--border);
-  overflow: hidden;
-  border-radius: 2px;
-}
-.rg-loader__bar-fill {
-  width: 0%;
-  height: 100%;
-  background: var(--primary);
-}
-
 /* Indicador de progresso do scroll (barra fina no topo) */
 .rg-scroll-progress {
   position: fixed;
