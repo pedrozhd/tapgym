@@ -311,7 +311,7 @@ function telaProgresso(ctx: CanvasRenderingContext2D) {
 const TELAS = [telaHoje, telaMeuTreino, telaHistorico, telaProgresso];
 
 /** Duração da troca de tela (ms). */
-const TROCA_MS = 520;
+const TROCA_MS = 320;
 
 function normalizeUVs(geometry: THREE.BufferGeometry) {
   const uv = geometry.attributes.uv as THREE.BufferAttribute;
@@ -341,7 +341,14 @@ export interface TelaHandle {
   dispose: () => void;
 }
 
-export function applyScreenMockup(model: THREE.Object3D, maxAnisotropy = 1): TelaHandle | null {
+/** Brilho próprio da tela, pra ela não depender só das luzes da cena. */
+const BRILHO_TELA = 0.35;
+
+export function applyScreenMockup(
+  model: THREE.Object3D,
+  renderer: THREE.WebGLRenderer,
+  maxAnisotropy = 1,
+): TelaHandle | null {
   let screenMesh: THREE.Mesh | null = null;
   model.traverse((child) => {
     if ((child as THREE.Mesh).isMesh && child.name === SCREEN_MESH_NAME) {
@@ -353,68 +360,78 @@ export function applyScreenMockup(model: THREE.Object3D, maxAnisotropy = 1): Tel
 
   normalizeUVs(mesh.geometry as THREE.BufferGeometry);
 
-  const canvas = document.createElement("canvas");
-  canvas.width = W * CANVAS_SCALE;
-  canvas.height = H * CANVAS_SCALE;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-  // Desenha em coordenadas "lógicas" (640x1440); o scale faz o traço real
-  // sair na resolução mais alta do canvas sem reescrever as telas.
-  ctx.scale(CANVAS_SCALE, CANVAS_SCALE);
-  TELAS[0](ctx);
+  // Uma textura por tela, desenhada e enviada à placa de vídeo UMA vez, aqui,
+  // enquanto a cena ainda está carregando. Trocar de tela depois é só apontar
+  // o material pra outra textura já pronta. A versão anterior redesenhava um
+  // canvas de 1280x2880 e reenviava a textura a cada quadro da transição, e
+  // isso travava a rolagem.
+  const texturas: THREE.CanvasTexture[] = [];
+  for (const desenhar of TELAS) {
+    const canvas = document.createElement("canvas");
+    canvas.width = W * CANVAS_SCALE;
+    canvas.height = H * CANVAS_SCALE;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    // Desenha em coordenadas "lógicas" (640x1440); o scale faz o traço real
+    // sair na resolução mais alta do canvas sem reescrever as telas.
+    ctx.scale(CANVAS_SCALE, CANVAS_SCALE);
+    desenhar(ctx);
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.flipY = false;
-  // Reduz o borrão em ângulos oblíquos (o celular é visto de lado na cena).
-  texture.anisotropy = maxAnisotropy;
+    const textura = new THREE.CanvasTexture(canvas);
+    textura.colorSpace = THREE.SRGBColorSpace;
+    textura.flipY = false;
+    // Reduz o borrão em ângulos oblíquos (o celular é visto de lado na cena).
+    textura.anisotropy = maxAnisotropy;
+    renderer.initTexture(textura);
+    texturas.push(textura);
+  }
 
   const mat = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.MeshStandardMaterial;
-  mat.map = texture;
+  mat.map = texturas[0];
   mat.color.setRGB(1, 1, 1);
-  mat.emissiveMap = texture;
+  mat.emissiveMap = texturas[0];
   mat.emissive.setRGB(1, 1, 1);
-  mat.emissiveIntensity = 0.35;
+  mat.emissiveIntensity = BRILHO_TELA;
   mat.roughness = 0.35;
   mat.metalness = 0;
   mat.needsUpdate = true;
 
-  // Troca de tela com transição: a tela nova entra por cima da atual, subindo
-  // um pouco e ganhando opacidade. A tela nova é desenhada uma vez num canvas
-  // de apoio; desenhá-la direto com globalAlpha faria cada retângulo misturar
-  // sozinho com o que está embaixo e o card "vazaria" o fundo durante a troca.
-  const apoio = document.createElement("canvas");
-  apoio.width = canvas.width;
-  apoio.height = canvas.height;
-  const ctxApoio = apoio.getContext("2d");
-
+  // Transição barata: a tela escurece, troca de textura no escuro e acende de
+  // novo. Só mexe em dois números do material por quadro, nada é redesenhado.
   let atual = 0;
   let rafId = 0;
 
+  function brilho(fator: number) {
+    mat.color.setScalar(fator);
+    mat.emissiveIntensity = BRILHO_TELA * fator;
+  }
+
   function setTela(indice: number) {
-    const alvo = Math.max(0, Math.min(TELAS.length - 1, indice));
-    if (alvo === atual || !ctx || !ctxApoio) return;
-    const anterior = atual;
+    const alvo = Math.max(0, Math.min(texturas.length - 1, indice));
+    if (alvo === atual) return;
     atual = alvo;
     cancelAnimationFrame(rafId);
 
-    ctxApoio.setTransform(CANVAS_SCALE, 0, 0, CANVAS_SCALE, 0, 0);
-    TELAS[alvo](ctxApoio);
-
     const inicio = performance.now();
+    let trocou = false;
     const quadro = (agora: number) => {
       const t = Math.min(1, (agora - inicio) / TROCA_MS);
-      const suave = 1 - Math.pow(1 - t, 3);
-      TELAS[anterior](ctx);
-      ctx.save();
-      ctx.globalAlpha = suave;
-      ctx.drawImage(apoio, 0, (1 - suave) * 36, W, H);
-      ctx.restore();
-      texture.needsUpdate = true;
+      if (t >= 0.5 && !trocou) {
+        trocou = true;
+        mat.map = texturas[alvo];
+        mat.emissiveMap = texturas[alvo];
+      }
+      brilho(Math.abs(1 - 2 * t));
       if (t < 1) rafId = requestAnimationFrame(quadro);
     };
     rafId = requestAnimationFrame(quadro);
   }
 
-  return { setTela, dispose: () => cancelAnimationFrame(rafId) };
+  return {
+    setTela,
+    dispose: () => {
+      cancelAnimationFrame(rafId);
+      texturas.forEach((t) => t.dispose());
+    },
+  };
 }
