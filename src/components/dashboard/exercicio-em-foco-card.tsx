@@ -34,7 +34,6 @@ export function ExercicioEmFocoCard({ dados }: Props) {
             ariaLabel={`Histórico de carga de ${dados.nome}`}
             className="mt-1 text-primary"
             data={dados.historico.map((h) => ({ value: h.carga }))}
-            glow
             height={56}
             showEndpoint
           />

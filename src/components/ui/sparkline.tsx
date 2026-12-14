@@ -22,7 +22,6 @@ type SparklineProps = {
   curve?: SparklineCurve;
   data: readonly SparklinePoint[];
   duration?: number;
-  glow?: boolean;
   height?: number;
   replayKey?: number | string;
   showEndpoint?: boolean;
@@ -115,7 +114,6 @@ export const Sparkline = memo(function Sparkline({
   curve = "smooth",
   data,
   duration = 980,
-  glow = false,
   height = 72,
   replayKey = 0,
   showEndpoint = false,
@@ -128,7 +126,7 @@ export const Sparkline = memo(function Sparkline({
   const path = useMemo(() => buildSparkPath(visiblePoints, curve), [visiblePoints, curve]);
   const lastPoint = visiblePoints.at(-1);
   const animationKey = `${replayKey}-${duration}`;
-  const clipBleed = glow ? 18 : Math.ceil(strokeWidth / 2);
+  const clipBleed = Math.ceil(strokeWidth / 2);
   const clipSize = {
     height: height + clipBleed * 2,
     width: width + clipBleed * 2,
@@ -182,26 +180,6 @@ export const Sparkline = memo(function Sparkline({
         </clipPath>
       </defs>
       <g clipPath={`url(#${sparklineId}-clip)`} mask={`url(#${sparklineId}-fade-mask)`}>
-        {glow ? (
-          <>
-            <path
-              className="fill-none stroke-current opacity-10 blur-[6px]"
-              d={path}
-              strokeLinecap={strokeLinecap}
-              strokeLinejoin={strokeLinejoin}
-              strokeWidth={strokeWidth + 8}
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              className="fill-none stroke-current opacity-20 blur-[2px]"
-              d={path}
-              strokeLinecap={strokeLinecap}
-              strokeLinejoin={strokeLinejoin}
-              strokeWidth={strokeWidth + 3}
-              vectorEffect="non-scaling-stroke"
-            />
-          </>
-        ) : null}
         <path
           className="fill-none stroke-current"
           d={path}
@@ -213,7 +191,7 @@ export const Sparkline = memo(function Sparkline({
       </g>
       {showEndpoint && lastPoint ? (
         <circle
-          className="fill-current [filter:drop-shadow(0_0_5px_currentColor)]"
+          className="fill-current"
           cx={lastPoint.x}
           cy={lastPoint.y}
           key={`${animationKey}-endpoint`}

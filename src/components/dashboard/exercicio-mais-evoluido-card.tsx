@@ -21,7 +21,7 @@ export function ExercicioMaisEvoluidoCard({ dados }: Props) {
   }
 
   const subiu = dados.deltaPercentual >= 0;
-  const corTendencia = subiu ? "text-success" : "text-destructive";
+  const corTendencia = subiu ? "text-foreground" : "text-destructive";
   const IconeTendencia = subiu ? ArrowUpRight : ArrowDownLeft;
 
   return (
@@ -42,7 +42,7 @@ export function ExercicioMaisEvoluidoCard({ dados }: Props) {
               <IconeTendencia aria-hidden size={14} strokeWidth={2.5} />
               <span>{Math.abs(Math.round(dados.deltaPercentual))}%</span>
             </div>
-            <ChevronRight size={18} className="text-muted-foreground/60" />
+            <ChevronRight size={18} className="text-muted-foreground" />
           </div>
         </div>
       </SoftCard>

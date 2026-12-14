@@ -60,7 +60,7 @@ export function VolumeSeriesPorGrupoCard({ volumes, exerciciosSemGrupo }: Props)
                 <div aria-hidden className="h-1.5 rounded-full bg-border">
                   <div
                     className={`rg-bar-grow h-full rounded-full ${
-                      lider ? "bg-primary shadow-[0_0_10px_-1px_var(--primary)]" : "bg-primary/30"
+                      lider ? "bg-primary" : "bg-primary/30"
                     }`}
                     style={{ animationDelay: `${index * ATRASO_POR_LINHA}ms`, width: `${largura}%` }}
                   />

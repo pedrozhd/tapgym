@@ -10,7 +10,7 @@ const TENDENCIA_ICON: Record<Tendencia, typeof TrendingUp> = {
 };
 
 const TENDENCIA_COLOR: Record<Tendencia, string> = {
-  subiu: "text-success",
+  subiu: "text-foreground",
   manteve: "text-muted-foreground",
   estagnado: "text-destructive",
 };
@@ -35,7 +35,7 @@ export function ExercicioRow({ exercicioId, nome, ultimaSerieLabel, tendencia }:
       </div>
       <div className="flex items-center gap-1.5">
         {Icon && <Icon size={16} className={tendencia ? TENDENCIA_COLOR[tendencia] : ""} />}
-        <ChevronRight size={18} className="text-muted-foreground/60" />
+        <ChevronRight size={18} className="text-muted-foreground" />
       </div>
     </Link>
   );
