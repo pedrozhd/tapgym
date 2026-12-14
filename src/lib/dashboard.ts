@@ -15,12 +15,12 @@ import type {
 /**
  * Pure functions computing the Dashboard view model from the four core
  * tables. They take plain arrays so the same logic works whether the arrays
- * come from `mock-data.ts` or from Supabase queries later.
+ * come from Supabase queries or from anywhere else.
  */
 
 /**
  * Exibição de carga em todo o app: "." como separador decimal (não ",") e só
- * as casas que a carga de fato tem — `numeric(6,2)` no banco permite 2, mas
+ * as casas que a carga de fato tem, `numeric(6,2)` no banco permite 2, mas
  * String() de um float já descarta zero à direita (17.50 -> "17.5").
  */
 export function formatCarga(carga: number): string {
@@ -29,7 +29,7 @@ export function formatCarga(carga: number): string {
 
 /**
  * Inverso de `formatCarga`: texto digitado -> número. Aceita "," como
- * separador porque é o que o teclado numérico do iPhone digita — vale só
+ * separador porque é o que o teclado numérico do iPhone digita, vale só
  * para carga; reps é sempre inteiro, sem essa ambiguidade.
  */
 export function parseCarga(texto: string): number {
@@ -44,7 +44,7 @@ export function getUltimaSerie(seriesDoExercicio: Serie[]): Serie | null {
 
 /**
  * Agrupa séries por dia de treino (sessão) e reduz cada dia à sua melhor
- * série (maior carga, empate por mais reps) — várias séries do mesmo
+ * série (maior carga, empate por mais reps), várias séries do mesmo
  * exercício num mesmo dia (o caso comum: 3 séries numa sessão só) viram um
  * único ponto por sessão. Ordenado do mais antigo pro mais recente.
  */
@@ -64,7 +64,7 @@ function melhorSeriePorSessao(seriesDoExercicio: Serie[]): Serie[] {
 
 /**
  * "subiu" needs an increase vs the previous session. Absent that, we only
- * call it "estagnado" once carga has failed to move for 3 sessions running —
+ * call it "estagnado" once carga has failed to move for 3 sessions running,
  * otherwise a single flat session would look identical to a real plateau.
  */
 export function getTendencia(seriesDoExercicio: Serie[]): Tendencia | null {
@@ -84,9 +84,9 @@ export function getTendencia(seriesDoExercicio: Serie[]): Tendencia | null {
 }
 
 /**
- * O treino de hoje é o que estiver agendado para o dia da semana atual — null
+ * O treino de hoje é o que estiver agendado para o dia da semana atual, null
  * se for descanso. "Hoje" é sempre calculado no fuso do app (ver
- * lib/timezone.ts), nunca no fuso do runtime que executa o código — na
+ * lib/timezone.ts), nunca no fuso do runtime que executa o código, na
  * Vercel isso é UTC, o que faria o dia virar 3h mais cedo que em São Paulo.
  */
 export function getTreinoDeHoje(treinos: Treino[], data: Date = new Date()): Treino | null {
@@ -97,7 +97,7 @@ export function getTreinoDeHoje(treinos: Treino[], data: Date = new Date()): Tre
 /**
  * Segunda-feira (YYYY-MM-DD) da semana a que `iso` pertence, no fuso do app.
  * Resolve a data civil correta via Intl (que já cobre horário de verão etc.)
- * e só então faz a aritmética de calendário — em UTC "puro", só como
+ * e só então faz a aritmética de calendário, em UTC "puro", só como
  * calculadora de datas, sem nenhum deslocamento manual de fuso.
  */
 function inicioDaSemana(iso: string): string {
@@ -175,7 +175,7 @@ export interface ExercicioEvolucao {
 
 /**
  * Exercício com o maior ganho percentual de volume (carga × reps da melhor
- * série) entre a primeira e a sessão mais recente — mesma unidade que o
+ * série) entre a primeira e a sessão mais recente, mesma unidade que o
  * Volume Semanal, então dá pra comparar exercícios de cargas bem diferentes
  * (ex: Supino vs. Rosca) na mesma escala. Exige pelo menos 2 sessões; exclui
  * exercícios cuja primeira sessão teve volume 0 (não dá pra calcular %).
@@ -223,7 +223,7 @@ export interface ExercicioEmFoco {
 
 /**
  * O primeiro exercício do treino de hoje (na ordem configurada) que ainda não
- * bateu sua meta de séries hoje. `null` quando todos já bateram — quem chama
+ * bateu sua meta de séries hoje. `null` quando todos já bateram, quem chama
  * distingue esse caso de "sem treino hoje" pelo próprio `dashboard.treino`.
  */
 function getExercicioEmFoco(

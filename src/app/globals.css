@@ -10,19 +10,6 @@
   --font-sans: var(--font-satoshi), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
     sans-serif;
   --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -48,7 +35,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Redesign Soft UI + Satoshi — tema fixo único do app (era um dark theme
+/* Redesign Soft UI + Satoshi, tema fixo único do app (era um dark theme
    fixo antes; ver docs/superpowers/specs/2026-07-07-dashboard-soft-ui-design.md).
    Acento e "tendência subiu" usam o mesmo verde de propósito: em apps
    fitness verde já significa progresso/energia, então reservar o acento
@@ -79,21 +66,8 @@
   --border: #dcdfe4;
   --input: #d3d7dd;
   --ring: #22c55e;
-  --chart-1: #2a2d34;
-  --chart-2: #6b7280;
-  --chart-3: #9aa1ac;
-  --chart-4: #c2c6cc;
-  --chart-5: #dcdfe4;
   --radius: 0.75rem;
-  --sidebar: #eef0f3;
-  --sidebar-foreground: #2a2d34;
-  --sidebar-primary: #22c55e;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e4e7eb;
-  --sidebar-accent-foreground: #2a2d34;
-  --sidebar-border: #dcdfe4;
-  --sidebar-ring: #22c55e;
-  /* Cores-base das sombras soft UI (ver .shadow-soft-* mais abaixo) — soltas
+  /* Cores-base das sombras soft UI (ver .shadow-soft-* mais abaixo), soltas
      em variáveis pra poderem ser trocadas no dark mode sem duplicar cada
      classe de sombra. */
   --shadow-soft-hi: rgba(255, 255, 255, 0.8);
@@ -101,7 +75,7 @@
   --shadow-soft-lo: rgba(163, 177, 198, 0.5);
   --shadow-soft-lo-subtle: rgba(163, 177, 198, 0.35);
   /* Altura da bottom nav, safe area incluída. O nav aplica como min-height e o
-     ToastPill se posiciona a partir dela — antes o toast tinha um
+     ToastPill se posiciona a partir dela, antes o toast tinha um
      bottom-[104px] cravado na mão, que virou número mágico assim que o nav
      mudou de flutuante pra full-bleed. */
   --rg-bottom-nav-h: calc(56px + env(safe-area-inset-bottom));
@@ -133,19 +107,6 @@
   --border: #23262b;
   --input: #2a2d33;
   --ring: #d6ff3f;
-  --chart-1: #d6ff3f;
-  --chart-2: #8a8f94;
-  --chart-3: #5a6068;
-  --chart-4: #3a3e45;
-  --chart-5: #23262b;
-  --sidebar: #08090b;
-  --sidebar-foreground: #ededed;
-  --sidebar-primary: #d6ff3f;
-  --sidebar-primary-foreground: #08090b;
-  --sidebar-accent: #16181c;
-  --sidebar-accent-foreground: #ededed;
-  --sidebar-border: #23262b;
-  --sidebar-ring: #d6ff3f;
   /* Neumorfismo escuro: realce quase imperceptível + sombra preta. Mantido. */
   --shadow-soft-hi: rgba(255, 255, 255, 0.04);
   --shadow-soft-hi-subtle: rgba(255, 255, 255, 0.025);
@@ -194,7 +155,7 @@
   }
 }
 
-/* Sombras Soft UI — substituem border-border nas superfícies "elevadas"
+/* Sombras Soft UI, substituem border-border nas superfícies "elevadas"
    (cards, CTA) e "sutis" (rows de lista). "pressed" é o fundo levemente
    encaixado; está sem uso desde que a bottom nav virou full-bleed, mantido
    porque é o par natural das outras duas quando aparecer um estado ativo. */
@@ -235,7 +196,7 @@
 
 /* Barras horizontais do card de volume por grupamento. scaleX em vez de
    animar `width`: largura entra em layout e faz reflow a cada frame, transform
-   não. `backwards` importa por causa do delay em cascata — sem isso a barra
+   não. `backwards` importa por causa do delay em cascata, sem isso a barra
    apareceria cheia e só depois começaria a crescer. */
 @keyframes rg-bar-grow {
   from {
@@ -273,39 +234,6 @@
   .animate-marquee {
     animation: none;
   }
-}
-
-/* Animações do ShimmerButton — Tailwind v4 não usa tailwind.config.js, então
-   isso substitui o que seria `theme.extend.animation/keyframes` em v3. */
-@keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-  }
-}
-
-@keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-  }
-  15%,
-  35% {
-    transform: translateZ(0) rotate(90deg);
-  }
-  65%,
-  85% {
-    transform: translateZ(0) rotate(270deg);
-  }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-  }
-}
-
-.animate-shimmer-slide {
-  animation: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
-}
-
-.animate-spin-around {
-  animation: spin-around calc(var(--speed, 3s) * 2) infinite linear;
 }
 
 /* ===== Landing 3D (scroll-driven) ===== */
