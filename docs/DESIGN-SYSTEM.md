@@ -13,19 +13,19 @@ Configuração fora do repo, acesso, cobrança e o atalho do iOS estão em
 
 ## 1. Fundamentos
 
-**Dark only.** O tema claro existe em `:root` (`src/app/globals.css`) apenas
-como fallback morto: `src/lib/theme.tsx` força a classe `dark` no `<html>` antes
-da hidratação e limpa qualquer preferência salva. Ao escrever componente novo,
-mire no escuro. Não adicione variantes `dark:` novas por reflexo, e nunca
-dependa do tema claro para legibilidade.
+**Preto e branco.** Uma paleta só, declarada em `:root` (`src/app/globals.css`).
+Não existe tema claro. `src/lib/theme.tsx` ainda põe a classe `dark` no
+`<html>`, mas só porque variantes `dark:` de componentes shadcn a consultam: a
+paleta não depende dela. Não adicione variantes `dark:` novas.
 
-**Um acento só.** O lime `#d6ff3f` é o único acento. Ele significa três coisas
-que no contexto de treino são a mesma: o app, progresso e o estado ativo. Um
-segundo verde criaria dois tons para o mesmo significado.
+**O branco é o acento.** `primary` é `#ffffff`. Ele marca o app, o progresso e o
+estado ativo. Cor de verdade só entra onde tem função: vermelho para erro, ação
+destrutiva e queda, âmbar para aviso.
 
-**Soft UI escuro.** Superfícies não têm borda: têm sombra dupla (realce quase
-imperceptível em cima, preto embaixo). Borda visível é exceção, usada só onde
-uma linha separa conteúdo (`border-t` de rodapé, trilha de barra).
+**Superfície lisa.** Sem sombra, sem brilho e sem borda decorativa. Um card se
+separa do fundo só pelo tom (`bg-card` sobre `bg-background`). Borda visível é
+exceção com função: fio divisor (`border-t` de rodapé), trilha de barra, campo
+de formulário, estado selecionado, tracejado de "adicionar", ação destrutiva.
 
 **Mobile primeiro e único.** O shell tem `max-w-[430px]` centralizado
 (`src/app/(app)/layout.tsx`). Não há layout de desktop: em telas largas o app
@@ -42,46 +42,45 @@ Tailwind (`bg-card`, `text-muted-foreground`), nunca o hex.
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `background` | `#08090b` | Fundo da tela e das rows dentro de card |
-| `card` | `#111317` | Superfície de card, popover, sheet |
-| `secondary` / `muted` / `accent` | `#16181c` | Fundo de controle, badge neutro |
-| `foreground` | `#ededed` | Texto principal |
-| `muted-foreground` | `#8a8f94` | Texto secundário, ícone inativo |
-| `primary` | `#d6ff3f` | Acento, aba ativa, dado mais recente, CTA |
-| `primary-foreground` | `#08090b` | Texto sobre `primary` |
-| `border` | `#23262b` | Fio divisor, trilha de barra |
-| `input` | `#2a2d33` | Borda de input |
-| `success` | `#d6ff3f` | Tendência de carga subindo (mesmo lime, de propósito) |
-| `destructive` | `#f87171` | Erro, ação destrutiva, tendência estagnada |
-| `warning` | `#f59e0b` | Aviso de trial |
-| `info` | `#38bdf8` | Informativo |
-| `ring` | `#d6ff3f` | Anel de foco |
+| `background` | `#000000` | Fundo da tela |
+| `card` / `popover` | `#121212` | Superfície de card, row solta, sheet, diálogo |
+| `secondary` / `muted` / `accent` | `#1c1c1e` | Row dentro de card, sheet ou diálogo; fundo de controle |
+| `foreground` | `#f5f5f5` | Texto principal |
+| `muted-foreground` | `#8e8e93` | Texto secundário, ícone inativo |
+| `primary` | `#ffffff` | Acento, aba ativa, dado mais recente, CTA |
+| `primary-foreground` | `#000000` | Texto sobre `primary` |
+| `border` | `#242426` | Fio divisor, trilha de barra |
+| `input` | `#2c2c2e` | Borda de input |
+| `success` | `#ffffff` | Tendência subindo (mesmo branco, o ícone carrega o sinal) |
+| `destructive` | `#f87171` | Erro, ação destrutiva, tendência em queda |
+| `warning` | `#f59e0b` | Aviso de trial, qualidade razoável |
+| `info` | `#8e8e93` | Sem uso próprio hoje |
+| `ring` | `#ffffff` | Anel de foco |
 
-Contrastes que já foram verificados: `foreground` sobre `background` é
-aproximadamente 17:1, `primary` sobre `background` 17:1,
-`muted-foreground` sobre `card` 5,7:1. Ou seja, `muted-foreground` é o piso:
-qualquer cinza mais escuro que ele em cima de card cai abaixo de AA.
+Contraste: `muted-foreground` dá cerca de 5,7:1 sobre `card` e 5,2:1 sobre
+`secondary`. Ele é o piso: não aplique opacidade em texto cinza
+(`text-muted-foreground/70` cai abaixo de AA).
 
-### Cor por região muscular
+### Aninhamento de superfícies
 
-Exceção deliberada ao acento único, em `src/components/treino/grupo-muscular-select.tsx`.
-São treze grupamentos e treze cores viram confete, então a cor vem da região do
-corpo, quatro famílias, mapeadas em `REGIAO_GRUPO_MUSCULAR`
-(`src/lib/grupos-musculares.ts`):
+Sem sombra, o que separa as camadas é o tom, então a ordem importa:
 
-| Região | Grupamentos | Classes |
-| --- | --- | --- |
-| empurrar | ombros, peito, tríceps | `bg-sky-500/15 text-sky-300` |
-| puxar | costas, bíceps, antebraço, trapézio | `bg-violet-500/15 text-violet-300` |
-| pernas | quadríceps, posterior de coxa, glúteo, panturrilha, adutores | `bg-orange-500/15 text-orange-300` |
-| core | abdômen | `bg-rose-500/15 text-rose-300` |
+| Onde | Classe |
+| --- | --- |
+| Direto no fundo da tela | `bg-card` |
+| Dentro de card, sheet ou diálogo | `bg-secondary` |
+| Badge ou pill dentro de uma row `bg-secondary` | `bg-foreground/10` |
+| Campo pequeno dentro de uma row `bg-secondary` | `bg-background` com `border-input` |
 
-Tons `-300` porque todos passam de 9:1 sobre as superfícies escuras. O nome do
-grupamento está sempre escrito ao lado: a cor reforça, nunca é o único sinal.
+Nunca `bg-background` como row dentro de card: vira um buraco preto.
 
-Ao criar categoria nova de dado, primeiro tente resolver com `primary` mais
-neutros. Só abra uma paleta se o usuário precisar comparar categorias batendo o
-olho, e nesse caso mantenha entre quatro e seis famílias.
+### Sem cor por categoria
+
+Grupamento muscular é um badge neutro com o nome escrito
+(`src/components/treino/grupo-muscular-select.tsx`). Antes havia quatro
+famílias de cor por região do corpo; saíram com o lime. Se um dia o usuário
+precisar comparar categorias batendo o olho, resolva primeiro com `primary`
+mais neutros e ordem, e só depois pense em cor.
 
 ## 3. Tipografia
 
@@ -134,18 +133,13 @@ Múltiplos de 4px, via escala do Tailwind. Os valores que já são convenção:
 | Padding interno de card | `p-4` |
 | Padding interno de row | `px-4 py-3.5` |
 | Blocos dentro de um card | `gap-2.5` a `gap-3.5` |
-| Respiro do topo do scroll | `pt-6` |
-
-O `pt-6` do `<main>` do dashboard não é estético: o brilho do
-`shadow-soft-elevated` do primeiro card se espalha uns 24px para cima e, sem
-esse respiro, o container com overflow corta a sombra em aresta dura em vez de
-deixar esmaecer.
+| Respiro do topo do scroll | `pt-2` |
 
 Estrutura de tela:
 
 ```
 AppHeader        flex-none
-<main>           flex-1, min-h-0, overflow-y-auto, px-5 pt-6 pb-6
+<main>           flex-1, min-h-0, overflow-y-auto, px-5 pt-2 pb-6
 BottomNav        flex-none, full-bleed
 ```
 
@@ -160,27 +154,24 @@ Na prática:
 
 | Elemento | Classe |
 | --- | --- |
-| Card, row de lista | `rounded-2xl` |
-| Row de edição, botão grande | `rounded-xl` |
-| Botão padrão | `rounded-lg` |
+| Card de conteúdo, diálogo, topo de sheet | `rounded-3xl` |
+| Row de lista, row de edição, input, select | `rounded-2xl` |
+| Botão (todas as variantes e tamanhos) | `rounded-full` |
 | Badge, pill, toast, avatar | `rounded-full` |
+
+O `Button` já nasce em pílula: não passe `rounded-*` no `className` dele.
 
 ## 6. Elevação
 
-Três classes utilitárias no `globals.css`, e nenhuma sombra ad hoc fora delas:
-
-- `shadow-soft-elevated`: card de conteúdo, avatar do header, CTA. Deslocamento
-  de 8px e blur de 16px.
-- `shadow-soft-subtle`: row dentro de lista, superfície secundária. 3px e 8px.
-- `shadow-soft-pressed`: fundo encaixado. Sem uso hoje (era a aba ativa da
-  bottom nav, que virou full-bleed), mantido como par natural das outras duas.
+Não existe. Nenhuma sombra, nenhum brilho, nenhuma classe `shadow-*` no app.
+Hierarquia vem de tom (ver "Aninhamento de superfícies"), tamanho e espaço.
 
 `SoftCard` (`src/components/ui/soft-card.tsx`) encapsula superfície mais raio
-mais sombra. Prefira ele a remontar `rounded-2xl bg-card shadow-soft-*` na mão.
+(`rounded-3xl bg-card`). O nome ficou da linguagem antiga; prefira ele a
+remontar a dupla na mão.
 
-Cuidado conhecido: `box-shadow` no mesmo nó que `backdrop-blur` mais
-`overflow-hidden` faz alguns navegadores quebrarem o clip dos cantos e pintarem
-um retângulo sólido ali. Se precisar dos três, separe em nós diferentes.
+O diálogo mantém `ring-1 ring-foreground/10`: é o fio que o separa do overlay
+escuro, não decoração.
 
 ## 7. Movimento
 
@@ -209,9 +200,8 @@ Regras:
 
 ### Superfícies
 
-- **`SoftCard`**: card padrão, `elevation="elevated"` ou `"subtle"`. Aceita
-  `as="div" | "section" | "button"`.
-- **`ExercicioRow`**: row navegável. `shadow-soft-subtle`, `bg-card`,
+- **`SoftCard`**: card padrão. Aceita `as="div" | "section" | "button"`.
+- **`ExercicioRow`**: row navegável. `bg-card`, `rounded-2xl`,
   `px-4 py-3.5`, nome em `TypographyH4` mais legenda em `TypographyMuted`,
   ícone de tendência mais `ChevronRight` à direita. É o padrão para qualquer
   lista que leve a um detalhe.
@@ -220,11 +210,10 @@ Regras:
 
 - **`Button`** (`src/components/ui/button.tsx`): base do shadcn com variantes
   `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`. CTA de tela
-  usa `default` com `h-[52px] w-full rounded-xl text-[15px] font-bold` mais
-  `shadow-soft-elevated`.
+  usa `default` com `h-[52px] w-full text-[15px] font-bold`.
 - **`BlurCommitInput`**: input que só comita no blur. Padrão para edição inline
   em lista, evita salvar a cada tecla.
-- **`GrupoMuscularSelect`**: badge colorido com `ChevronDown` que na verdade é
+- **`GrupoMuscularSelect`**: badge neutro com `ChevronDown` que na verdade é
   um `<select>` nativo invisível posicionado por cima. No iPhone isso abre o
   picker nativo do iOS, melhor que qualquer dropdown desenhado à mão. O badge
   não pode ser o próprio `<select>` porque o Chrome dimensiona select pela opção
@@ -253,15 +242,14 @@ Quem precisa se posicionar acima dele usa a variável, nunca um offset cravado.
 
 - **`Sparkline`** (`src/components/ui/sparkline.tsx`): tendência ao longo do
   tempo. Herda cor de `currentColor`, então quem chama define com
-  `text-primary`. `glow` liga duas camadas desfocadas atrás do traço,
-  `showEndpoint` marca o ponto mais recente. Série constante fica no meio da
+  `text-primary`. `showEndpoint` marca o ponto mais recente. Série constante fica no meio da
   altura e não na base, e um ponto único é repetido nas pontas para formar uma
   reta: sem isso o path viraria um `M` solitário, invisível.
 - **Barras horizontais de ranking**
   (`src/components/dashboard/volume-series-por-grupo-card.tsx`): comparação
   entre categorias. Ordenadas desc, valor sempre escrito ao lado do rótulo,
   comprimento proporcional ao líder, piso de 6% para que o menor valor ainda
-  leia como barra. Líder em `bg-primary` com brilho discreto, resto em
+  leia como barra. Líder em `bg-primary`, resto em
   `bg-primary/30` sobre trilha `bg-border`. Barra é `aria-hidden`, porque o
   rótulo e o número já são texto.
 
@@ -289,7 +277,8 @@ Regras de gráfico neste app:
   falar duas vezes.
 - `prefers-reduced-motion` desliga animação, e `scroll-behavior: smooth` já cai
   para `auto` nesse modo.
-- Foco visível vem do `ring` lime. Não remova `focus-visible`.
+- Foco visível vem do `ring` branco, em botões e em inputs (regra global em
+  `globals.css`). Não remova `focus-visible` nem zere com `ring-0`.
 
 ## 11. Anti-padrões
 
@@ -299,8 +288,12 @@ Todos já aconteceram neste código, e cada um custou uma correção:
 | --- | --- |
 | `truncate` com `leading-none` | Corta o descendente de g, p, q, y |
 | Animar `width` para crescer barra | Reflow por frame. Use `scaleX` |
-| `box-shadow` no mesmo nó que `backdrop-blur` mais `overflow-hidden` | Alguns navegadores pintam retângulo sólido nos cantos |
-| Brilho dentro de container com `overflow-hidden` | O brilho é cortado em aresta dura |
+| Sombra, brilho ou `drop-shadow` em qualquer superfície | A linguagem é lisa. Hierarquia vem de tom |
+| Borda decorativa em card, pill ou badge | Borda só com função: divisor, campo, selecionado, destrutivo |
+| `bg-background` como row dentro de card | Vira buraco preto. Use `bg-secondary` |
+| Pill `bg-secondary` dentro de row `bg-secondary` | Some. Use `bg-foreground/10` |
+| Opacidade em texto cinza (`text-muted-foreground/70`) | Cai abaixo de 4,5:1 |
+| `rounded-*` no `className` de um `Button` | Quebra a pílula |
 | `h-dvh` no shell | Oscila com a barra do Safari, abre vão e corta o nav |
 | Nav flutuante por cima do conteúdo | Encurta a área de rolagem e esconde o fim das listas |
 | Uma cor por categoria quando são mais de seis | Vira confete. Agrupe em famílias |
@@ -309,9 +302,6 @@ Todos já aconteceram neste código, e cada um custou uma correção:
 | Glifo de texto como ícone (`✕`, `←`) | Depende de fonte do sistema e não aceita token de cor nem tamanho. Use Lucide |
 | Offset cravado para se posicionar perto do nav | Vira número mágico na primeira mudança do nav. Use `--rg-bottom-nav-h` |
 | Repetir o mesmo item em dois blocos vizinhos | Lê como bug, não como destaque. Ou filtra da lista, ou tira o card |
-
-Sobre o penúltimo: as setas de voltar do `AppHeader` ainda são `←` como texto.
-É a dívida que sobrou.
 
 ## 12. Avaliação do dashboard, 28/07/2026
 

@@ -368,13 +368,13 @@ Variáveis em produção: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON
 
 ## 10. Convenções de UI
 
-- **Dark-only.** `src/lib/theme.tsx` força a classe `dark` antes da hidratação. O tema claro em `:root` é código morto, mantido só como fallback. Ao avaliar contraste, use os valores do `.dark`.
-- **Soft UI / neumorfismo.** Superfícies usam `shadow-soft-elevated` / `-subtle` / `-pressed` em vez de borda. Use o componente `SoftCard`.
+- **Preto e branco, paleta única.** Os tokens moram em `:root` de `globals.css`; não há tema claro. `src/lib/theme.tsx` ainda põe a classe `dark` no `<html>` só porque variantes `dark:` do shadcn a consultam.
+- **Superfície lisa.** Sem sombra, brilho ou borda decorativa: a hierarquia vem do tom (`bg-card` no fundo, `bg-secondary` dentro de card). Use o componente `SoftCard`. Detalhes em `docs/DESIGN-SYSTEM.md`.
 - **`svh`, nunca `dvh`.** A altura dinâmica recalcula quando a barra do Safari some na rolagem, o que deixava vão no topo e cortava o nav embaixo.
 - **Safe area.** `viewportFit: "cover"` faz a página ocupar a área da Dynamic Island. Todo elemento fixo no topo ou no fundo precisa do `env(safe-area-inset-*)`.
 - **Zoom liberado.** Não voltar com `maximumScale: 1` (WCAG 1.4.4). Os inputs usam 16px, que é o que evita o auto-zoom do iOS ao focar um campo.
 - **Alvos de toque de 44px.** Os defaults do componente `Button` são menores que isso; sempre passar `h-11` ou mais em contexto tocável.
-- **Ícones do lucide.** Não usar glifos de texto (`←`, `−`, `+`) como ícone. Ainda há resquícios disso no `AppHeader` e no `CargaCard`.
+- **Ícones do lucide.** Não usar glifos de texto (`←`, `−`, `+`, `✕`, `✓`) como ícone.
 - **Sem travessão.** Nenhum `—` em texto visível ao usuário. Usar ponto, vírgula ou dois-pontos. Comentários de código são exceção.
 - **Ações destrutivas** ficam em cor semântica, separadas da ação primária, e com confirmação em dois toques dentro do próprio desenho do app. Não usar `window.confirm`.
 
@@ -385,8 +385,6 @@ Variáveis em produção: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON
 Levantadas em revisão de UX e ainda abertas:
 
 **Acessibilidade**
-- `globals.css` tem `input:focus { outline: none }` global, sem substituto. Os `Button` mantêm anel de foco; os inputs não.
-- `text-muted-foreground/70` rende 3.55:1 e `/60` rende 2.67:1 sobre o fundo escuro. Abaixo do mínimo (4.5:1 para texto, 3:1 para elementos de UI).
 - `RepsCard` tem um `<span role="button">` dentro de um `<button>`. Gambiarra para fugir do HTML inválido; o problema de teclado e leitor de tela continua.
 - `ToastPill` não tem `role="status"` nem `aria-live`, então "Série salva" nunca é anunciada. Dura 1.8s, abaixo dos 3 a 5s recomendados.
 
