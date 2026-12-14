@@ -43,5 +43,13 @@ next-env.d.ts
 .vercel
 .env*.local
 
+# Strix pentest (artefatos locais + segredos)
+/strix_runs/
+docs/security/strix.secrets.local
+docs/security/strix-instruction.filled.md
+
 # supabase cli (project-ref e pooler-url, que carrega a senha do banco)
 supabase/.temp
+
+# Mockups do brainstorming (locais)
+.superpowers/

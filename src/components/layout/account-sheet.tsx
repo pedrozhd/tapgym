@@ -89,7 +89,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
       await navigator.clipboard.writeText(token);
     } catch {
       // Safari nega a área de transferência fora de contexto seguro / sem
-      // gesto direto — sem este catch a promise rejeitava sem ninguém saber.
+      // gesto direto, sem este catch a promise rejeitava sem ninguém saber.
       setErroCopia(true);
       return;
     }
@@ -139,7 +139,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
           </SheetHeader>
 
           <div className="px-4">
-            {/* Mesmo contador do badge no avatar do AppHeader — este é o
+            {/* Mesmo contador do badge no avatar do AppHeader, este é o
                 lugar de fato, aquele é só o aviso de "tem algo novo aqui". */}
             <button
               type="button"

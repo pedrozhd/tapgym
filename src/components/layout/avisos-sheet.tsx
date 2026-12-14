@@ -28,7 +28,7 @@ interface AvisosSheetProps {
 
 /**
  * Caixa de entrada de comunicados de produto. A lista fica aqui; o detalhe de
- * cada aviso abre num Dialog por cima, que é onde a leitura é confirmada — só
+ * cada aviso abre num Dialog por cima, que é onde a leitura é confirmada, só
  * ao abrir, sem passo extra (ver decisão em docs/CEREBRO.md se um dia isto
  * for documentado lá).
  */
@@ -38,7 +38,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
   const avisoAberto = avisos.find((a) => a.id === avisoAbertoId) ?? null;
 
   // Efeito, não ajuste durante o render: marcar como lido é uma escrita de
-  // rede, não uma sincronização de estado puro — não pode rodar duas vezes
+  // rede, não uma sincronização de estado puro, não pode rodar duas vezes
   // por engano num re-render.
   useEffect(() => {
     if (avisoAbertoId) marcarAvisoLido(avisoAbertoId);

@@ -17,7 +17,7 @@ const THEME_INIT_SCRIPT = `
 
 /**
  * Script inline "puro" dispararia o warning de dev do React sobre <script>
- * renderizado por componente — a correção documentada pra essa versão do Next
+ * renderizado por componente, a correção documentada pra essa versão do Next
  * é a troca de `type` server/client + suppressHydrationWarning (ver
  * node_modules/next/dist/docs/.../preventing-flash-before-hydration.md).
  */

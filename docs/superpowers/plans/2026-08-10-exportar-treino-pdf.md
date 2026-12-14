@@ -33,4 +33,4 @@
 
 - [x] Em `src/app/(app)/treino/page.tsx`: ler `series`, botão “Exportar PDF” (só se há treinos), estado gerando/erro
 - [x] `npm run lint` + `npx tsc --noEmit` + `npm run build`
-- [ ] Commit
+- [x] Commit

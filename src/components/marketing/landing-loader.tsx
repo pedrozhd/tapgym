@@ -1,6 +1,6 @@
 /**
  * Splash fullscreen da LP (desktop). No mobile o hero já vem no HTML (LCP);
- * em viewports md+ este overlay cobre o first paint até o palco 3D montar —
+ * em viewports md+ este overlay cobre o first paint até o palco 3D montar,
  * sem spoiler das seções de baixo e sem atrasar o texto no celular.
  */
 export function LandingLoader({ progress = 0 }: { progress?: number }) {

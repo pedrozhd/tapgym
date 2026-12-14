@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 /**
- * `next` vem de um query param — sem validar, é um open redirect (e um jeito
+ * `next` vem de um query param, sem validar, é um open redirect (e um jeito
  * de mandar a vítima pra um link de phishing logo depois do login legítimo).
  * Só aceita paths relativos same-origin; qualquer outra coisa (URL absoluta,
  * "//host" protocol-relative etc.) cai no fallback.

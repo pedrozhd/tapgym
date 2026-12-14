@@ -13,7 +13,7 @@ import type { GrupoMuscular } from "@/lib/types";
  * Cor por região, não por grupamento: treze cores distintas viram confete num
  * app que é lime sobre preto, e quatro famílias ainda deixam bater o olho na
  * lista e ver se o treino puxou, empurrou ou foi de perna. Tons -300 pra ter
- * contraste AAA sobre o fundo escuro, e o nome está sempre escrito — a cor
+ * contraste AAA sobre o fundo escuro, e o nome está sempre escrito, a cor
  * reforça, nunca é o único sinal.
  */
 const CLASSES_REGIAO: Record<RegiaoMuscular, string> = {
@@ -35,7 +35,7 @@ export function GrupoMuscularSelect({ value, onChange }: Props) {
 
   return (
     // O <select> nativo segue sendo o controle real, só invisível por cima do
-    // badge — no iPhone isso abre o seletor nativo do iOS, melhor que qualquer
+    // badge, no iPhone isso abre o seletor nativo do iOS, melhor que qualquer
     // dropdown desenhado à mão. O badge não pode ser o próprio <select> porque
     // o Chrome dimensiona select pela opção mais larga ("Posterior de coxa"),
     // e o badge precisa ter a largura do rótulo atual.

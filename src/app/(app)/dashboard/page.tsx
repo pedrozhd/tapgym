@@ -22,7 +22,7 @@ export default function DashboardPage() {
   const [contaAberta, setContaAberta] = useState(false);
 
   // Enquanto carrega, userEmail já chega (vem da sessão local) mas nome ainda
-  // não (precisa de uma consulta à tabela profiles) — sem essa checagem, o
+  // não (precisa de uma consulta à tabela profiles), sem essa checagem, o
   // fallback pro e-mail aparecia por um instante a cada refresh, antes do
   // nome real carregar.
   const userName = loading
@@ -38,7 +38,7 @@ export default function DashboardPage() {
       <AppHeader variant="dashboard" userName={userName} onAvatarClick={() => setContaAberta(true)} />
       {/* pt-6: dá espaço pro brilho do shadow-soft-elevated do primeiro card se
           espalhar pra cima (offset -8px + blur 16px ≈ 24px) antes de esbarrar
-          na borda deste container com overflow — sem esse respiro, o brilho é
+          na borda deste container com overflow, sem esse respiro, o brilho é
           cortado em vez de esmaecer, e a aresta dura parece colada no header. */}
       <main className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-6 pb-6">
         {/* Fora do bloco condicional abaixo de propósito: o prazo corre mesmo

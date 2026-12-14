@@ -11,7 +11,7 @@ interface SoftCardProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Superfície "soft UI" compartilhada — cantos arredondados, bg-card e a
+ * Superfície "soft UI" compartilhada, cantos arredondados, bg-card e a
  * sombra neumórfica do app. Substitui o `rounded-2xl bg-card shadow-soft-*`
  * que estava reimplementado à mão em cada card.
  */

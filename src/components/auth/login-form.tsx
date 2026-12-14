@@ -9,7 +9,7 @@ import { TypographyLead } from "@/components/ui/typography";
  * Login só via Google. Um provider cobre entrar e cadastrar: e-mail novo cria
  * a conta; e-mail já cadastrado (e confirmado) vincula à conta existente.
  *
- * O formulário de e-mail/senha foi removido de propósito — menos atrito no
+ * O formulário de e-mail/senha foi removido de propósito, menos atrito no
  * trial e menos superfície (confirmação, Turnstile, recuperação de senha).
  */
 export function LoginForm() {

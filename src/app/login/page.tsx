@@ -7,7 +7,7 @@ import { LegalFooterLinks } from "@/components/legal/legal-footer-links";
  */
 export default async function LoginPage() {
   return (
-    // min-h-svh (não h-dvh): mesma razão documentada em (app)/layout.tsx — a
+    // min-h-svh (não h-dvh): mesma razão documentada em (app)/layout.tsx, a
     // altura dinâmica oscila quando a barra do Safari some na rolagem.
     <div className="mx-auto flex min-h-svh w-full max-w-[430px] flex-col bg-background px-6 py-10 text-foreground">
       <div className="flex flex-1 flex-col justify-center">

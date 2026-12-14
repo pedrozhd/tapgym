@@ -92,7 +92,7 @@ export async function initScene(
 
   model.scale.setScalar(scale);
   model.position.sub(center.multiplyScalar(scale));
-  // Praticamente reto no painel inicial (antes do usuário rolar) — só uma
+  // Praticamente reto no painel inicial (antes do usuário rolar), só uma
   // inclinação bem sutil pra luz não bater chapada.
   model.rotation.set(0.02, 0.08, 0);
 

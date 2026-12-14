@@ -3,7 +3,7 @@ import * as THREE from "three";
 const SCREEN_MESH_NAME = "baf05346569e3be49c2a";
 const W = 640;
 const H = 1440;
-// A malha da tela amplia essa textura no 3D — sem essa folga de resolução
+// A malha da tela amplia essa textura no 3D, sem essa folga de resolução
 // (e o ctx.scale abaixo) o texto sai borrado. 2x (1280x2880) é suficiente
 // pro tamanho que o celular ocupa na cena sem chegar perto do limite de
 // textura de GPUs mais antigas (tipicamente 4096px por lado).

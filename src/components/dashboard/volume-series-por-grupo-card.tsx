@@ -10,7 +10,7 @@ interface Props {
 
 // Barra proporcional ao líder do ranking. Um grupamento com 1 série contra um
 // líder de 20 daria 5% de largura, um traço fino demais pra ser lido como
-// barra — daí o piso.
+// barra, daí o piso.
 const LARGURA_MINIMA_PCT = 6;
 /** Cascata na entrada das barras (ms por linha). */
 const ATRASO_POR_LINHA = 40;
@@ -44,7 +44,7 @@ export function VolumeSeriesPorGrupoCard({ volumes, exerciciosSemGrupo }: Props)
         <ul className="flex flex-col gap-3">
           {volumes.map((item, index) => {
             // `volumes` já vem ordenado desc, então empate no topo destaca as
-            // duas linhas — que é o certo: as duas lideram de fato.
+            // duas linhas, que é o certo: as duas lideram de fato.
             const lider = item.series === maxSeries;
             const largura = Math.max(LARGURA_MINIMA_PCT, (item.series / maxSeries) * 100);
             return (

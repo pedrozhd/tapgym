@@ -10,7 +10,7 @@ const TABS = [
   { href: "/registro", label: "Registro", icon: CirclePlus },
   { href: "/treino", label: "Meu Treino", icon: Dumbbell },
   // `/exercicio/[id]` (singular) é o detalhe de um exercício e pertence à aba
-  // Histórico. Um `startsWith("/exercicios")` não pega esse path — antes a
+  // Histórico. Um `startsWith("/exercicios")` não pega esse path, antes a
   // tela de detalhe ficava sem nenhuma aba marcada, justamente onde o usuário
   // cai vindo de "Ver histórico do exercício".
   { href: "/exercicios", label: "Histórico", icon: History, extraPrefix: "/exercicio/" },
@@ -21,7 +21,7 @@ export function BottomNav() {
   const { refresh } = useAppStore();
 
   return (
-    // No fluxo normal (reserva sua própria linha) — testado em dispositivo
+    // No fluxo normal (reserva sua própria linha), testado em dispositivo
     // real, um nav flutuante por cima do conteúdo deixava a área útil de
     // rolagem curta demais e escondia permanentemente o fim das listas.
     <nav
@@ -42,7 +42,7 @@ export function BottomNav() {
               key={href}
               href={href}
               // O Dashboard sempre carrega via navegação completa (window.location),
-              // de qualquer aba — garante dados frescos com feedback visível de
+              // de qualquer aba, garante dados frescos com feedback visível de
               // reload. Nas demais abas, tocar na aba já ativa rebusca os dados
               // (é a mesma URL, então o Link sozinho não faria nada).
               onClick={(e) => {

@@ -57,7 +57,7 @@ function getSparkCoordinates({
     const y = flat ? height / 2 : verticalPadding + innerHeight - ((point.value - min) / range) * innerHeight;
     return { x, y };
   });
-  // Um ponto só não forma segmento — o path sairia como um `M` solitário, sem
+  // Um ponto só não forma segmento, o path sairia como um `M` solitário, sem
   // nada visível. Repetido nas duas pontas, vira uma reta na largura toda.
   if (points.length === 1) {
     return [
@@ -107,7 +107,7 @@ function getVisibleSparkPoints(points: readonly SparkCoordinate[], curve: Sparkl
   return sharpPoints;
 }
 
-/** Sparkline SVG genérico — usa `currentColor`/`color`, então herda tema automaticamente. */
+/** Sparkline SVG genérico, usa `currentColor`/`color`, então herda tema automaticamente. */
 export const Sparkline = memo(function Sparkline({
   ariaLabel = "Sparkline",
   className,

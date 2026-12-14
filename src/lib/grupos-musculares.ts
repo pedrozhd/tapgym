@@ -1,6 +1,6 @@
 import type { GrupoMuscular } from "@/lib/types";
 
-/** Ordem canônica do catálogo — também usada como desempate estável no ranking. */
+/** Ordem canônica do catálogo, também usada como desempate estável no ranking. */
 export const GRUPOS_MUSCULARES = [
   "ombros",
   "costas",

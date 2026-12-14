@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Painel que sobe, assenta em foco e sai inclinando, conforme a rolagem.
  *
  * É a mesma linguagem do palco 3D do desktop (também GSAP + ScrollTrigger), mas
- * aplicada ao texto no mobile — onde o palco não roda. Por isso NÃO anima
+ * aplicada ao texto no mobile, onde o palco não roda. Por isso NÃO anima
  * `filter`: o efeito de referência borrava e estourava contraste, o que funciona
  * em foto e deixa texto ilegível para quem para de rolar no meio do trajeto.
  * Só transform e opacity, que além de legíveis são compositáveis (baratos no
@@ -42,7 +42,7 @@ export function PainelFoco({ children, animar }: { children: ReactNode; animar: 
         { y: 40, rotateX: 10, scale: 0.985, opacity: 0.4, transformPerspective: 800 },
         { y: 0, rotateX: 0, scale: 1, opacity: 1, duration: 0.35, ease: "power2.out" },
       )
-        // Trecho nítido — nada anima aqui.
+        // Trecho nítido, nada anima aqui.
         .to(el, { duration: 0.3 })
         .to(el, {
           y: -40,

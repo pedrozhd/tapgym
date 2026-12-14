@@ -16,7 +16,7 @@ export function CargaCard({ carga, onChange }: CargaCardProps) {
   // vira 17 (parseFloat descarta a vírgula solta) e o input reescreve "17" no
   // lugar do que a pessoa acabou de digitar, comendo o dígito seguinte. Aqui só
   // resincroniza o texto quando `carga` mudou por fora da digitação (botões
-  // +/- ou troca de exercício) — comparado contra o número que a própria
+  // +/- ou troca de exercício), comparado contra o número que a própria
   // digitação já produziu, então um "17," no meio da edição não é sobrescrito.
   const [texto, setTexto] = useState(carga === 0 ? "" : formatCarga(carga));
   const [cargaSincronizada, setCargaSincronizada] = useState(carga);
