@@ -34,11 +34,11 @@ export function LoginForm() {
 
       <p className="mt-6 text-center text-[13px] leading-relaxed text-muted-foreground">
         Ao continuar, você concorda com os{" "}
-        <Link href="/termos" className="font-semibold text-foreground underline-offset-4 hover:underline">
+        <Link href="/termos" className="font-semibold text-foreground underline underline-offset-4">
           Termos
         </Link>{" "}
         e a{" "}
-        <Link href="/privacidade" className="font-semibold text-foreground underline-offset-4 hover:underline">
+        <Link href="/privacidade" className="font-semibold text-foreground underline underline-offset-4">
           Privacidade
         </Link>
         .

@@ -48,7 +48,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
   return (
     <>
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-2xl border-border bg-card">
+        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-3xl border-border bg-card">
           <SheetHeader>
             <SheetTitle>Avisos</SheetTitle>
             <SheetDescription>Novidades e mudanças no TapGym</SheetDescription>
@@ -65,7 +65,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
                     key={aviso.id}
                     type="button"
                     onClick={() => setAvisoAbertoId(aviso.id)}
-                    className="flex items-start gap-3 rounded-xl bg-background px-3.5 py-3 text-left active:opacity-80"
+                    className="flex items-start gap-3 rounded-2xl bg-secondary px-3.5 py-3 text-left active:opacity-80"
                   >
                     {!lido && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />}
                     <span className={lido ? "min-w-0 flex-1 pl-5" : "min-w-0 flex-1"}>
@@ -83,7 +83,7 @@ export function AvisosSheet({ open, onOpenChange }: AvisosSheetProps) {
       </Sheet>
 
       <Dialog open={avisoAberto !== null} onOpenChange={(next) => !next && setAvisoAbertoId(null)}>
-        <DialogContent className="max-w-[min(340px,calc(100%-2rem))] rounded-2xl bg-card">
+        <DialogContent className="max-w-[min(340px,calc(100%-2rem))] rounded-3xl bg-card">
           {avisoAberto && <AvisoDetalhe aviso={avisoAberto} />}
         </DialogContent>
       </Dialog>

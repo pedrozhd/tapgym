@@ -132,7 +132,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
   return (
     <>
       <Sheet open={open} onOpenChange={handleOpenChange}>
-        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-2xl border-border bg-card">
+        <SheetContent side="bottom" className="mx-auto w-full max-w-[430px] rounded-t-3xl border-border bg-card">
           <SheetHeader>
             <SheetTitle>Conta</SheetTitle>
             <SheetDescription>{email ?? "Sem e-mail"}</SheetDescription>
@@ -144,7 +144,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
             <button
               type="button"
               onClick={() => setAvisosOpen(true)}
-              className="flex w-full items-center justify-between rounded-xl border border-border bg-background px-3.5 py-3"
+              className="flex w-full items-center justify-between rounded-2xl bg-secondary px-3.5 py-3"
             >
               <span className="flex items-center gap-2.5 text-sm font-bold">
                 <Bell size={16} className="text-muted-foreground" aria-hidden />
@@ -164,7 +164,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
               value={nome ?? ""}
               onCommit={onCommitNome}
               placeholder="Como quer ser chamado?"
-              className="h-11 rounded-xl border-border bg-background px-3 text-sm"
+              className="h-11 rounded-2xl border-border bg-secondary px-3 text-sm"
             />
             {erroNome && <p className="text-xs text-destructive">{erroNome}</p>}
           </div>
@@ -173,7 +173,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
             <TypographyEyebrow>TOKEN DO SHORTCUT</TypographyEyebrow>
             {/* min-w-0 nos dois níveis, mesma razão do shortcut-dialog: sem isso a
                 largura mínima do token vence o `truncate` e estica o container. */}
-            <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border bg-background px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl bg-secondary px-3 py-2">
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
                 {token ?? "Carregando..."}
               </span>
@@ -197,7 +197,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
                 compartilhado ou vazado era permanente: a coluna tem default no
                 banco e a tela só mostrava e copiava. */}
             {confirmandoRotacao ? (
-              <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-3">
+              <div className="flex flex-col gap-2 rounded-2xl bg-secondary p-3">
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   O token atual para de funcionar na hora. Você vai precisar colar o novo no atalho do iPhone,
                   senão ele deixa de registrar.
@@ -274,7 +274,7 @@ export function AccountSheet({ open, onOpenChange, email, nome, onUpdateNome }: 
 
             {erroExclusao && <p className="text-xs text-destructive">{erroExclusao}</p>}
             {confirmandoExclusao ? (
-              <div className="flex flex-col gap-2 rounded-xl border border-destructive/40 bg-background p-3">
+              <div className="flex flex-col gap-2 rounded-2xl border border-destructive/40 bg-secondary p-3">
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   Apaga treinos, histórico e a conta. Assinatura deixa de cobrar. Não tem volta. Dúvidas:{" "}
                   {CONTATO_EMAIL}

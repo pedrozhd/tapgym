@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SairButton } from "@/components/auth/sair-button";
@@ -41,7 +42,7 @@ export default async function AssinarPage() {
         </p>
       </div>
 
-      <div className="rounded-2xl bg-card p-6 text-center">
+      <div className="rounded-3xl bg-card p-6 text-center">
         <p className="text-[13px] text-muted-foreground">Plano {PLANO.nome.toLowerCase()}</p>
         <p className="mt-1 text-4xl font-extrabold tracking-tight">{PLANO.preco}</p>
         <p className="text-[13px] text-muted-foreground">{PLANO.periodo}</p>
@@ -49,7 +50,7 @@ export default async function AssinarPage() {
         <ul className="mt-5 flex flex-col gap-2 text-left text-[14px]">
           {PLANO.beneficios.map((item) => (
             <li key={item} className="flex items-start gap-2">
-              <span className="text-primary" aria-hidden="true">✓</span>
+              <Check size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
               {item}
             </li>
           ))}
