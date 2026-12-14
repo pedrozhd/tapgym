@@ -99,7 +99,7 @@ export async function initScene(
   model.rotation.set(0.02, 0.08, 0);
 
   restyleMaterials(model);
-  const tela = applyScreenMockup(model, renderer.capabilities.getMaxAnisotropy());
+  const tela = applyScreenMockup(model, renderer, renderer.capabilities.getMaxAnisotropy());
   scene.add(model);
 
   const onResize = () => {
@@ -109,15 +109,25 @@ export async function initScene(
   };
   window.addEventListener("resize", onResize);
 
+  // Só desenha enquanto o palco está na tela. Depois que a pessoa rola pras
+  // seções de baixo a cena não aparece mais, e continuar renderizando a 60
+  // quadros por segundo pesava a rolagem do resto da página.
+  let visivel = true;
+  const observador = new IntersectionObserver(([entrada]) => {
+    visivel = entrada?.isIntersecting ?? true;
+  });
+  observador.observe(canvas);
+
   let rafId = 0;
   function render() {
-    renderer.render(scene, camera);
+    if (visivel) renderer.render(scene, camera);
     rafId = requestAnimationFrame(render);
   }
   render();
 
   const dispose = () => {
     cancelAnimationFrame(rafId);
+    observador.disconnect();
     tela?.dispose();
     window.removeEventListener("resize", onResize);
     draco.dispose();
