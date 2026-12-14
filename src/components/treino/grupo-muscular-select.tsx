@@ -7,8 +7,10 @@ import type { GrupoMuscular } from "@/lib/types";
 // Badge neutro: o app é preto e branco e o nome do grupamento está sempre
 // escrito. bg-foreground/10 e não bg-secondary, porque o badge mora dentro de
 // uma row que já é bg-secondary e sumiria nela.
-const CLASSES_COM_GRUPO = "bg-foreground/10 text-foreground";
-const CLASSES_SEM_GRUPO = "bg-foreground/10 text-muted-foreground";
+// Texto sempre text-foreground: o cinza sobre este fundo dá 3,9:1. O estado
+// vazio se distingue pelo peso.
+const CLASSES_COM_GRUPO = "bg-foreground/10 text-foreground font-semibold";
+const CLASSES_SEM_GRUPO = "bg-foreground/10 text-foreground font-normal";
 
 interface Props {
   value: GrupoMuscular | null;
@@ -46,7 +48,7 @@ export function GrupoMuscularSelect({ value, onChange }: Props) {
       </select>
       <span
         aria-hidden
-        className={`pointer-events-none inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[13px] leading-none font-semibold peer-active:opacity-70 peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${classes}`}
+        className={`pointer-events-none inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[13px] leading-none peer-active:opacity-70 peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${classes}`}
       >
         {value ? LABEL_GRUPO_MUSCULAR[value] : "Escolher grupamento"}
         <ChevronDown className="opacity-60" size={13} />

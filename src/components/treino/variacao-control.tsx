@@ -88,7 +88,7 @@ export function VariacaoControl({
         // -inset-y-2 do select invisível faz nos badges vizinhos.
         className="relative inline-flex h-7 w-fit items-center gap-1.5 rounded-full bg-foreground/10 px-2.5 text-[13px] leading-none font-semibold text-foreground after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] active:opacity-70"
       >
-        <span className="font-medium text-muted-foreground">Variação</span>
+        <span className="font-normal">Variação</span>
         {nomeAtual}
         <MoreHorizontal className="opacity-60" size={14} />
       </button>

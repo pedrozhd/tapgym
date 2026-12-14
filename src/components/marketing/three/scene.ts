@@ -73,7 +73,7 @@ export async function initScene(
   const rimLight = new THREE.DirectionalLight(0xffffff, 0.85);
   rimLight.position.set(-4, 2, -3);
   scene.add(rimLight);
-  const fillLight = new THREE.AmbientLight(0x4d545a, 0.4);
+  const fillLight = new THREE.AmbientLight(0x4a4a4c, 0.4);
   scene.add(fillLight);
 
   const draco = new DRACOLoader();

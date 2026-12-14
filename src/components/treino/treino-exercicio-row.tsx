@@ -84,7 +84,7 @@ export function TreinoExercicioRow({
           value={nome}
           onCommit={onRename}
           placeholder="Exercício"
-          className="h-auto min-w-0 flex-1 border-none bg-transparent px-0 py-1 text-sm font-semibold shadow-none dark:bg-transparent"
+          className="h-auto min-w-0 flex-1 border-none bg-transparent px-0 py-1 text-sm font-semibold shadow-none"
         />
 
         {compartilhadoCom.length > 0 && (

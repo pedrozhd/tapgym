@@ -32,7 +32,7 @@ export function QualidadePicker({ qualidade, onChange }: QualidadePickerProps) {
               className={`flex h-auto flex-col items-center gap-1.5 rounded-2xl border-2 py-3.5 text-[13px] font-semibold ${
                 selecionada
                   ? "border-foreground bg-secondary text-foreground"
-                  : "border-transparent bg-card text-muted-foreground"
+                  : "border-transparent bg-secondary text-muted-foreground"
               }`}
             >
               <QualidadeIcon qualidade={op.key} size={20} />

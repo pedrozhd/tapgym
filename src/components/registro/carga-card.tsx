@@ -52,7 +52,7 @@ export function CargaCard({ carga, onChange }: CargaCardProps) {
           onBlur={() => setTexto(carga === 0 ? "" : formatCarga(carga))}
           inputMode="decimal"
           placeholder="0"
-          className="h-[60px] flex-1 rounded-2xl border-none bg-transparent px-0 text-center text-4xl font-extrabold tracking-tight shadow-none dark:bg-transparent"
+          className="h-[60px] flex-1 rounded-2xl border-none bg-transparent px-0 text-center text-4xl font-extrabold tracking-tight shadow-none"
         />
         <button
           type="button"

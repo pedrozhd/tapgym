@@ -42,7 +42,7 @@ export function SemanaCard({ treinos, onSetTreinoDoDia }: SemanaCardProps) {
                   {treino.nome || "Treino sem nome"}
                 </Badge>
               ) : (
-                <Badge variant="secondary" appearance="stroke" className="text-muted-foreground">
+                <Badge variant="secondary" appearance="solid" className="text-muted-foreground">
                   Descanso
                 </Badge>
               )}

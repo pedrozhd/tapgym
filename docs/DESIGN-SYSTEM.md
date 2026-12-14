@@ -37,7 +37,7 @@ rolagem, o que abria vão no topo e cortava o nav embaixo.
 
 ## 2. Cor
 
-Tokens em `src/app/globals.css`, bloco `.dark`. Use sempre o token semântico do
+Tokens em `src/app/globals.css`, bloco `:root`. Use sempre o token semântico do
 Tailwind (`bg-card`, `text-muted-foreground`), nunca o hex.
 
 | Token | Valor | Uso |
@@ -69,7 +69,7 @@ Sem sombra, o que separa as camadas é o tom, então a ordem importa:
 | --- | --- |
 | Direto no fundo da tela | `bg-card` |
 | Dentro de card, sheet ou diálogo | `bg-secondary` |
-| Badge ou pill dentro de uma row `bg-secondary` | `bg-foreground/10` |
+| Badge ou pill dentro de uma row `bg-secondary` | `bg-foreground/10`, sempre com `text-foreground` (cinza ali dá 3,9:1) |
 | Campo pequeno dentro de uma row `bg-secondary` | `bg-background` com `border-input` |
 
 Nunca `bg-background` como row dentro de card: vira um buraco preto.
@@ -271,14 +271,16 @@ Regras de gráfico neste app:
   `-inset-*` num overlay ou padding invisível, não aumente o desenho.
 - Botão só de ícone leva `aria-label`. Ver o handle de arrastar e o botão de
   remover em `treino-exercicio-row.tsx`.
-- Cor nunca é o único sinal. Tendência tem ícone mais cor, grupamento tem nome
-  mais cor, ranking tem número mais comprimento.
+- Cor nunca é o único sinal. Tendência tem ícone além da cor, grupamento tem o
+  nome escrito, ranking tem número mais comprimento.
 - Decoração que duplica texto vai com `aria-hidden` para o leitor de tela não
   falar duas vezes.
 - `prefers-reduced-motion` desliga animação, e `scroll-behavior: smooth` já cai
   para `auto` nesse modo.
-- Foco visível vem do `ring` branco, em botões e em inputs (regra global em
-  `globals.css`). Não remova `focus-visible` nem zere com `ring-0`.
+- Foco visível vem do `ring` branco. `Button` e `Input` do shadcn trazem o
+  próprio anel (`focus-visible:ring-3 ring-ring/50`); a regra global
+  `input:focus-visible` em `globals.css` cobre os inputs crus. Não remova
+  `focus-visible` nem zere com `ring-0`.
 
 ## 11. Anti-padrões
 
@@ -296,7 +298,7 @@ Todos já aconteceram neste código, e cada um custou uma correção:
 | `rounded-*` no `className` de um `Button` | Quebra a pílula |
 | `h-dvh` no shell | Oscila com a barra do Safari, abre vão e corta o nav |
 | Nav flutuante por cima do conteúdo | Encurta a área de rolagem e esconde o fim das listas |
-| Uma cor por categoria quando são mais de seis | Vira confete. Agrupe em famílias |
+| Uma cor por categoria | Vira confete num app preto e branco. Use nome escrito e ordem |
 | Hex solto no componente | Quebra o tema. Use token semântico |
 | Escrever `text-lg font-bold` no lugar de um `Typography*` | A escala deixa de ser fonte de verdade |
 | Glifo de texto como ícone (`✕`, `←`) | Depende de fonte do sistema e não aceita token de cor nem tamanho. Use Lucide |
@@ -331,4 +333,5 @@ Os cinco pontos levantados e como cada um foi resolvido:
    se posiciona em `calc(var(--rg-bottom-nav-h) + 1rem)`.
 
 Também nesta rodada: o `✕` de texto do botão de remover virou `X` do Lucide.
-Sobrou como dívida a seta `←` de voltar do `AppHeader`.
+A seta `←` de voltar do `AppHeader`, que tinha sobrado como dívida, virou ícone
+na troca para preto e branco (14/12/2026).
