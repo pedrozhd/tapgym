@@ -52,7 +52,7 @@ export function SemanaCard({ treinos, onSetTreinoDoDia }: SemanaCardProps) {
       </SoftCard>
 
       <Dialog open={diaAberto !== null} onOpenChange={(open) => !open && setDiaAberto(null)}>
-        <DialogContent className="max-w-[340px] rounded-2xl border-border bg-card">
+        <DialogContent className="max-w-[340px] rounded-3xl border-border bg-card">
           <DialogHeader>
             <DialogTitle>{DIAS_SEMANA.find((d) => d.valor === diaAberto)?.label}</DialogTitle>
           </DialogHeader>
@@ -63,7 +63,7 @@ export function SemanaCard({ treinos, onSetTreinoDoDia }: SemanaCardProps) {
                 if (diaAberto !== null) onSetTreinoDoDia(diaAberto, null);
                 setDiaAberto(null);
               }}
-              className="rounded-xl border border-border px-4 py-3 text-left text-sm font-medium text-muted-foreground"
+              className="rounded-2xl bg-secondary px-4 py-3 text-left text-sm font-medium text-muted-foreground"
             >
               Descanso
             </button>
@@ -75,7 +75,7 @@ export function SemanaCard({ treinos, onSetTreinoDoDia }: SemanaCardProps) {
                   if (diaAberto !== null) onSetTreinoDoDia(diaAberto, t.id);
                   setDiaAberto(null);
                 }}
-                className="rounded-xl border border-border px-4 py-3 text-left text-sm font-semibold"
+                className="rounded-2xl bg-secondary px-4 py-3 text-left text-sm font-semibold"
               >
                 {t.nome || "Treino sem nome"}
               </button>

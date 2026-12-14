@@ -12,7 +12,7 @@ import {
   type DragEndEvent,
 } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { ChevronDown, Pencil } from "lucide-react";
+import { ChevronDown, Pencil, X } from "lucide-react";
 import { AdicionarExercicioDialog } from "@/components/treino/adicionar-exercicio-dialog";
 import { SortableTreinoExercicioRow } from "@/components/treino/sortable-treino-exercicio-row";
 import { BlurCommitInput } from "@/components/ui/blur-commit-input";
@@ -103,7 +103,7 @@ export function TreinoDiaCard({
             onBlur={() => setEditandoNome(false)}
             placeholder="Nome do treino"
             autoFocus
-            className="h-auto flex-1 border-none bg-transparent px-0 py-1.5 text-[17px] font-bold shadow-none focus-visible:ring-0 dark:bg-transparent"
+            className="h-auto flex-1 border-none bg-transparent px-0 py-1.5 text-[17px] font-bold shadow-none dark:bg-transparent"
           />
         ) : (
           <button
@@ -153,9 +153,9 @@ export function TreinoDiaCard({
             }
           }}
           aria-label="Remover treino"
-          className="shrink-0 px-1.5 text-lg text-muted-foreground active:opacity-70"
+          className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center text-muted-foreground active:opacity-70"
         >
-          ✕
+          <X size={18} aria-hidden="true" />
         </button>
       </div>
 
@@ -199,7 +199,7 @@ export function TreinoDiaCard({
           <button
             type="button"
             onClick={() => setAdicionandoExercicio(true)}
-            className="mt-2.5 w-full rounded-[10px] border border-dashed border-input py-2.5 text-[13px] font-semibold text-muted-foreground active:opacity-80"
+            className="mt-2.5 w-full rounded-2xl border border-dashed border-input py-2.5 text-[13px] font-semibold text-muted-foreground active:opacity-80"
           >
             + Adicionar exercício
           </button>

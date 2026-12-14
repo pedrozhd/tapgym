@@ -109,7 +109,7 @@ export function DescansoSelect({ value, onChange }: DescansoSelectProps) {
       </select>
       <span
         aria-hidden
-        className={`pointer-events-none inline-flex h-7 items-center gap-1.5 rounded-full bg-secondary px-2.5 text-[13px] leading-none font-semibold peer-active:opacity-70 peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${
+        className={`pointer-events-none inline-flex h-7 items-center gap-1.5 rounded-full bg-foreground/10 px-2.5 text-[13px] leading-none font-semibold peer-active:opacity-70 peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring ${
           local === null ? "text-muted-foreground" : "text-foreground"
         }`}
       >

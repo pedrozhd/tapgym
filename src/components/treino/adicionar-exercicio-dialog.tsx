@@ -39,7 +39,7 @@ export function AdicionarExercicioDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[80vh] max-w-[340px] flex-col rounded-2xl border-border bg-card">
+        <DialogContent className="flex max-h-[80vh] max-w-[340px] flex-col rounded-3xl border-border bg-card">
           <DialogHeader>
             <DialogTitle>Adicionar exercício</DialogTitle>
             {exercicios.length > 0 && (
@@ -56,7 +56,7 @@ export function AdicionarExercicioDialog({
                 onCriarNovo();
                 onOpenChange(false);
               }}
-              className="shrink-0 rounded-xl border border-dashed border-input px-4 py-3 text-left text-sm font-semibold text-muted-foreground"
+              className="shrink-0 rounded-2xl border border-dashed border-input px-4 py-3 text-left text-sm font-semibold text-muted-foreground"
             >
               + Criar exercício novo
             </button>
@@ -82,7 +82,7 @@ export function AdicionarExercicioDialog({
                               onVincularExistente(ex.id);
                               onOpenChange(false);
                             }}
-                            className="shrink-0 rounded-xl border border-border px-4 py-3 text-left text-sm font-semibold"
+                            className="shrink-0 rounded-2xl bg-secondary px-4 py-3 text-left text-sm font-semibold"
                           >
                             {ex.nome || "Exercício sem nome"}
                           </button>

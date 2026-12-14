@@ -69,7 +69,7 @@ export function TreinoExercicioRow({
     // gap-2.5 e py-3: com gap-1.5/py-2.5 o badge de grupamento encostava na
     // linha de séries e na borda de baixo do card. O respiro também deixa a
     // área de toque esticada do badge (44px) não invadir os inputs de reps.
-    <div className="flex flex-col gap-2.5 rounded-xl bg-background px-3.5 py-3">
+    <div className="flex flex-col gap-2.5 rounded-2xl bg-secondary px-3.5 py-3">
       <div className="flex items-center gap-2.5">
         <button
           type="button"
@@ -84,7 +84,7 @@ export function TreinoExercicioRow({
           value={nome}
           onCommit={onRename}
           placeholder="Exercício"
-          className="h-auto min-w-0 flex-1 border-none bg-transparent px-0 py-1 text-sm font-semibold shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="h-auto min-w-0 flex-1 border-none bg-transparent px-0 py-1 text-sm font-semibold shadow-none dark:bg-transparent"
         />
 
         {compartilhadoCom.length > 0 && (
@@ -113,7 +113,7 @@ export function TreinoExercicioRow({
           inputMode="numeric"
           placeholder="3"
           aria-label="Número de séries"
-          className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
+          className="h-7 w-7 shrink-0 border-input bg-background px-1 text-center text-[13px]"
         />
         <span className="shrink-0">séries de</span>
         <BlurCommitInput
@@ -122,7 +122,7 @@ export function TreinoExercicioRow({
           inputMode="numeric"
           placeholder="5"
           aria-label="Repetições mínimas"
-          className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
+          className="h-7 w-7 shrink-0 border-input bg-background px-1 text-center text-[13px]"
         />
         <span className="shrink-0">–</span>
         <BlurCommitInput
@@ -131,7 +131,7 @@ export function TreinoExercicioRow({
           inputMode="numeric"
           placeholder="8"
           aria-label="Repetições máximas"
-          className="h-7 w-7 shrink-0 border-input bg-secondary/60 px-1 text-center text-[13px]"
+          className="h-7 w-7 shrink-0 border-input bg-background px-1 text-center text-[13px]"
         />
         <span className="shrink-0">reps</span>
       </div>

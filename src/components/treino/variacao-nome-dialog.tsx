@@ -36,7 +36,7 @@ export function VariacaoNomeDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[340px] rounded-2xl bg-card">
+      <DialogContent className="max-w-[340px] rounded-3xl bg-card">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
@@ -46,7 +46,7 @@ export function VariacaoNomeDialog({
           maxLength={40}
           autoComplete="off"
           placeholder="Ex.: Outra máquina ou com halter/barra"
-          className="h-11 rounded-xl px-3.5 text-base"
+          className="h-11 rounded-2xl px-3.5 text-base"
           onKeyDown={(e) => {
             if (e.key === "Enter" && limpo) {
               onConfirm(limpo);
