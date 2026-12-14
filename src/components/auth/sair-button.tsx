@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
 
 /**
  * Botão de sair compartilhado pela AccountSheet e pelo paywall (`/assinar`).
@@ -27,6 +26,10 @@ export function SairButton({
 
   async function onSignOut() {
     setSaindo(true);
+    // Import sob demanda: este botão aparece na landing e no paywall, e o
+    // import estático levava o cliente do Supabase (240 KB) pra dentro do
+    // carregamento dessas páginas só por causa de um clique raro.
+    const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
     await supabase.auth.signOut();
     router.replace(redirectTo);
