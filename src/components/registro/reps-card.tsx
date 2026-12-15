@@ -16,7 +16,7 @@ export function RepsCard({ reps, repMin, repMax, onChange }: RepsCardProps) {
   return (
     <div className="flex min-w-0 flex-col gap-2 rounded-2xl bg-secondary p-3">
       <TypographyEyebrow>REPS {repMin && repMax ? `(${repMin}–${repMax})` : ""}</TypographyEyebrow>
-      <div className="flex items-center gap-1">
+      <div className="grid grid-cols-2 gap-1.5">
         <button
           type="button"
           onClick={() => onChange(Math.max(0, reps - 1))}
@@ -28,7 +28,7 @@ export function RepsCard({ reps, repMin, repMax, onChange }: RepsCardProps) {
         <span
           aria-live="polite"
           aria-label={`${reps} repetições`}
-          className="min-w-0 flex-1 text-center text-2xl font-extrabold tracking-tight tabular-nums"
+          className="order-first col-span-2 flex h-11 min-w-0 items-center justify-center text-2xl font-extrabold tracking-tight tabular-nums"
         >
           {reps}
         </span>
