@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight, Pencil } from "lucide-react";
 import { SeriesDots } from "@/components/hoje/series-dots";
@@ -27,6 +27,8 @@ interface Props {
   /** Lança se não deu pra salvar; quem chama mostra o toast. */
   onSalvar: (carga: number, reps: number, qualidade: Qualidade) => Promise<void>;
   onEditarSerie: (serie: Serie) => void;
+  /** Contagem do descanso em andamento, logo acima do botão de salvar. */
+  descanso?: ReactNode;
 }
 
 /**
@@ -44,6 +46,7 @@ export function RegistrarSerieInline({
   seriesDeHoje,
   onSalvar,
   onEditarSerie,
+  descanso,
 }: Props) {
   const [carga, setCarga] = useState(ultima ? ultima.carga : 0);
   const [reps, setReps] = useState(0);
@@ -125,6 +128,8 @@ export function RegistrarSerieInline({
           ))}
         </div>
       )}
+
+      {descanso}
 
       <Button onClick={salvar} disabled={!podeSalvar} className="h-[52px] w-full text-[15px] font-bold">
         {salvando ? "Salvando..." : `Salvar série ${seriesDeHoje.length + 1}`}

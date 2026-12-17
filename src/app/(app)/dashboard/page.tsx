@@ -7,14 +7,16 @@ import { AccountSheet } from "@/components/layout/account-sheet";
 import { AtalhoCard } from "@/components/dashboard/atalho-card";
 import { TreinoDeHojeCard } from "@/components/dashboard/treino-de-hoje-card";
 import { TrialAviso } from "@/components/dashboard/trial-aviso";
+import { DescansoTimer } from "@/components/hoje/descanso-timer";
 import { RegistrarSerieInline } from "@/components/hoje/registrar-serie-inline";
+import { ResumoTreinoCard } from "@/components/hoje/resumo-treino-card";
 import { SeriesDots } from "@/components/hoje/series-dots";
 import { EditarSerieDialog } from "@/components/registro/editar-serie-dialog";
 import { Button } from "@/components/ui/button";
 import { SoftCard } from "@/components/ui/soft-card";
 import { ToastPill } from "@/components/ui/toast-pill";
 import { TypographyH4, TypographyMuted, TypographySectionTitle } from "@/components/ui/typography";
-import { getDashboardData } from "@/lib/dashboard";
+import { getDashboardData, getResumoDoTreino } from "@/lib/dashboard";
 import { contextoObservacaoDoDia } from "@/lib/observacao-exercicio";
 import { DIAS_SEMANA } from "@/lib/semana";
 import { useAppStore } from "@/lib/store";
@@ -67,6 +69,8 @@ export default function HojePage() {
   const [escolhidoId, setEscolhidoId] = useState<string | null>(null);
   const [serieEditando, setSerieEditando] = useState<Serie | null>(null);
   const [toast, setToast] = useState<{ msg: string; key: number } | null>(null);
+  // Descanso em contagem depois da última série salva (fim em ms, total em s).
+  const [descanso, setDescanso] = useState<{ fim: number; total: number } | null>(null);
   const toastKeyRef = useRef(0);
 
   function mostrarToast(msg: string) {
@@ -175,12 +179,15 @@ export default function HojePage() {
         <TreinoDeHojeCard treino={dashboard.treino} progresso={dashboard.progressoHoje} />
 
         {!emFocoId && (
-          <SoftCard className="flex flex-col items-center gap-1.5 p-6 text-center">
-            <TypographyH4>Treino de hoje concluído 💪</TypographyH4>
-            <TypographyMuted className="max-w-[28ch]">
-              Você bateu todas as séries de hoje. Toque num exercício se quiser registrar mais.
-            </TypographyMuted>
-          </SoftCard>
+          <ResumoTreinoCard
+            treinoNome={dashboard.treino.nome}
+            resumo={getResumoDoTreino(
+              itens.map((i) => i.te.exercicio_id),
+              exercicios,
+              series,
+              hojeISO,
+            )}
+          />
         )}
 
         <section className="flex flex-col gap-2.5">
@@ -199,6 +206,16 @@ export default function HojePage() {
                   ultima={ultimaSerieDaClassificacao(series, exercicioVariacoesDia, te.exercicio_id, variacaoHojeId)}
                   seriesDeHoje={seriesDeHoje}
                   onEditarSerie={setSerieEditando}
+                  descanso={
+                    descanso && (
+                      <DescansoTimer
+                        key={descanso.fim}
+                        fim={descanso.fim}
+                        total={descanso.total}
+                        onFechar={() => setDescanso(null)}
+                      />
+                    )
+                  }
                   onSalvar={async (carga: number, reps: number, qualidade: Qualidade) => {
                     try {
                       await addSerie(te.exercicio_id, carga, reps, qualidade);
@@ -207,6 +224,16 @@ export default function HojePage() {
                       throw erro;
                     }
                     mostrarToast("Série salva ✓");
+                    // A série que fecha o treino não abre descanso: não há
+                    // próxima série esperando por ele.
+                    const fechaOTreino =
+                      seriesDeHoje.length < te.num_series &&
+                      dashboard.progressoHoje.total - dashboard.progressoHoje.feitas === 1;
+                    setDescanso(
+                      te.descanso_segundos && !fechaOTreino
+                        ? { fim: Date.now() + te.descanso_segundos * 1000, total: te.descanso_segundos }
+                        : null,
+                    );
                     // Fechou a meta deste exercício: solta a escolha pra lista
                     // abrir sozinha o próximo incompleto.
                     if (seriesDeHoje.length + 1 >= te.num_series) setEscolhidoId(null);

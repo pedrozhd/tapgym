@@ -6,6 +6,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "TapGym",
   description: "Progressão de carga com foco em qualidade de execução",
+  // Reforço do manifest para iOS antigo: abre em tela cheia pela Tela de Início.
+  appleWebApp: { capable: true, title: "TapGym", statusBarStyle: "black" },
 };
 
 // Sem `maximumScale`: travar o zoom em 1 impede quem precisa ampliar a tela
