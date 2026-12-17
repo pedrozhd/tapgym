@@ -74,7 +74,11 @@ export default function ExerciciosPage() {
           </TypographyMuted>
         ) : (
           <>
-            <FrequenciaCard semanas={frequencia.semanas} totalTreinos={frequencia.totalTreinos} />
+            <FrequenciaCard
+              semanas={frequencia.semanas}
+              totalTreinos={frequencia.totalTreinos}
+              sequencia={frequencia.sequencia}
+            />
 
             <section className="flex flex-col gap-2.5">
               <TypographySectionTitle>Recordes recentes</TypographySectionTitle>

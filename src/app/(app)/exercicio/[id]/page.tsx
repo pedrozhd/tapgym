@@ -9,7 +9,7 @@ import { EditarSerieDialog } from "@/components/registro/editar-serie-dialog";
 import { QualidadeIcon } from "@/components/registro/qualidade-icon";
 import { SoftCard } from "@/components/ui/soft-card";
 import { TypographyEyebrow, TypographyMuted, TypographySectionTitle } from "@/components/ui/typography";
-import { formatCarga } from "@/lib/dashboard";
+import { formatCarga, getForcaEstimada } from "@/lib/dashboard";
 import { contextoObservacaoDoDia, observacaoDoDia } from "@/lib/observacao-exercicio";
 import { useAppStore } from "@/lib/store";
 import { APP_TIMEZONE, getDataLocalISO } from "@/lib/timezone";
@@ -59,6 +59,9 @@ export default function ExercicioHistoricoPage() {
   const seriesRecentePrimeiro = [...seriesAntigaPrimeiro].reverse();
   const classificacoes = classificacoesNoHistorico(series, exercicioVariacoesDia, params.id);
   const mostrarFiltro = classificacoes.length >= 2;
+  const forca = getForcaEstimada(seriesFiltradas);
+  const umaCasa = (valor: number) => formatCarga(Math.round(valor * 10) / 10);
+  const difForca = forca && forca.anterior !== null ? Math.round((forca.atual - forca.anterior) * 10) / 10 : null;
 
   if (loading) {
     return (
@@ -81,6 +84,30 @@ export default function ExercicioHistoricoPage() {
           </TypographyMuted>
         ) : (
           <>
+            {forca && (
+              <SoftCard className="flex items-start justify-between gap-3 p-4">
+                <div className="min-w-0">
+                  <TypographyEyebrow>FORÇA ESTIMADA (1RM)</TypographyEyebrow>
+                  <TypographyMuted className="mt-1 max-w-[26ch]">
+                    Quanto você levantaria em uma repetição, pela melhor série da última sessão.
+                  </TypographyMuted>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="text-2xl font-bold tabular-nums">{umaCasa(forca.atual)} kg</p>
+                  <TypographyMuted>
+                    {difForca === null
+                      ? "primeira sessão"
+                      : difForca === 0
+                        ? "igual à anterior"
+                        : `${difForca > 0 ? "+" : ""}${formatCarga(difForca)} kg na sessão`}
+                  </TypographyMuted>
+                  {forca.melhor > forca.atual && (
+                    <TypographyMuted>melhor: {umaCasa(forca.melhor)} kg</TypographyMuted>
+                  )}
+                </div>
+              </SoftCard>
+            )}
+
             <SoftCard className="p-4">
               <div className="flex items-center justify-between gap-3">
                 <TypographyEyebrow>CARGA E REPETIÇÕES</TypographyEyebrow>

@@ -6,10 +6,12 @@ import { cn } from "@/lib/utils";
 interface Props {
   semanas: SemanaFrequencia[];
   totalTreinos: number;
+  /** Semanas seguidas com a meta batida. */
+  sequencia: number;
 }
 
 /** Constância: um quadrado por semana, do mais antigo (esquerda) pro atual. */
-export function FrequenciaCard({ semanas, totalTreinos }: Props) {
+export function FrequenciaCard({ semanas, totalTreinos, sequencia }: Props) {
   const completas = semanas.filter((s) => s.nivel === 2).length;
 
   return (
@@ -21,7 +23,12 @@ export function FrequenciaCard({ semanas, totalTreinos }: Props) {
             {totalTreinos} {totalTreinos === 1 ? "treino" : "treinos"}
           </p>
         </div>
-        <TypographyMuted>últimas {semanas.length} semanas</TypographyMuted>
+        <div className="text-right">
+          <TypographyEyebrow>SEQUÊNCIA</TypographyEyebrow>
+          <p className="mt-1 text-2xl font-bold tabular-nums">
+            {sequencia} {sequencia === 1 ? "semana" : "semanas"}
+          </p>
+        </div>
       </div>
 
       {/* Os quadrados são um desenho só: o leitor de tela recebe o resumo. */}
@@ -43,7 +50,8 @@ export function FrequenciaCard({ semanas, totalTreinos }: Props) {
       </div>
 
       <TypographyMuted>
-        Cada quadrado é uma semana. Branco é semana com todos os treinos da sua agenda, cinza é semana incompleta.
+        Treinos das últimas {semanas.length} semanas, um quadrado por semana. Branco é semana com todos os treinos da
+        sua agenda, cinza é semana incompleta. A sequência conta as semanas brancas seguidas.
       </TypographyMuted>
     </SoftCard>
   );

@@ -185,7 +185,7 @@ export function getFrequenciaSemanal(
   treinos: Treino[],
   data: Date = new Date(),
   semanas = 12,
-): { semanas: SemanaFrequencia[]; totalTreinos: number } {
+): { semanas: SemanaFrequencia[]; totalTreinos: number; sequencia: number } {
   const meta = Math.max(1, new Set(treinos.flatMap((t) => t.dias_semana)).size);
 
   const diasPorSemana = new Map<string, Set<string>>();
@@ -205,7 +205,95 @@ export function getFrequenciaSemanal(
     resultado.push({ inicio, dias, nivel: dias >= meta ? 2 : dias > 0 ? 1 : 0 });
   }
 
-  return { semanas: resultado, totalTreinos: resultado.reduce((soma, s) => soma + s.dias, 0) };
+  // Semanas seguidas com a meta batida, da atual pra trás. A semana atual
+  // ainda em andamento não quebra a sequência, só não soma.
+  let sequencia = 0;
+  for (let i = 0; ; i++) {
+    const inicio = new Date(Date.UTC(ano, mes - 1, dia - i * 7)).toISOString().slice(0, 10);
+    if ((diasPorSemana.get(inicio)?.size ?? 0) >= meta) sequencia++;
+    else if (i > 0) break;
+  }
+
+  return { semanas: resultado, totalTreinos: resultado.reduce((soma, s) => soma + s.dias, 0), sequencia };
+}
+
+/** Força máxima estimada (1RM) pela fórmula de Epley. Com 1 repetição é a própria carga. */
+export function estimar1RM(carga: number, reps: number): number {
+  return reps <= 1 ? carga : carga * (1 + reps / 30);
+}
+
+export interface ForcaEstimada {
+  /** Melhor estimativa da sessão mais recente. */
+  atual: number;
+  /** Melhor estimativa da sessão anterior; null se só há uma. */
+  anterior: number | null;
+  /** Maior estimativa de todas as sessões. */
+  melhor: number;
+}
+
+/** 1RM estimado por sessão (dia), pela série que rende a maior estimativa. */
+export function getForcaEstimada(seriesDoExercicio: Serie[]): ForcaEstimada | null {
+  const porDia = new Map<string, number>();
+  for (const s of seriesDoExercicio) {
+    if (s.carga <= 0 || s.reps <= 0) continue;
+    const dia = getDataLocalISO(new Date(s.data), APP_TIMEZONE);
+    porDia.set(dia, Math.max(porDia.get(dia) ?? 0, estimar1RM(s.carga, s.reps)));
+  }
+  const sessoes = [...porDia.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([, valor]) => valor);
+  if (sessoes.length === 0) return null;
+  return {
+    atual: sessoes[sessoes.length - 1],
+    anterior: sessoes.length > 1 ? sessoes[sessoes.length - 2] : null,
+    melhor: Math.max(...sessoes),
+  };
+}
+
+export interface ResumoDoTreino {
+  /** Séries registradas hoje nos exercícios do treino. */
+  series: number;
+  /** Soma de carga × repetições de hoje. */
+  volume: number;
+  /** Mesma soma na sessão anterior de cada exercício; null se nenhum tem histórico. */
+  volumeAnterior: number | null;
+  /** Nomes dos exercícios cuja maior carga de hoje superou todas as anteriores. */
+  recordes: string[];
+}
+
+/**
+ * Fechamento do treino de hoje. A comparação é exercício a exercício, cada um
+ * contra o próprio dia anterior, e não contra "o último dia de treino": um
+ * exercício repetido em outro treino da semana distorceria a conta.
+ */
+export function getResumoDoTreino(
+  exercicioIds: string[],
+  exercicios: Exercicio[],
+  series: Serie[],
+  hojeISO: string,
+): ResumoDoTreino {
+  const resumo: ResumoDoTreino = { series: 0, volume: 0, volumeAnterior: null, recordes: [] };
+
+  for (const id of exercicioIds) {
+    const comDia = series
+      .filter((s) => s.exercicio_id === id)
+      .map((s) => ({ s, dia: getDataLocalISO(new Date(s.data), APP_TIMEZONE) }));
+    const hoje = comDia.filter((x) => x.dia === hojeISO);
+    const antes = comDia.filter((x) => x.dia < hojeISO);
+    const volume = (linhas: typeof comDia) => linhas.reduce((soma, x) => soma + x.s.carga * x.s.reps, 0);
+
+    resumo.series += hoje.length;
+    resumo.volume += volume(hoje);
+
+    if (antes.length === 0) continue;
+    const ultimoDia = antes.reduce((maior, x) => (x.dia > maior ? x.dia : maior), "");
+    resumo.volumeAnterior = (resumo.volumeAnterior ?? 0) + volume(antes.filter((x) => x.dia === ultimoDia));
+
+    const maiorAntes = Math.max(...antes.map((x) => x.s.carga));
+    if (hoje.some((x) => x.s.carga > maiorAntes)) {
+      resumo.recordes.push(exercicios.find((e) => e.id === id)?.nome ?? "Exercício");
+    }
+  }
+
+  return resumo;
 }
 
 export interface RecordeRecente {
